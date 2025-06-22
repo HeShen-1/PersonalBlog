@@ -14,6 +14,12 @@ export default function MiniCalendar() {
     const [selectedDate, setSelectedDate] = useState(new Date())
     const [hoveredDay, setHoveredDay] = useState<number | null>(null)
     const [hoveredLunarInfo, setHoveredLunarInfo] = useState<LunarInfo | null>(null)
+    const [mounted, setMounted] = useState(false)
+
+    useEffect(() => {
+        // 标记组件已挂载，避免SSR水合问题
+        setMounted(true)
+    }, [])
 
     const monthNames = [
         '一月', '二月', '三月', '四月', '五月', '六月',
@@ -75,6 +81,7 @@ export default function MiniCalendar() {
      * 检查是否是今天
      */
     const isToday = (day: number) => {
+        if (!mounted) return false // 避免SSR水合问题
         const today = new Date()
         return day === today.getDate() &&
             currentDate.getMonth() === today.getMonth() &&

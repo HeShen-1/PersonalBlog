@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { ThemeProvider } from './components/ThemeProvider'
 
+// 获取基础路径，用于GitHub Pages部署
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
 export const metadata: Metadata = {
     title: 'River | 世事漫随流水，算来一梦浮生。',
     description: '欢迎来到River的个人主页，这里分享技术文章、项目经验和生活感悟',
@@ -9,18 +12,33 @@ export const metadata: Metadata = {
     authors: [{ name: 'River' }],
     icons: {
         icon: [
-            { url: '/image/ico/R.png', sizes: '32x32', type: 'image/png' },
-            { url: '/image/ico/R.png', sizes: '16x16', type: 'image/png' }
+            { url: `${basePath}/image/ico/favicon.ico`, sizes: 'any' },
+            { url: `${basePath}/image/ico/R.png`, sizes: '32x32', type: 'image/png' },
+            { url: `${basePath}/image/ico/R.png`, sizes: '16x16', type: 'image/png' }
         ],
-        shortcut: '/image/ico/R.png',
-        apple: '/image/ico/R.png'
+        shortcut: `${basePath}/image/ico/favicon.ico`,
+        apple: `${basePath}/image/ico/R.png`
     },
     openGraph: {
         title: 'River | 世事漫随流水，算来一梦浮生。',
         description: '技术分享与生活感悟',
         type: 'website',
         locale: 'zh_CN',
+        images: [
+            {
+                url: `${basePath}/image/ico/R.png`,
+                width: 512,
+                height: 512,
+                alt: 'River的个人主页'
+            }
+        ]
     },
+    twitter: {
+        card: 'summary',
+        title: 'River | 世事漫随流水，算来一梦浮生。',
+        description: '技术分享与生活感悟',
+        images: [`${basePath}/image/ico/R.png`]
+    }
 }
 
 export default function RootLayout({
@@ -30,6 +48,13 @@ export default function RootLayout({
 }) {
     return (
         <html lang="zh-CN" suppressHydrationWarning>
+            <head>
+                {/* 额外的图标链接，确保兼容性 */}
+                <link rel="icon" href={`${basePath}/image/ico/favicon.ico`} sizes="any" />
+                <link rel="icon" href={`${basePath}/image/ico/R.png`} type="image/png" />
+                <link rel="apple-touch-icon" href={`${basePath}/image/ico/R.png`} />
+                <meta name="theme-color" content="#000000" />
+            </head>
             <body className="min-h-screen">
                 <ThemeProvider>
                     <div className="relative">

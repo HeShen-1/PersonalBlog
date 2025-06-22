@@ -267,15 +267,152 @@
 - **数据永久保存**：刷新页面后所有设置都会保留
 - **流畅的交互动画**：现代化的用户界面体验
 
+# 2025.06.22 - 技能标签动态效果系统
+## 🎨 技能展示视觉升级
+### 动态交互效果
+- **入场动画**：技能标签依次渐显，带有缩放和上移效果
+  - 渐显效果：从透明到不透明的平滑过渡
+  - 缩放动画：从0.8倍到正常大小的弹性缩放
+  - 上移效果：从下方20px位置移动到正常位置
+  - 延迟动画：每个标签延迟0.1s依次出现
+  - 弹簧动画：使用spring动画类型，提供自然弹性感
+
+- **鼠标悬停效果**：丰富的交互反馈
+  - 🔍 缩放放大：悬停时放大到1.1倍
+  - ⬆️ 上浮效果：向上移动2px，营造浮起感
+  - 🎨 颜色渐变：根据技能类型显示不同主题色彩
+  - ✨ 边框高亮：边框透明度从10%提升到30%
+  - 💫 阴影效果：添加白色发光阴影
+  - 🔄 图标旋转：技能图标左右摆动±10度
+  - ⚪ 装饰点：右侧出现小圆点装饰
+
+- **点击反馈**：按压缩小到0.95倍，0.1s快速响应
+
+### 智能颜色分类系统
+- **编程语言类** (蓝色系)：JavaScript, TypeScript, Python, Java, C++, Go, Rust
+- **前端框架类** (绿色系)：React, Vue, Angular, Next.js, 前端, 全栈
+- **后端技术类** (紫色系)：Spring Boot, Django, Flask, Node.js, Express, 后端
+- **数据库类** (橙红色系)：MySQL, PostgreSQL, MongoDB, Redis, 数据库
+- **AI/ML类** (粉色系)：AI, ML, DL, TensorFlow, PyTorch, 算法, 人工智能
+- **系统/工具类** (灰色系)：Linux, Docker, Kubernetes, Git, DevOps, 运维
+- **兴趣爱好类** (黄色系)：音乐, 摄影, 写作, 游戏, 旅行, 阅读
+- **特殊处理**：blue技能显示天蓝色渐变，默认技能显示白色半透明
+
+### 个性化图标系统
+- 🟨 JavaScript/JS  🔷 TypeScript  🐍 Python  ☕ Java
+- ⚛️ React/Vue/Angular  🚀 全栈  🗄️ 数据库  🔴 Redis
+- 🤖 AI/算法  🐧 Linux  🐳 Docker  📚 Git/GitHub
+- 🎵 音乐  📸 摄影  ✍️ 写作  💙 blue  ⭐ 默认
+
+### 技术实现优化
+- **Framer Motion动画引擎**：流畅的GPU加速动画
+- **Tailwind CSS渐变**：丰富的颜色主题系统
+- **响应式设计**：标签间距和内边距优化
+- **性能优化**：使用transform属性确保动画流畅
+- **无障碍设计**：保持良好的对比度和可读性
+
+### 用户体验提升
+- **视觉层次**：不同技能类型的颜色分类，便于快速识别
+- **交互反馈**：丰富的动画效果提供即时的交互反馈
+- **个性化展示**：每个技能都有对应的emoji图标，增加趣味性
+- **现代化界面**：符合当前Web设计趋势的动态效果
+
+## 📁 文件变更
+- `app/components/home/SkillsSection.tsx`：完全重写技能标签组件
+- `SKILLS_ANIMATION_GUIDE.md`：新增技能动效完整说明文档
+
+## 🎯 效果预览
+技能标签现在具有：
+- ✨ 流畅的入场动画序列
+- 🎨 基于技能类型的智能配色
+- 🔄 丰富的鼠标悬停交互效果
+- 😊 个性化的emoji图标展示
+- 📱 完美的移动端适配
+
+## 🐛 SSR水合问题修复
+### 问题描述
+- **错误类型**：Text content does not match server-rendered HTML
+- **具体表现**：时间显示组件在服务端渲染和客户端水合时显示不同的时间
+- **错误信息**：`Server: "10:42:30" Client: "10:42:35"`
+
+### 解决方案
+- **TimeDisplay组件修复**：
+  - 添加 `mounted` 状态标记组件是否已挂载
+  - 在组件挂载前显示占位符内容（`--:--:--` 和 `加载中...`）
+  - 避免服务端和客户端时间不匹配导致的水合错误
+
+- **MiniCalendar组件优化**：
+  - 添加 `mounted` 状态检查
+  - `isToday` 函数在组件挂载前返回 `false`
+  - 防止日期相关的SSR水合问题
+
+### 技术细节
+- **根本原因**：时间是动态变化的，服务端渲染时的时间和客户端水合时的时间必然不同
+- **解决思路**：延迟显示真实时间直到客户端完全挂载
+- **用户体验**：短暂的占位符显示，然后平滑切换到真实时间
+- **性能影响**：几乎为零，只是增加了一个状态检查
+
+### 修复效果
+- ✅ 完全消除SSR水合错误
+- ✅ 保持时间显示功能正常
+- ✅ 用户体验无明显影响
+- ✅ 构建和开发环境都正常运行
+
+## 📁 修复文件变更
+- `app/components/home/TimeDisplay.tsx`：添加mounted状态和占位符逻辑
+- `app/components/home/MiniCalendar.tsx`：添加mounted状态检查
+
+## 🌐 GitHub Pages图标路径修复
+### 问题描述
+- **部署问题**：网站在GitHub Pages上部署后，图标无法正确显示
+- **根本原因**：GitHub Pages为项目添加子路径前缀（如`/PersonalBlog`），导致静态资源路径不匹配
+- **错误表现**：浏览器控制台出现404错误，favicon和其他图标无法加载
+
+### 解决方案
+- **使用环境变量**：从`next.config.js`中配置的`NEXT_PUBLIC_BASE_PATH`获取基础路径
+- **动态路径构建**：在`layout.tsx`中使用`${basePath}`前缀构建所有图标路径
+- **完整图标配置**：
+  - 支持`favicon.ico`和PNG格式图标
+  - 添加不同尺寸的图标支持（16x16, 32x32）
+  - 配置Apple Touch图标
+  - 添加OpenGraph和Twitter社交媒体图标
+
+### 技术实现
+```typescript
+// 获取基础路径
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
+// 动态构建图标路径
+icons: {
+    icon: [
+        { url: `${basePath}/favicon.ico`, sizes: 'any' },
+        { url: `${basePath}/image/ico/R.png`, sizes: '32x32', type: 'image/png' }
+    ],
+    shortcut: `${basePath}/favicon.ico`,
+    apple: `${basePath}/image/ico/R.png`
+}
+```
+
+### 配置文件协同
+- **next.config.js**：配置生产环境的basePath为`/PersonalBlog`
+- **layout.tsx**：使用环境变量动态构建资源路径
+- **开发环境**：basePath为空字符串，保持本地开发正常
+- **生产环境**：basePath为`/PersonalBlog`，适配GitHub Pages
+
+### 修复效果
+- ✅ **本地开发**：图标路径为`/image/ico/R.png`（正常显示）
+- ✅ **GitHub Pages**：图标路径为`/PersonalBlog/image/ico/R.png`（正常显示）
+- ✅ **SEO优化**：完整的图标配置支持各种设备和平台
+- ✅ **社交媒体**：OpenGraph和Twitter卡片图标正确显示
+
+## 📁 图标修复文件变更
+- `app/layout.tsx`：添加basePath环境变量支持，修复图标路径问题
+
 ---
 
 ## todo
-- 修复技能板块
-  - 阿里icon库
 - 添加组件
-  - 日历
   - 音乐
   - 动态图
-- 重构项目结构，优化代码。
-  - GitHub贡献图还需要优化加载
-- 设置GitHub开发者登录
+- 设置网站icon
+- 实现其他页面

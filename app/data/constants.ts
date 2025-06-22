@@ -2,33 +2,6 @@ import { LocationData, BackgroundImage, BlurLevel, SocialLink, SiteConfig, Proje
 import { Github, Mail, Gift } from 'lucide-react'
 
 /**
- * 地址数据配置
- * 包含中国省份和国外主要城市
- */
-export const LOCATION_DATA: LocationData[] = [
-    {
-        country: 'China',
-        provinces: [
-            '北京市', '天津市', '上海市', '重庆市',
-            '河北省', '山西省', '辽宁省', '吉林省', '黑龙江省',
-            '江苏省', '浙江省', '安徽省', '福建省', '江西省', '山东省',
-            '河南省', '湖北省', '湖南省', '广东省', '海南省',
-            '四川省', '贵州省', '云南省', '陕西省', '甘肃省', '青海省',
-            '台湾省',
-            '内蒙古自治区', '广西壮族自治区', '西藏自治区', '宁夏回族自治区', '新疆维吾尔自治区',
-            '香港特别行政区', '澳门特别行政区'
-        ]
-    },
-    { country: 'United States', cities: ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'San Diego', 'Dallas', 'San Jose', 'Austin', 'Jacksonville', 'Fort Worth', 'Columbus', 'Charlotte'] },
-    { country: 'Japan', cities: ['Tokyo', 'Osaka', 'Kyoto', 'Yokohama', 'Nagoya', 'Sapporo', 'Kobe', 'Fukuoka', 'Kawasaki', 'Hiroshima'] },
-    { country: 'United Kingdom', cities: ['London', 'Manchester', 'Birmingham', 'Liverpool', 'Leeds', 'Sheffield', 'Edinburgh', 'Bristol', 'Glasgow', 'Leicester'] },
-    { country: 'Germany', cities: ['Berlin', 'Hamburg', 'Munich', 'Cologne', 'Frankfurt', 'Stuttgart', 'Düsseldorf', 'Dortmund', 'Essen', 'Leipzig'] },
-    { country: 'France', cities: ['Paris', 'Marseille', 'Lyon', 'Nice', 'Toulouse', 'Nantes', 'Strasbourg', 'Montpellier', 'Bordeaux', 'Lille'] },
-    { country: 'Canada', cities: ['Toronto', 'Montreal', 'Vancouver', 'Calgary', 'Edmonton', 'Ottawa', 'Winnipeg', 'Quebec City', 'Hamilton', 'Kitchener'] },
-    { country: 'Australia', cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide', 'Gold Coast', 'Newcastle', 'Canberra', 'Sunshine Coast', 'Wollongong'] }
-]
-
-/**
  * 技能建议列表
  * 用于技能标签的自动补全和推荐
  */
@@ -145,7 +118,7 @@ export const getDefaultProfile = (basePath: string) => ({
     title: 'Carpe Diem.',
     location: 'China-Chongqing',
     bio: '月下人独立。来去去，不见归鸿影。',
-    skills: ['DL', 'blue', '算法', '全栈', 'linux', '音乐'],
+    skills: ['DL', 'blue', '全栈', 'linux', '音乐'],
     avatar: `${basePath}/image/pic.png`
 })
 
