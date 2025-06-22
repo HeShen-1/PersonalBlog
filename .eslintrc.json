@@ -1,5 +1,25 @@
 {
     "extends": [
         "next/core-web-vitals"
-    ]
+    ],
+    "rules": {
+        // 安全相关规则
+        "no-eval": "error",
+        "no-implied-eval": "error",
+        "no-new-func": "error",
+        "no-script-url": "error",
+        // 代码质量规则
+        "prefer-const": "error",
+        "no-var": "error",
+        "no-console": "warn",
+        "eqeqeq": "error",
+        // React 相关规则
+        "react-hooks/exhaustive-deps": "warn",
+        "react/jsx-no-target-blank": "error"
+    },
+    "env": {
+        "browser": true,
+        "node": true,
+        "es2020": true
+    }
 }

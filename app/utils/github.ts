@@ -1,4 +1,4 @@
-import { ContributionData, ContributionResult, GitHubEvent, GitHubApiResponse } from '../types/github'
+import { ContributionData, ContributionResult, GitHubEvent } from '../types/github'
 
 /**
  * 获取GitHub贡献图数据
@@ -77,6 +77,9 @@ export const generateContributionsFromEvents = (events: GitHubEvent[], contribut
         if (eventYear === targetYear) {
             const dateKey = eventDate.toISOString().split('T')[0]
 
+            // 确保dateKey存在
+            if (!dateKey) return
+
             // 根据事件类型计算权重，更全面地统计贡献
             let contributionWeight = 1
 
@@ -143,7 +146,7 @@ export const generateContributionsFromEvents = (events: GitHubEvent[], contribut
             // 处理目标年份的数据
             if (date.getFullYear() === targetYear) {
                 const dateKey = date.toISOString().split('T')[0]
-                const count = dailyContributions[dateKey] || 0
+                const count = dateKey ? (dailyContributions[dateKey] || 0) : 0
 
                 // 将贡献数量映射到0-4的等级
                 let level = 0
@@ -182,7 +185,7 @@ export const generateContributionsFromEvents = (events: GitHubEvent[], contribut
  * @param html GitHub用户页面HTML
  * @returns 贡献数据数组
  */
-export const parseContributionsFromHTML = (html: string): ContributionResult => {
+export const parseContributionsFromHTML = (_html: string): ContributionResult => {
     // 这里可以解析GitHub页面的HTML来提取贡献图数据
     // 由于HTML结构可能变化，这里提供一个简化的实现
     console.log('尝试从HTML解析贡献数据')
@@ -262,7 +265,7 @@ export const generateRealisticContributions = (year?: number): ContributionResul
                     }
                 }
 
-                weekData[week][day] = {
+                weekData[week]![day] = {
                     week,
                     day,
                     level,
@@ -271,7 +274,7 @@ export const generateRealisticContributions = (year?: number): ContributionResul
                 }
             } else {
                 // 其他年份
-                weekData[week][day] = {
+                weekData[week]![day] = {
                     week,
                     day,
                     level: -1,
@@ -285,7 +288,10 @@ export const generateRealisticContributions = (year?: number): ContributionResul
     // 将数据转换为列优先的一维数组（grid-flow-col需要这种顺序）
     for (let week = 0; week < 53; week++) {
         for (let day = 0; day < 7; day++) {
-            contributions.push(weekData[week][day])
+            const dayData = weekData[week]?.[day]
+            if (dayData) {
+                contributions.push(dayData)
+            }
         }
     }
 

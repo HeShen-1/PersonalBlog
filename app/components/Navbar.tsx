@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Menu, X, Home, User, Briefcase, BookOpen, Mail, Sun, Moon, Image as ImageIcon } from 'lucide-react'
+import { Menu, X, Home, User, Briefcase, BookOpen, Sun, Moon, Image as ImageIcon, Bot } from 'lucide-react'
 import Link from 'next/link'
 import { useTheme } from './ThemeProvider'
 
@@ -10,9 +10,10 @@ interface NavbarProps {
     onImageToggle?: () => void
     showImageToggle?: boolean
     basePath?: string
+    onAIToggle?: () => void
 }
 
-export default function Navbar({ onImageToggle, showImageToggle = false, basePath = '' }: NavbarProps) {
+export default function Navbar({ onImageToggle, showImageToggle = false, basePath = '', onAIToggle }: NavbarProps) {
     const [isOpen, setIsOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const { theme, toggleTheme } = useTheme()
@@ -88,6 +89,17 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                         {/* 右侧按钮区域 */}
                         <div className="flex items-center justify-end space-x-4 w-80">
 
+                            {/* AI机器人按钮 */}
+                            <motion.button
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.9 }}
+                                onClick={onAIToggle}
+                                className="p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
+                                title="AI助手"
+                            >
+                                <Bot size={20} className="text-white" />
+                            </motion.button>
+
                             {/* 主题按钮 */}
                             <motion.button
                                 whileHover={{ scale: 1.1 }}
@@ -158,11 +170,27 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             </motion.div>
                         ))}
 
-
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: navItems.length * 0.1 }}
+                        >
+                            <button
+                                onClick={() => {
+                                    onAIToggle?.()
+                                    setIsOpen(false)
+                                }}
+                                className="flex items-center space-x-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200 w-full"
+                            >
+                                <Bot size={20} />
+                                <span className="font-medium">AI助手</span>
+                            </button>
+                        </motion.div>
+
+                        <motion.div
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: (navItems.length + 1) * 0.1 }}
                         >
                             <button
                                 onClick={toggleTheme}
@@ -176,7 +204,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             <motion.div
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: (navItems.length + 1) * 0.1 }}
+                                transition={{ delay: (navItems.length + 2) * 0.1 }}
                             >
                                 <button
                                     onClick={() => {

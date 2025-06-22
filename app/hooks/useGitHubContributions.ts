@@ -84,7 +84,7 @@ export const useGitHubContributions = () => {
      */
     useEffect(() => {
         // 使用一个标记来避免初始加载时的重复刷新
-        let isInitialLoad = contributionsYear === new Date().getFullYear() && contributions.length === 0
+        const isInitialLoad = contributionsYear === new Date().getFullYear() && contributions.length === 0
 
         if (!isInitialLoad) {
             refreshContributions()

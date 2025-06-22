@@ -19,8 +19,7 @@ import {
     BLUR_LEVELS,
     getSocialLinks,
     SITE_CONFIGS,
-    PROJECT_CONFIGS,
-    GITHUB_USERNAME
+    PROJECT_CONFIGS
 } from './data/constants'
 
 // 组件导入
@@ -37,6 +36,7 @@ import TimeCalendarWidget from './components/home/TimeCalendarWidget'
 // 弹窗组件导入
 import EmailCard from './components/home/modals/EmailCard'
 import PraiseCode from './components/home/modals/PraiseCode'
+import AIChat from './components/home/modals/AIChat'
 
 /**
  * 个人博客首页组件
@@ -58,6 +58,7 @@ export default function Home() {
     const [showPraiseCode, setShowPraiseCode] = useState(false)
     const [showEmailCard, setShowEmailCard] = useState(false)
     const [showCopySuccess, setShowCopySuccess] = useState(false)
+    const [showAIChat, setShowAIChat] = useState(false)
 
     // 使用自定义Hooks管理状态
     const profile = useProfile(basePath)
@@ -86,6 +87,7 @@ export default function Home() {
                 onImageToggle={() => setShowBgSelector(!showBgSelector)}
                 showImageToggle={theme === 'light'}
                 basePath={basePath}
+                onAIToggle={() => setShowAIChat(true)}
             />
 
             {/* 背景层 */}
@@ -103,7 +105,7 @@ export default function Home() {
                 />
             )}
 
-            <div className={`fixed inset-0 ${theme === 'dark' ? 'bg-black/20' : 'bg-black/30'} ${BLUR_LEVELS[backgroundBlur].blur}`} />
+            <div className={`fixed inset-0 ${theme === 'dark' ? 'bg-black/20' : 'bg-black/30'} ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-sm'}`} />
 
             {/* 背景选择器组件 */}
             {theme === 'light' && showBgSelector && (
@@ -285,19 +287,27 @@ export default function Home() {
             </AnimatePresence>
 
             {/* 弹窗组件 */}
-            {showEmailCard && (
-                <EmailCard
-                    onClose={() => setShowEmailCard(false)}
-                    onCopy={handleCopyEmail}
-                />
-            )}
+            <AnimatePresence>
+                {showEmailCard && (
+                    <EmailCard
+                        onClose={() => setShowEmailCard(false)}
+                        onCopy={handleCopyEmail}
+                    />
+                )}
 
-            {showPraiseCode && (
-                <PraiseCode
-                    onClose={() => setShowPraiseCode(false)}
-                    basePath={basePath}
-                />
-            )}
+                {showPraiseCode && (
+                    <PraiseCode
+                        onClose={() => setShowPraiseCode(false)}
+                        basePath={basePath}
+                    />
+                )}
+
+                {showAIChat && (
+                    <AIChat
+                        onClose={() => setShowAIChat(false)}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     )
 } 

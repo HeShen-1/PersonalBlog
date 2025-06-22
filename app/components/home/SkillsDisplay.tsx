@@ -1,8 +1,4 @@
 import { motion } from 'framer-motion'
-import {
-    SiGit, SiGithub, SiJavascript, SiReact, SiVuedotjs, SiNodedotjs,
-    SiRedis, SiHtml5, SiCss3, SiTailwindcss
-} from 'react-icons/si'
 
 interface SkillsDisplayProps {
     basePath?: string

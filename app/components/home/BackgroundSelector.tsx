@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Zap } from 'lucide-react'
-import { BackgroundImage, BlurLevel } from '../../types/profile'
+import { BackgroundImage } from '../../types/profile'
 import { BLUR_LEVELS } from '../../data/constants'
 
 interface BackgroundSelectorProps {

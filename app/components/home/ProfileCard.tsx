@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { MapPin } from 'lucide-react'
 import { ProfileData } from '../../types/profile'
 

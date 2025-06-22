@@ -11,8 +11,8 @@ export const parseTimelineDate = (dateStr: string): number => {
     if (dateStr.includes('-')) {
         // 处理时间段，如 "2022.9-2026.6" 或 "2022-2026"
         const parts = dateStr.split('-')
-        const startDate = parts[0].trim()
-        return parseYear(startDate)
+        const startDate = parts[0]?.trim()
+        return startDate ? parseYear(startDate) : 0
     } else {
         // 处理单个时间点，如 "2026.7" 或 "2024"
         return parseYear(dateStr)
@@ -27,7 +27,7 @@ export const parseTimelineDate = (dateStr: string): number => {
 export const parseYear = (dateStr: string): number => {
     // 提取年份
     const match = dateStr.match(/(\d{4})/)
-    return match ? parseInt(match[1]) : 0
+    return match && match[1] ? parseInt(match[1]) : 0
 }
 
 /**

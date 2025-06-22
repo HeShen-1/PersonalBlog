@@ -1,4 +1,4 @@
-import { Lunar, Solar } from 'lunar-javascript'
+import { Solar } from 'lunar-javascript'
 
 /**
  * 农历信息接口
@@ -25,7 +25,6 @@ export const getLunarInfo = (date: Date): LunarInfo => {
         const lunar = solar.getLunar()
 
         // 获取农历日期字符串
-        const lunarMonth = lunar.getMonthInChinese()
         const lunarDay = lunar.getDayInChinese()
         const lunarDate = `${lunarDay}`
 
@@ -48,12 +47,12 @@ export const getLunarInfo = (date: Date): LunarInfo => {
 
 
         return {
-            lunarDate,
-            lunarYear,
-            zodiac,
-            festival,
-            solarTerm,
-            ganzhi,
+            lunarDate: lunarDate || '',
+            lunarYear: lunarYear || '',
+            zodiac: zodiac || '',
+            festival: festival || '',
+            solarTerm: solarTerm || '',
+            ganzhi: ganzhi || '',
         }
     } catch (error) {
         console.error('获取农历信息失败:', error)

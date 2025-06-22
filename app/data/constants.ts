@@ -1,4 +1,4 @@
-import { LocationData, BackgroundImage, BlurLevel, SocialLink, SiteConfig, ProjectConfig } from '../types/profile'
+import { BackgroundImage, BlurLevel, SocialLink, SiteConfig, ProjectConfig } from '../types/profile'
 import { Github, Mail, Gift } from 'lucide-react'
 
 /**
