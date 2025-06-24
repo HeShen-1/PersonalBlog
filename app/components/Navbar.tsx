@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { Menu, X, Home, User, Briefcase, BookOpen, Sun, Moon, Image as ImageIcon, Bot } from 'lucide-react'
 import Link from 'next/link'
 import { useTheme } from './ThemeProvider'
+import Image from 'next/image'
 
 interface NavbarProps {
     onImageToggle?: () => void
@@ -53,9 +54,11 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             >
                                 <Link href="/" className="flex items-center space-x-3">
                                     <div className="w-10 h-10 bg-zinc-600/20 rounded-xl overflow-hidden shadow-lg">
-                                        <img
+                                        <Image
                                             src={`${basePath}/image/svg/logo.svg`}
                                             alt="River Logo"
+                                            width={40}
+                                            height={40}
                                             className="w-full h-full object-cover"
                                         />
                                     </div>
@@ -89,15 +92,16 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                         {/* 右侧按钮区域 */}
                         <div className="flex items-center justify-end space-x-4 w-80">
 
-                            {/* AI机器人按钮 */}
+                            {/* AI助手按钮 */}
                             <motion.button
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
-                                onClick={onAIToggle}
-                                className="p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
-                                title="AI助手"
+                                onClick={() => onAIToggle?.()}
+                                className="flex items-center space-x-2 p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
+                                title="统一AI助手"
                             >
                                 <Bot size={20} className="text-white" />
+                                <span className="text-sm font-medium text-white">AI助手</span>
                             </motion.button>
 
                             {/* 主题按钮 */}

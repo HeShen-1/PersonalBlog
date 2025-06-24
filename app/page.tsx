@@ -36,7 +36,7 @@ import TimeCalendarWidget from './components/home/TimeCalendarWidget'
 // 弹窗组件导入
 import EmailCard from './components/home/modals/EmailCard'
 import PraiseCode from './components/home/modals/PraiseCode'
-import AIChat from './components/home/modals/AIChat'
+import UnifiedAIChat from './components/home/modals/UnifiedAIChat'
 
 /**
  * 个人博客首页组件
@@ -58,7 +58,7 @@ export default function Home() {
     const [showPraiseCode, setShowPraiseCode] = useState(false)
     const [showEmailCard, setShowEmailCard] = useState(false)
     const [showCopySuccess, setShowCopySuccess] = useState(false)
-    const [showAIChat, setShowAIChat] = useState(false)
+    const [showUnifiedAIChat, setShowUnifiedAIChat] = useState(false)
 
     // 使用自定义Hooks管理状态
     const profile = useProfile(basePath)
@@ -87,7 +87,7 @@ export default function Home() {
                 onImageToggle={() => setShowBgSelector(!showBgSelector)}
                 showImageToggle={theme === 'light'}
                 basePath={basePath}
-                onAIToggle={() => setShowAIChat(true)}
+                onAIToggle={() => setShowUnifiedAIChat(true)}
             />
 
             {/* 背景层 */}
@@ -302,9 +302,9 @@ export default function Home() {
                     />
                 )}
 
-                {showAIChat && (
-                    <AIChat
-                        onClose={() => setShowAIChat(false)}
+                {showUnifiedAIChat && (
+                    <UnifiedAIChat
+                        onClose={() => setShowUnifiedAIChat(false)}
                     />
                 )}
             </AnimatePresence>

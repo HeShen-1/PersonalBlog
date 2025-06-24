@@ -84,8 +84,6 @@ export const callOpenAI = async (
         return data.choices[0]?.message?.content || '抱歉，我没有生成任何回复。'
 
     } catch (error) {
-        console.error('OpenAI API调用失败:', error)
-
         if (error instanceof Error) {
             // 处理不同类型的错误
             if (error.message.includes('401')) {
@@ -184,7 +182,6 @@ export const callOpenAIStream = async (
                             }
                         } catch (e) {
                             // 忽略解析错误，继续处理下一行
-                            console.warn('解析SSE数据失败:', e)
                         }
                     }
                 }
@@ -194,8 +191,6 @@ export const callOpenAIStream = async (
         }
 
     } catch (error) {
-        console.error('OpenAI 流式API调用失败:', error)
-
         if (error instanceof Error) {
             // 处理不同类型的错误
             if (error.message.includes('401')) {
@@ -288,7 +283,6 @@ const callExternalOpenAIStream = async (
                         }
                     } catch (e) {
                         // 忽略解析错误，继续处理下一行
-                        console.warn('解析SSE数据失败:', e)
                     }
                 }
             }
@@ -355,7 +349,6 @@ export const getAvailableModels = async (): Promise<string[]> => {
         })
 
         if (!response.ok) {
-            console.warn('无法获取模型列表，使用默认模型')
             return ['gpt-3.5-turbo', 'gpt-4', 'claude-3-sonnet-20240229']
         }
 
@@ -369,7 +362,6 @@ export const getAvailableModels = async (): Promise<string[]> => {
 
         return chatModels.length > 0 ? chatModels : ['gpt-3.5-turbo', 'gpt-4', 'claude-3-sonnet-20240229']
     } catch (error) {
-        console.warn('获取模型列表失败，使用默认模型:', error)
         return ['gpt-3.5-turbo', 'gpt-4', 'claude-3-sonnet-20240229']
     }
 }

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Zap } from 'lucide-react'
 import { BackgroundImage } from '../../types/profile'
 import { BLUR_LEVELS } from '../../data/constants'
+import Image from 'next/image'
 
 interface BackgroundSelectorProps {
     backgroundImages: BackgroundImage[]
@@ -42,9 +43,11 @@ export default function BackgroundSelector({
                                 : 'border-white/20 hover:border-white/40'
                                 }`}
                         >
-                            <img
+                            <Image
                                 src={bg.name}
                                 alt={bg.label}
+                                width={64}
+                                height={64}
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-0 bg-black/30 flex items-center justify-center">

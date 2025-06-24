@@ -42,7 +42,7 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
         }
         // 兴趣爱好类
         if (['音乐', '摄影', '写作', '游戏', '旅行', '阅读'].includes(skillLower)) {
-            return 'from-yellow-500/30 to-amber-500/30 hover:from-yellow-500/50 hover:to-amber-500/50'
+            return 'from-emerald-400/30 to-amber-500/30 hover:from-yellow-200/50 hover:to-amber-500/50'
         }
         // 特殊颜色处理
         if (skillLower === 'blue') {

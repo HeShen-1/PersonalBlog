@@ -6,16 +6,50 @@ import { callOpenAIStream, convertToOpenAIMessages, validateAPIConfig } from '..
  * AI聊天Hook - 管理聊天状态和逻辑
  */
 export const useAIChat = () => {
-    // 默认模型配置 - 只保留GPT-3.5 Turbo
-    const getDefaultModels = (): AIModel[] => [
-        {
-            id: 'gpt-3.5-turbo',
-            name: 'GPT-3.5 Turbo',
-            provider: 'OpenAI',
-            maxTokens: 4096,
-            description: '快速、高效的对话模型'
-        }
-    ]
+    // 默认模型配置 - 包含多个AI模型
+    const getDefaultModels = (): AIModel[] => {
+        const defaultModelsList = [
+            {
+                id: 'gpt-3.5-turbo',
+                name: 'GPT-3.5 Turbo',
+                provider: 'OpenAI',
+                maxTokens: 4096,
+                description: '快速、高效的对话模型'
+            },
+            {
+                id: 'gpt-4',
+                name: 'GPT-4',
+                provider: 'OpenAI',
+                maxTokens: 8192,
+                description: '更强大的推理能力，适合复杂任务'
+            },
+            {
+                id: 'gpt-4-turbo',
+                name: 'GPT-4 Turbo',
+                provider: 'OpenAI',
+                maxTokens: 128000,
+                description: '最新的GPT-4模型，支持更长上下文'
+            },
+            {
+                id: 'deepseek-r1',
+                name: 'DeepSeek R1',
+                provider: 'DeepSeek',
+                maxTokens: 128000,
+                description: 'DeepSeek公司推出的最新模型，支持更长上下文'
+            },
+            {
+                id: 'custom-model',
+                name: '自定义模型',
+                provider: 'Custom',
+                maxTokens: 4096,
+                description: '自定义配置的AI模型',
+                apiKey: '', // 可选：自定义API密钥
+                baseURL: 'https://your-api-endpoint.com/v1' // 可选：自定义API端点
+            }
+        ]
+        console.log('getDefaultModels 返回模型数量:', defaultModelsList.length, '模型名称:', defaultModelsList.map(m => m.name))
+        return defaultModelsList
+    }
 
     // 默认系统提示词模板
     const getDefaultPromptTemplates = (): PromptTemplate[] => [
@@ -97,17 +131,90 @@ export const useAIChat = () => {
         return getDefaultPromptTemplates()
     }
 
-    // 模型状态 - 固定为默认模型
-    const [models] = useState<AIModel[]>(getDefaultModels())
+    // 保存模型列表到localStorage
+    const saveModels = (models: AIModel[]) => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('ai-chat-models', JSON.stringify(models))
+        }
+    }
+
+    // 从localStorage加载模型列表
+    const loadModels = (): AIModel[] => {
+        if (typeof window !== 'undefined') {
+            try {
+                const saved = localStorage.getItem('ai-chat-models')
+                const defaultModels = getDefaultModels()
+
+                // 添加版本控制，当默认模型发生变化时强制更新
+                const MODELS_VERSION = '1.5' // 修复useEffect依赖问题，强制刷新模型列表
+                const savedVersion = localStorage.getItem('ai-chat-models-version')
+
+                // 如果版本不匹配，清除旧的模型列表
+                if (savedVersion !== MODELS_VERSION) {
+                    localStorage.removeItem('ai-chat-models')
+                    localStorage.setItem('ai-chat-models-version', MODELS_VERSION)
+                    console.log('模型列表版本已更新，重新加载默认模型', defaultModels)
+                    return defaultModels
+                }
+
+                if (saved) {
+                    const savedModels = JSON.parse(saved)
+
+                    // 合并默认模型和保存的模型，避免重复
+                    // 首先添加所有默认模型（确保它们始终存在）
+                    const allModels = [...defaultModels]
+
+                    // 添加保存的模型中不在默认模型列表中的模型
+                    savedModels.forEach((savedModel: AIModel) => {
+                        const exists = allModels.some(model => model.id === savedModel.id)
+                        if (!exists) {
+                            allModels.push(savedModel)
+                        } else {
+                            // 如果模型已存在，更新其配置（保留用户自定义的apiKey和baseURL）
+                            const existingIndex = allModels.findIndex(model => model.id === savedModel.id)
+                            if (existingIndex !== -1) {
+                                // 保留用户的自定义配置
+                                allModels[existingIndex] = {
+                                    ...allModels[existingIndex], // 使用默认配置
+                                    ...savedModel,
+                                    // apiKey: savedModel.apiKey || allModels[existingIndex].apiKey,
+                                    // baseURL: savedModel.baseURL || allModels[existingIndex].baseURL
+                                }
+                            }
+                        }
+                    })
+
+                    return allModels
+                }
+            } catch (error) {
+                console.error('加载模型列表失败:', error)
+            }
+        }
+        return getDefaultModels()
+    }
+
+    // 模型状态 - 从localStorage加载
+    const [models, setModels] = useState<AIModel[]>(() => loadModels())
 
     // 初始化状态时从localStorage加载设置
-    const [selectedModel] = useState<AIModel>(() => {
-        const defaultModels = getDefaultModels()
-        const fallbackModel = defaultModels[0]
-        if (!fallbackModel) {
-            throw new Error('No default models available')
+    const [selectedModel, setSelectedModel] = useState<AIModel>(() => {
+        const savedModels = loadModels()
+        const savedSettings = loadSettings()
+
+        // 优先使用保存的选中模型
+        if (savedSettings && savedSettings.selectedModelId) {
+            const savedModel = savedModels.find(m => m.id === savedSettings.selectedModelId)
+            if (savedModel) {
+                return savedModel
+            }
         }
-        return fallbackModel // 始终使用GPT-3.5 Turbo
+
+        // 否则使用第一个可用模型
+        const fallbackModel = savedModels[0]
+        if (!fallbackModel) {
+            throw new Error('No models available')
+        }
+        return fallbackModel
     })
 
     const [_modelChatHistory, setModelChatHistory] = useState<ChatHistory>({})
@@ -218,6 +325,26 @@ export const useAIChat = () => {
 
         checkAPIConnection()
     }, [selectedModel])
+
+    // 确保模型列表正确初始化（解决新增模型不显示的问题）
+    useEffect(() => {
+        const currentModels = loadModels()
+        console.log('useEffect: 当前加载的模型数量:', currentModels.length, '模型列表:', currentModels.map(m => m.name))
+        console.log('useEffect: 现有模型数量:', models.length, '现有模型:', models.map(m => m.name))
+
+        // 检查是否需要更新models状态
+        const needsUpdate = currentModels.length !== models.length ||
+            !currentModels.every(model => models.some(m => m.id === model.id)) ||
+            !models.every(model => currentModels.some(m => m.id === model.id))
+
+        if (needsUpdate) {
+            console.log('useEffect: 检测到模型列表变化，更新UI显示')
+            setModels(currentModels)
+            saveModels(currentModels)
+        } else {
+            console.log('useEffect: 模型列表无需更新')
+        }
+    }, [models.length]) // 监听models数组的长度变化
 
     // 保存设置到localStorage
     useEffect(() => {
@@ -528,6 +655,16 @@ export const useAIChat = () => {
         }))
     }
 
+    // 开始新对话
+    const startNewChat = () => {
+        setMessages([])
+        setCurrentSessionId(null)
+        setModelChatHistory(prev => ({
+            ...prev,
+            [selectedModel.id]: []
+        }))
+    }
+
     // 复制消息内容
     const copyMessage = (content: string) => {
         navigator.clipboard.writeText(content)
@@ -558,6 +695,32 @@ export const useAIChat = () => {
     // 更新模型参数
     const updateParam = (key: keyof ModelParams, value: number) => {
         setModelParams(prev => ({ ...prev, [key]: value }))
+    }
+
+    // 更新模型信息
+    const updateModel = (updates: Partial<AIModel>) => {
+        const updatedModel = { ...selectedModel, ...updates }
+        setSelectedModel(updatedModel)
+
+        // 同时更新models数组中的对应模型
+        const updatedModels = models.map(model =>
+            model.id === selectedModel.id ? updatedModel : model
+        )
+        setModels(updatedModels)
+        saveModels(updatedModels)
+
+        console.log('模型信息已更新:', updatedModel)
+    }
+
+    // 切换模型
+    const switchModel = (model: AIModel) => {
+        setSelectedModel(model)
+
+        // 清空当前对话，因为切换模型后应该开始新的对话
+        setMessages([])
+        setCurrentSessionId(null)
+
+        console.log('已切换到模型:', model.name)
     }
 
     // 处理键盘事件
@@ -599,9 +762,11 @@ export const useAIChat = () => {
         // 操作函数
         sendMessage,
         clearMessages,
+        startNewChat,
         copyMessage,
         exportChat,
         updateParam,
+        updateModel,
         handleKeyPress,
 
         // 提示词模板管理函数
@@ -614,6 +779,9 @@ export const useAIChat = () => {
         loadChatSession,
         pinChatSession,
         renameChatSession,
-        deleteChatSession
+        deleteChatSession,
+
+        // 模型管理函数
+        switchModel
     }
 } 

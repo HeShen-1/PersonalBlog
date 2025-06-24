@@ -1,15 +1,19 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HelpCircle, X, Move, RotateCcw, Download, Settings, MessageSquare, ChevronLeft, History, ChevronRight, MoreVertical, Pin, Edit2, Trash2 } from 'lucide-react'
+import { HelpCircle, X, Move, RotateCcw, Download, Settings, MessageSquare, ChevronLeft, History, ChevronRight, MoreVertical, Pin, Edit2, Trash2, Plus } from 'lucide-react'
 import { AIModel, ModelParams, ChatSession, ChatSessionAction } from '../../../types/aiChat'
 
 interface AISettingsPanelProps {
     selectedModel: AIModel
+    models: AIModel[]
     modelParams: ModelParams
     isDarkMode: boolean
     chatSessions: ChatSession[]
     onParamUpdate: (key: keyof ModelParams, value: number) => void
+    onModelUpdate: (updates: Partial<AIModel>) => void
+    onSwitchModel: (model: AIModel) => void
     onClearMessages: () => void
+    onStartNewChat: () => void
     onExportChat: () => void
     onOpenPromptSettings: () => void
     onCloseSidebar: () => void
@@ -146,13 +150,14 @@ function ChatSessionItem({
 }
 
 /**
- * 参数设置弹窗组件
+ * 综合模型设置弹窗组件
  */
-function ParameterSettingsModal({
+function ModelSettingsModal({
     selectedModel,
     modelParams,
     isDarkMode,
     onParamUpdate,
+    onModelUpdate,
     onClose,
     onShowHelp
 }: {
@@ -160,9 +165,43 @@ function ParameterSettingsModal({
     modelParams: ModelParams
     isDarkMode: boolean
     onParamUpdate: (key: keyof ModelParams, value: number) => void
+    onModelUpdate: (updates: Partial<AIModel>) => void
     onClose: () => void
     onShowHelp: () => void
 }) {
+    const [activeTab, setActiveTab] = useState<'info' | 'config' | 'params'>('info')
+    const [localModel, setLocalModel] = useState<AIModel>(selectedModel)
+
+    // 保存模型配置更改
+    const handleSaveModelConfig = () => {
+        // 验证必填字段
+        if (!localModel.name.trim()) {
+            alert('模型名称不能为空')
+            return
+        }
+        if (!localModel.provider.trim()) {
+            alert('提供商不能为空')
+            return
+        }
+        if (localModel.maxTokens < 1) {
+            alert('最大Token数必须大于0')
+            return
+        }
+
+        // 创建更新后的模型对象
+        const updatedModel = {
+            ...localModel,
+            name: localModel.name.trim(),
+            provider: localModel.provider.trim(),
+            description: localModel.description.trim()
+        }
+
+        // 调用更新函数
+        onModelUpdate(updatedModel)
+
+        // 显示成功提示
+        console.log('模型信息已更新:', updatedModel)
+    }
 
     return (
         <motion.div
@@ -170,13 +209,12 @@ function ParameterSettingsModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50"
-            onClick={onClose}
         >
             <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
-                className={`rounded-2xl border w-full max-w-md max-h-[80vh] overflow-y-auto ${isDarkMode
+                className={`rounded-2xl border w-full max-w-2xl max-h-[80vh] overflow-hidden ${isDarkMode
                     ? 'bg-black/80 backdrop-blur-md border-white/20'
                     : 'bg-white/90 backdrop-blur-md border-gray-200'
                     }`}
@@ -187,7 +225,7 @@ function ParameterSettingsModal({
                     <div className="flex items-center justify-between w-full">
                         <h3 className={`text-lg font-medium flex items-center ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
                             <Settings size={20} className="mr-2" />
-                            参数设置
+                            模型设置 - {selectedModel.name}
                         </h3>
                         <div className="flex items-center space-x-2">
                             <button
@@ -196,7 +234,7 @@ function ParameterSettingsModal({
                                     ? 'hover:bg-white/10 text-white/70'
                                     : 'hover:bg-gray-200 text-gray-600'
                                     }`}
-                                title="查看参数说明"
+                                title="设置说明"
                             >
                                 <HelpCircle size={16} />
                             </button>
@@ -213,155 +251,404 @@ function ParameterSettingsModal({
                     </div>
                 </div>
 
-                {/* 参数设置内容 */}
-                <div className="p-4 space-y-4">
-                    {/* Temperature */}
-                    <div>
-                        <div className="flex justify-between items-center mb-2">
-                            <label className={`text-sm ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
-                                温度 (Temperature)
-                            </label>
-                            <input
-                                type="number"
-                                min="0"
-                                max="2"
-                                step="0.1"
-                                value={modelParams.temperature}
-                                onChange={(e) => onParamUpdate('temperature', parseFloat(e.target.value))}
-                                className={`w-16 px-2 py-1 border rounded text-xs ${isDarkMode
-                                    ? 'bg-white/10 border-white/20 text-white'
-                                    : 'bg-gray-50 border-gray-300 text-gray-900'
-                                    }`}
-                            />
-                        </div>
-                        <input
-                            type="range"
-                            min="0"
-                            max="2"
-                            step="0.1"
-                            value={modelParams.temperature}
-                            onChange={(e) => onParamUpdate('temperature', parseFloat(e.target.value))}
-                            className="w-full"
-                        />
-                    </div>
+                {/* 标签页导航 */}
+                <div className={`flex border-b ${isDarkMode ? 'border-white/10' : 'border-gray-200'}`}>
+                    {[
+                        { key: 'info', label: '模型信息', icon: '📋' },
+                        { key: 'config', label: 'API配置', icon: '🔧' },
+                        { key: 'params', label: '参数设置', icon: '⚙️' }
+                    ].map((tab) => (
+                        <button
+                            key={tab.key}
+                            onClick={() => setActiveTab(tab.key as any)}
+                            className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${activeTab === tab.key
+                                ? isDarkMode
+                                    ? 'text-blue-400 border-b-2 border-blue-400 bg-blue-500/10'
+                                    : 'text-blue-600 border-b-2 border-blue-600 bg-blue-50'
+                                : isDarkMode
+                                    ? 'text-white/60 hover:text-white/80'
+                                    : 'text-gray-600 hover:text-gray-900'
+                                }`}
+                        >
+                            <span className="mr-2">{tab.icon}</span>
+                            {tab.label}
+                        </button>
+                    ))}
+                </div>
 
-                    {/* Max Tokens */}
-                    <div>
-                        <div className="flex justify-between items-center mb-2">
-                            <label className={`text-sm ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
-                                最大Token
-                            </label>
-                            <input
-                                type="number"
-                                min="1"
-                                max={selectedModel.maxTokens}
-                                value={modelParams.maxTokens}
-                                onChange={(e) => onParamUpdate('maxTokens', parseInt(e.target.value))}
-                                className={`w-20 px-2 py-1 border rounded text-xs ${isDarkMode
-                                    ? 'bg-white/10 border-white/20 text-white'
-                                    : 'bg-gray-50 border-gray-300 text-gray-900'
-                                    }`}
-                            />
-                        </div>
-                        <input
-                            type="range"
-                            min="1"
-                            max={selectedModel.maxTokens}
-                            value={modelParams.maxTokens}
-                            onChange={(e) => onParamUpdate('maxTokens', parseInt(e.target.value))}
-                            className="w-full"
-                        />
-                    </div>
+                {/* 内容区域 */}
+                <div className="p-6 overflow-y-auto max-h-[60vh]">
+                    {/* 模型信息标签页 */}
+                    {activeTab === 'info' && (
+                        <div className="space-y-6">
+                            <div className={`p-4 rounded-lg ${isDarkMode ? 'bg-white/5' : 'bg-gray-50'}`}>
+                                <h4 className={`text-lg font-semibold mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                                    编辑模型信息
+                                </h4>
 
-                    {/* Top P */}
-                    <div>
-                        <div className="flex justify-between items-center mb-2">
-                            <label className={`text-sm ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
-                                Top P
-                            </label>
-                            <input
-                                type="number"
-                                min="0"
-                                max="1"
-                                step="0.1"
-                                value={modelParams.topP}
-                                onChange={(e) => onParamUpdate('topP', parseFloat(e.target.value))}
-                                className={`w-16 px-2 py-1 border rounded text-xs ${isDarkMode
-                                    ? 'bg-white/10 border-white/20 text-white'
-                                    : 'bg-gray-50 border-gray-300 text-gray-900'
-                                    }`}
-                            />
-                        </div>
-                        <input
-                            type="range"
-                            min="0"
-                            max="1"
-                            step="0.1"
-                            value={modelParams.topP}
-                            onChange={(e) => onParamUpdate('topP', parseFloat(e.target.value))}
-                            className="w-full"
-                        />
-                    </div>
+                                {/* 模型ID - 只读 */}
+                                <div className="mb-4">
+                                    <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                        模型ID
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={selectedModel.id}
+                                        disabled
+                                        className={`w-full px-3 py-2 border rounded-lg ${isDarkMode
+                                            ? 'bg-white/5 border-white/10 text-white/50 cursor-not-allowed'
+                                            : 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed'
+                                            }`}
+                                    />
+                                    <p className={`mt-1 text-xs ${isDarkMode ? 'text-white/40' : 'text-gray-400'}`}>
+                                        模型ID不可修改，用于系统内部识别
+                                    </p>
+                                </div>
 
-                    {/* Frequency Penalty */}
-                    <div>
-                        <div className="flex justify-between items-center mb-2">
-                            <label className={`text-sm ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
-                                频率惩罚
-                            </label>
-                            <input
-                                type="number"
-                                min="-2"
-                                max="2"
-                                step="0.1"
-                                value={modelParams.frequencyPenalty}
-                                onChange={(e) => onParamUpdate('frequencyPenalty', parseFloat(e.target.value))}
-                                className={`w-16 px-2 py-1 border rounded text-xs ${isDarkMode
-                                    ? 'bg-white/10 border-white/20 text-white'
-                                    : 'bg-gray-50 border-gray-300 text-gray-900'
-                                    }`}
-                            />
-                        </div>
-                        <input
-                            type="range"
-                            min="-2"
-                            max="2"
-                            step="0.1"
-                            value={modelParams.frequencyPenalty}
-                            onChange={(e) => onParamUpdate('frequencyPenalty', parseFloat(e.target.value))}
-                            className="w-full"
-                        />
-                    </div>
+                                {/* 模型名称 */}
+                                <div className="mb-4">
+                                    <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                        模型名称 <span className="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={localModel.name}
+                                        onChange={(e) => setLocalModel(prev => ({ ...prev, name: e.target.value }))}
+                                        placeholder="输入模型显示名称..."
+                                        className={`w-full px-3 py-2 border rounded-lg ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white placeholder-white/40'
+                                            : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500'
+                                            }`}
+                                    />
+                                </div>
 
-                    {/* Presence Penalty */}
-                    <div>
-                        <div className="flex justify-between items-center mb-2">
-                            <label className={`text-sm ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
-                                存在惩罚
-                            </label>
-                            <input
-                                type="number"
-                                min="-2"
-                                max="2"
-                                step="0.1"
-                                value={modelParams.presencePenalty}
-                                onChange={(e) => onParamUpdate('presencePenalty', parseFloat(e.target.value))}
-                                className={`w-16 px-2 py-1 border rounded text-xs ${isDarkMode
-                                    ? 'bg-white/10 border-white/20 text-white'
-                                    : 'bg-gray-50 border-gray-300 text-gray-900'
-                                    }`}
-                            />
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    {/* 提供商 */}
+                                    <div>
+                                        <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            提供商 <span className="text-red-500">*</span>
+                                        </label>
+                                        <select
+                                            value={localModel.provider}
+                                            onChange={(e) => setLocalModel(prev => ({ ...prev, provider: e.target.value }))}
+                                            className={`w-full px-3 py-2 border rounded-lg ${isDarkMode
+                                                ? 'bg-white/10 border-white/20 text-white'
+                                                : 'bg-white border-gray-300 text-gray-900'
+                                                }`}
+                                        >
+                                            <option value="OpenAI">OpenAI</option>
+                                            <option value="Anthropic">Anthropic</option>
+                                            <option value="Google">Google</option>
+                                            <option value="Meta">Meta</option>
+                                            <option value="Mistral">Mistral</option>
+                                            <option value="Cohere">Cohere</option>
+                                            <option value="Ollama">Ollama</option>
+                                            <option value="Custom">自定义</option>
+                                        </select>
+                                    </div>
+
+                                    {/* 最大Token数 */}
+                                    <div>
+                                        <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            最大Token数 <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            max="1000000"
+                                            value={localModel.maxTokens}
+                                            onChange={(e) => setLocalModel(prev => ({ ...prev, maxTokens: parseInt(e.target.value) || 1 }))}
+                                            className={`w-full px-3 py-2 border rounded-lg ${isDarkMode
+                                                ? 'bg-white/10 border-white/20 text-white'
+                                                : 'bg-white border-gray-300 text-gray-900'
+                                                }`}
+                                        />
+                                        <p className={`mt-1 text-xs ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                            模型支持的最大Token数量
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* 模型描述 */}
+                                <div className="mb-6">
+                                    <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                        模型描述
+                                    </label>
+                                    <textarea
+                                        value={localModel.description}
+                                        onChange={(e) => setLocalModel(prev => ({ ...prev, description: e.target.value }))}
+                                        placeholder="输入模型的详细描述..."
+                                        rows={4}
+                                        className={`w-full px-3 py-2 border rounded-lg resize-none ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white placeholder-white/40'
+                                            : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500'
+                                            }`}
+                                    />
+                                    <p className={`mt-1 text-xs ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                        描述模型的特点、用途和能力
+                                    </p>
+                                </div>
+
+                                {/* 保存按钮 */}
+                                <div className="flex justify-end space-x-3">
+                                    <button
+                                        onClick={() => setLocalModel(selectedModel)}
+                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isDarkMode
+                                            ? 'bg-white/10 hover:bg-white/20 text-white/70'
+                                            : 'bg-gray-200 hover:bg-gray-300 text-gray-700'
+                                            }`}
+                                    >
+                                        重置
+                                    </button>
+                                    <button
+                                        onClick={handleSaveModelConfig}
+                                        disabled={!localModel.name.trim() || !localModel.provider.trim() || localModel.maxTokens < 1}
+                                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${!localModel.name.trim() || !localModel.provider.trim() || localModel.maxTokens < 1
+                                            ? isDarkMode
+                                                ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                                                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                            : isDarkMode
+                                                ? 'bg-blue-500 hover:bg-blue-600 text-white'
+                                                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                            }`}
+                                    >
+                                        保存模型信息
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                        <input
-                            type="range"
-                            min="-2"
-                            max="2"
-                            step="0.1"
-                            value={modelParams.presencePenalty}
-                            onChange={(e) => onParamUpdate('presencePenalty', parseFloat(e.target.value))}
-                            className="w-full"
-                        />
-                    </div>
+                    )}
+
+                    {/* API配置标签页 */}
+                    {activeTab === 'config' && (
+                        <div className="space-y-4">
+                            <div>
+                                <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                    API密钥
+                                </label>
+                                <input
+                                    type="password"
+                                    value={localModel.apiKey || ''}
+                                    onChange={(e) => setLocalModel(prev => ({ ...prev, apiKey: e.target.value }))}
+                                    placeholder="输入API密钥..."
+                                    className={`w-full px-3 py-2 border rounded-lg ${isDarkMode
+                                        ? 'bg-white/10 border-white/20 text-white placeholder-white/40'
+                                        : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500'
+                                        }`}
+                                />
+                                <p className={`mt-1 text-xs ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                    留空将使用环境变量配置的默认API密钥
+                                </p>
+                            </div>
+                            <div>
+                                <label className={`block text-sm font-medium mb-2 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                    Base URL
+                                </label>
+                                <input
+                                    type="url"
+                                    value={localModel.baseURL || ''}
+                                    onChange={(e) => setLocalModel(prev => ({ ...prev, baseURL: e.target.value }))}
+                                    placeholder="https://api.openai.com/v1"
+                                    className={`w-full px-3 py-2 border rounded-lg ${isDarkMode
+                                        ? 'bg-white/10 border-white/20 text-white placeholder-white/40'
+                                        : 'bg-white border-gray-300 text-gray-900 placeholder-gray-500'
+                                        }`}
+                                />
+                                <p className={`mt-1 text-xs ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                    API请求的基础URL，用于代理或自托管服务
+                                </p>
+                            </div>
+                            <div className="flex justify-end">
+                                <button
+                                    onClick={handleSaveModelConfig}
+                                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isDarkMode
+                                        ? 'bg-blue-500 hover:bg-blue-600 text-white'
+                                        : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                        }`}
+                                >
+                                    保存API配置
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 参数设置标签页 */}
+                    {activeTab === 'params' && (
+                        <div className="space-y-6">
+                            {/* Temperature */}
+                            <div>
+                                <div className="flex justify-between items-center mb-3">
+                                    <div>
+                                        <label className={`text-sm font-medium ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            温度 (Temperature)
+                                        </label>
+                                        <p className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                            控制输出的随机性，值越高越随机
+                                        </p>
+                                    </div>
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        max="2"
+                                        step="0.1"
+                                        value={modelParams.temperature}
+                                        onChange={(e) => onParamUpdate('temperature', parseFloat(e.target.value))}
+                                        className={`w-20 px-2 py-1 border rounded text-sm ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white'
+                                            : 'bg-gray-50 border-gray-300 text-gray-900'
+                                            }`}
+                                    />
+                                </div>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="2"
+                                    step="0.1"
+                                    value={modelParams.temperature}
+                                    onChange={(e) => onParamUpdate('temperature', parseFloat(e.target.value))}
+                                    className="w-full"
+                                />
+                            </div>
+
+                            {/* Max Tokens */}
+                            <div>
+                                <div className="flex justify-between items-center mb-3">
+                                    <div>
+                                        <label className={`text-sm font-medium ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            最大Token数
+                                        </label>
+                                        <p className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                            生成内容的最大长度限制
+                                        </p>
+                                    </div>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        max={selectedModel.maxTokens}
+                                        value={modelParams.maxTokens}
+                                        onChange={(e) => onParamUpdate('maxTokens', parseInt(e.target.value))}
+                                        className={`w-24 px-2 py-1 border rounded text-sm ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white'
+                                            : 'bg-gray-50 border-gray-300 text-gray-900'
+                                            }`}
+                                    />
+                                </div>
+                                <input
+                                    type="range"
+                                    min="1"
+                                    max={selectedModel.maxTokens}
+                                    value={modelParams.maxTokens}
+                                    onChange={(e) => onParamUpdate('maxTokens', parseInt(e.target.value))}
+                                    className="w-full"
+                                />
+                            </div>
+
+                            {/* Top P */}
+                            <div>
+                                <div className="flex justify-between items-center mb-3">
+                                    <div>
+                                        <label className={`text-sm font-medium ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            Top P
+                                        </label>
+                                        <p className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                            核心采样，控制词汇的多样性
+                                        </p>
+                                    </div>
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        max="1"
+                                        step="0.1"
+                                        value={modelParams.topP}
+                                        onChange={(e) => onParamUpdate('topP', parseFloat(e.target.value))}
+                                        className={`w-20 px-2 py-1 border rounded text-sm ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white'
+                                            : 'bg-gray-50 border-gray-300 text-gray-900'
+                                            }`}
+                                    />
+                                </div>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    step="0.1"
+                                    value={modelParams.topP}
+                                    onChange={(e) => onParamUpdate('topP', parseFloat(e.target.value))}
+                                    className="w-full"
+                                />
+                            </div>
+
+                            {/* Frequency Penalty */}
+                            <div>
+                                <div className="flex justify-between items-center mb-3">
+                                    <div>
+                                        <label className={`text-sm font-medium ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            频率惩罚
+                                        </label>
+                                        <p className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                            减少重复词汇的出现频率
+                                        </p>
+                                    </div>
+                                    <input
+                                        type="number"
+                                        min="-2"
+                                        max="2"
+                                        step="0.1"
+                                        value={modelParams.frequencyPenalty}
+                                        onChange={(e) => onParamUpdate('frequencyPenalty', parseFloat(e.target.value))}
+                                        className={`w-20 px-2 py-1 border rounded text-sm ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white'
+                                            : 'bg-gray-50 border-gray-300 text-gray-900'
+                                            }`}
+                                    />
+                                </div>
+                                <input
+                                    type="range"
+                                    min="-2"
+                                    max="2"
+                                    step="0.1"
+                                    value={modelParams.frequencyPenalty}
+                                    onChange={(e) => onParamUpdate('frequencyPenalty', parseFloat(e.target.value))}
+                                    className="w-full"
+                                />
+                            </div>
+
+                            {/* Presence Penalty */}
+                            <div>
+                                <div className="flex justify-between items-center mb-3">
+                                    <div>
+                                        <label className={`text-sm font-medium ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                                            存在惩罚
+                                        </label>
+                                        <p className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                            鼓励谈论新主题，避免重复
+                                        </p>
+                                    </div>
+                                    <input
+                                        type="number"
+                                        min="-2"
+                                        max="2"
+                                        step="0.1"
+                                        value={modelParams.presencePenalty}
+                                        onChange={(e) => onParamUpdate('presencePenalty', parseFloat(e.target.value))}
+                                        className={`w-20 px-2 py-1 border rounded text-sm ${isDarkMode
+                                            ? 'bg-white/10 border-white/20 text-white'
+                                            : 'bg-gray-50 border-gray-300 text-gray-900'
+                                            }`}
+                                    />
+                                </div>
+                                <input
+                                    type="range"
+                                    min="-2"
+                                    max="2"
+                                    step="0.1"
+                                    value={modelParams.presencePenalty}
+                                    onChange={(e) => onParamUpdate('presencePenalty', parseFloat(e.target.value))}
+                                    className="w-full"
+                                />
+                            </div>
+                        </div>
+                    )}
                 </div>
             </motion.div>
         </motion.div>
@@ -377,36 +664,71 @@ function DraggableParameterHelpWindow({ isDarkMode, onClose }: { isDarkMode: boo
     const [dragStart, setDragStart] = useState({ x: 0, y: 0 })
     const windowRef = useRef<HTMLDivElement>(null)
 
-    const parameterDescriptions = [
+    const settingsSections = [
         {
-            name: '温度 (Temperature)',
-            range: '0.0 - 2.0',
-            description: '控制回复的随机性和创造性。较低的值（如0.1）会产生更确定和一致的回复，较高的值（如1.5）会产生更有创造性和多样化的回复。',
-            recommendation: '推荐值：0.7（平衡创造性和一致性）'
+            title: '📋 模型信息',
+            items: [
+                {
+                    name: '模型名称',
+                    description: '用于显示的模型名称，可以自定义为更容易识别的名称。',
+                    tip: '建议使用简洁明了的名称，如"GPT-4 聊天"或"Claude 3.5 Sonnet"'
+                },
+                {
+                    name: '提供商',
+                    description: '模型的服务提供商，影响API调用方式和参数配置。',
+                    tip: '选择正确的提供商以确保API兼容性'
+                },
+                {
+                    name: '最大Token数',
+                    description: '模型支持的最大上下文长度，包括输入和输出的总Token数。',
+                    tip: '根据实际需求设置，过大可能增加成本，过小可能影响对话连续性'
+                }
+            ]
         },
         {
-            name: '最大Token',
-            range: '1 - 4096',
-            description: '限制AI回复的最大长度。1个Token大约等于0.75个英文单词或1个中文字符。较高的值允许更长的回复，但会消耗更多资源。',
-            recommendation: '推荐值：2048（适合大多数对话）'
+            title: '🔧 API配置',
+            items: [
+                {
+                    name: 'API密钥',
+                    description: '用于身份验证的密钥。留空将使用环境变量中的默认配置。',
+                    tip: '为了安全，建议使用环境变量配置而不是在界面中直接输入'
+                },
+                {
+                    name: 'Base URL',
+                    description: 'API请求的基础地址，支持代理服务或自托管服务。',
+                    tip: '使用代理时，确保URL格式正确且服务可访问'
+                }
+            ]
         },
         {
-            name: 'Top P',
-            range: '0.0 - 1.0',
-            description: '核采样参数，控制AI从多少个最可能的词汇中选择。较低的值会使回复更集中和一致，较高的值会增加词汇的多样性。',
-            recommendation: '推荐值：1.0（使用全部词汇表）'
-        },
-        {
-            name: '频率惩罚 (Frequency Penalty)',
-            range: '-2.0 - 2.0',
-            description: '减少重复词汇的使用。正值会惩罚已经出现过的词汇，使回复更加多样化；负值则相反。',
-            recommendation: '推荐值：0.0（无惩罚）'
-        },
-        {
-            name: '存在惩罚 (Presence Penalty)',
-            range: '-2.0 - 2.0',
-            description: '鼓励AI讨论新话题。正值会惩罚已经提到过的主题，促使AI探索新的话题；负值则相反。',
-            recommendation: '推荐值：0.0（无惩罚）'
+            title: '⚙️ 参数设置',
+            items: [
+                {
+                    name: '温度 (Temperature)',
+                    description: '控制回复的随机性和创造性。值越高，回复越有创造性但可能不够准确。',
+                    tip: '创意任务使用0.8-1.2，准确性要求高的任务使用0.1-0.5'
+                },
+                {
+                    name: '最大Token',
+                    description: '单次回复的最大长度限制，影响回复的详细程度。',
+                    tip: '长文本生成使用2048-4096，简短回复使用512-1024'
+                },
+                {
+                    name: 'Top P',
+                    description: '核采样参数，控制词汇选择的多样性。',
+                    tip: '一般保持在0.9-1.0之间，较低值会使回复更保守'
+                },
+                {
+                    name: '频率惩罚',
+                    description: '减少重复词汇的使用，提高回复的多样性。',
+                    tip: '避免重复时设置0.1-0.5，允许重复时保持0.0'
+                },
+                {
+                    name: '存在惩罚',
+                    description: '鼓励探索新话题，减少话题重复。',
+                    tip: '鼓励创新讨论时设置0.1-0.5，保持专注时使用0.0'
+                }
+            ]
         }
     ]
 
@@ -499,7 +821,7 @@ function DraggableParameterHelpWindow({ isDarkMode, onClose }: { isDarkMode: boo
                         <Move size={16} className={`mr-2 ${isDarkMode ? 'text-white/50' : 'text-gray-400'}`} />
                         <h3 className={`text-lg font-medium flex items-center ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
                             <HelpCircle size={20} className="mr-2" />
-                            参数说明
+                            设置说明
                         </h3>
                     </div>
                     <button
@@ -514,136 +836,57 @@ function DraggableParameterHelpWindow({ isDarkMode, onClose }: { isDarkMode: boo
                 </div>
 
                 {/* 内容区域 */}
-                <div className="p-4 space-y-4 max-h-[500px] overflow-y-auto">
-                    {parameterDescriptions.map((param, index) => (
-                        <div key={index} className={`p-3 rounded-lg border ${isDarkMode
-                            ? 'bg-white/5 border-white/10'
-                            : 'bg-gray-50 border-gray-200'
-                            }`}>
-                            <div className="flex items-center justify-between mb-2">
-                                <h4 className={`font-medium text-sm ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                                    {param.name}
-                                </h4>
-                                <span className={`text-xs px-2 py-1 rounded ${isDarkMode
-                                    ? 'bg-blue-500/20 text-blue-400'
-                                    : 'bg-blue-100 text-blue-600'
-                                    }`}>
-                                    {param.range}
-                                </span>
-                            </div>
-                            <p className={`text-xs mb-2 leading-relaxed ${isDarkMode ? 'text-white/70' : 'text-gray-600'}`}>
-                                {param.description}
-                            </p>
-                            <div className={`text-xs p-2 rounded ${isDarkMode
-                                ? 'bg-green-500/10 text-green-400'
-                                : 'bg-green-50 text-green-600'
-                                }`}>
-                                💡 {param.recommendation}
+                <div className="p-4 space-y-6 max-h-[500px] overflow-y-auto">
+                    {settingsSections.map((section, sectionIndex) => (
+                        <div key={sectionIndex} className="space-y-3">
+                            {/* 分区标题 */}
+                            <h4 className={`font-medium text-base ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                                {section.title}
+                            </h4>
+
+                            {/* 分区内容 */}
+                            <div className="space-y-3">
+                                {section.items.map((item, itemIndex) => (
+                                    <div key={itemIndex} className={`p-3 rounded-lg border ${isDarkMode
+                                        ? 'bg-white/5 border-white/10'
+                                        : 'bg-gray-50 border-gray-200'
+                                        }`}>
+                                        <h5 className={`font-medium text-sm mb-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                                            {item.name}
+                                        </h5>
+                                        <p className={`text-xs mb-2 leading-relaxed ${isDarkMode ? 'text-white/70' : 'text-gray-600'}`}>
+                                            {item.description}
+                                        </p>
+                                        <div className={`text-xs p-2 rounded ${isDarkMode
+                                            ? 'bg-blue-500/10 text-blue-400'
+                                            : 'bg-blue-50 text-blue-600'
+                                            }`}>
+                                            💡 {item.tip}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     ))}
 
-                    {/* 底部提示 */}
-                    <div className={`p-3 rounded-lg ${isDarkMode
-                        ? 'bg-yellow-500/10 border border-yellow-400/20'
-                        : 'bg-yellow-50 border border-yellow-200'
+                    {/* 总体说明 */}
+                    <div className={`p-4 rounded-lg ${isDarkMode
+                        ? 'bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-400/20'
+                        : 'bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200'
                         }`}>
-                        <p className={`text-xs ${isDarkMode ? 'text-yellow-300' : 'text-yellow-700'}`}>
-                            <strong>提示：</strong> 调整这些参数可以显著影响AI的回复风格。建议先使用默认值，然后根据需要逐步调整。
-                        </p>
+                        <h4 className={`font-medium text-sm mb-2 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                            🎯 使用建议
+                        </h4>
+                        <ul className={`text-xs space-y-1 ${isDarkMode ? 'text-white/80' : 'text-gray-700'}`}>
+                            <li>• <strong>新手用户：</strong> 建议先使用默认设置，熟悉后再调整参数</li>
+                            <li>• <strong>创意工作：</strong> 适当提高温度值，降低重复惩罚</li>
+                            <li>• <strong>专业任务：</strong> 降低温度值，提高准确性和一致性</li>
+                            <li>• <strong>长对话：</strong> 合理设置最大Token数，平衡成本和体验</li>
+                        </ul>
                     </div>
                 </div>
             </motion.div>
         </motion.div>
-    )
-}
-
-/**
- * 模型卡片模板组件
- * 为所有AI模型提供统一的卡片模板，包含三个标准功能：清空对话、导出对话、参数设置
- */
-function ModelCard({
-    model,
-    isDarkMode,
-    onClearMessages,
-    onExportChat,
-    onOpenPromptSettings,
-    onOpenSettings
-}: {
-    model: AIModel
-    isDarkMode: boolean
-    onClearMessages: () => void
-    onExportChat: () => void
-    onOpenPromptSettings: () => void
-    onOpenSettings: () => void
-}) {
-    return (
-        <div className={`p-3 rounded-lg border ${isDarkMode
-            ? 'border-blue-400/50 bg-blue-500/10'
-            : 'border-blue-500 bg-blue-50'
-            }`}>
-            <div className="flex items-start justify-between">
-                <div className="flex-1">
-                    <div className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                        {model.name}
-                    </div>
-                    <div className={`text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                        {model.provider}
-                    </div>
-                    <div className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
-                        {model.description}
-                    </div>
-                </div>
-                <div className="flex flex-col items-end space-y-1 ml-2">
-                    {/* 第一行：清空和导出按钮 */}
-                    <div className="flex items-center space-x-1">
-                        <button
-                            onClick={onClearMessages}
-                            className={`p-1.5 rounded-lg transition-colors ${isDarkMode
-                                ? 'hover:bg-white/10 text-white/70'
-                                : 'hover:bg-gray-200 text-gray-600'
-                                }`}
-                            title="清空对话"
-                        >
-                            <RotateCcw size={14} />
-                        </button>
-                        <button
-                            onClick={onExportChat}
-                            className={`p-1.5 rounded-lg transition-colors ${isDarkMode
-                                ? 'hover:bg-white/10 text-white/70'
-                                : 'hover:bg-gray-200 text-gray-600'
-                                }`}
-                            title="导出对话"
-                        >
-                            <Download size={14} />
-                        </button>
-                    </div>
-                    {/* 第二行：提示词设置和参数设置按钮 */}
-                    <div className="flex items-center space-x-1">
-                        <button
-                            onClick={onOpenPromptSettings}
-                            className={`p-1.5 rounded-lg transition-colors ${isDarkMode
-                                ? 'hover:bg-white/10 text-white/70'
-                                : 'hover:bg-gray-200 text-gray-600'
-                                }`}
-                            title="提示词设置"
-                        >
-                            <MessageSquare size={14} />
-                        </button>
-                        <button
-                            onClick={onOpenSettings}
-                            className={`p-1.5 rounded-lg transition-colors ${isDarkMode
-                                ? 'hover:bg-white/10 text-white/70'
-                                : 'hover:bg-gray-200 text-gray-600'
-                                }`}
-                            title="参数设置"
-                        >
-                            <Settings size={14} />
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
     )
 }
 
@@ -653,11 +896,15 @@ function ModelCard({
  */
 export default function AISettingsPanel({
     selectedModel,
+    models,
     modelParams,
     isDarkMode,
     chatSessions,
     onParamUpdate,
+    onModelUpdate,
+    onSwitchModel,
     onClearMessages,
+    onStartNewChat,
     onExportChat,
     onOpenPromptSettings,
     onCloseSidebar,
@@ -666,7 +913,7 @@ export default function AISettingsPanel({
     onRenameChatSession,
     onDeleteChatSession
 }: AISettingsPanelProps) {
-    const [showParameterSettings, setShowParameterSettings] = useState(false)
+    const [showModelSettings, setShowModelSettings] = useState(false)
     const [showGlobalHelp, setShowGlobalHelp] = useState(false)
     const [showChatHistory, setShowChatHistory] = useState(false)
 
@@ -690,27 +937,51 @@ export default function AISettingsPanel({
                             </h4>
                             <div className="flex items-center space-x-2">
                                 {showChatHistory ? (
-                                    <button
-                                        onClick={() => setShowChatHistory(false)}
-                                        className={`p-2 rounded-lg transition-colors ${isDarkMode
-                                            ? 'bg-white/10 hover:bg-white/20 text-white/70'
-                                            : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
-                                            }`}
-                                        title="返回模型列表"
-                                    >
-                                        <ChevronRight size={18} />
-                                    </button>
+                                    <>
+                                        <button
+                                            onClick={onStartNewChat}
+                                            className={`p-2 rounded-lg transition-colors ${isDarkMode
+                                                ? 'bg-blue-500/20 hover:bg-blue-500/30 text-blue-400'
+                                                : 'bg-blue-100 hover:bg-blue-200 text-blue-600'
+                                                }`}
+                                            title="新建对话"
+                                        >
+                                            <Plus size={18} />
+                                        </button>
+                                        <button
+                                            onClick={() => setShowChatHistory(false)}
+                                            className={`p-2 rounded-lg transition-colors ${isDarkMode
+                                                ? 'bg-white/10 hover:bg-white/20 text-white/70'
+                                                : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
+                                                }`}
+                                            title="返回模型列表"
+                                        >
+                                            <ChevronRight size={18} />
+                                        </button>
+                                    </>
                                 ) : (
-                                    <button
-                                        onClick={() => setShowChatHistory(true)}
-                                        className={`p-2 rounded-lg transition-colors ${isDarkMode
-                                            ? 'bg-white/10 hover:bg-white/20 text-white/70'
-                                            : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
-                                            }`}
-                                        title="历史对话"
-                                    >
-                                        <History size={18} />
-                                    </button>
+                                    <>
+                                        <button
+                                            onClick={onStartNewChat}
+                                            className={`p-2 rounded-lg transition-colors ${isDarkMode
+                                                ? 'bg-blue-500/20 hover:bg-blue-500/30 text-blue-400'
+                                                : 'bg-blue-100 hover:bg-blue-200 text-blue-600'
+                                                }`}
+                                            title="新建对话"
+                                        >
+                                            <Plus size={18} />
+                                        </button>
+                                        <button
+                                            onClick={() => setShowChatHistory(true)}
+                                            className={`p-2 rounded-lg transition-colors ${isDarkMode
+                                                ? 'bg-white/10 hover:bg-white/20 text-white/70'
+                                                : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
+                                                }`}
+                                            title="历史对话"
+                                        >
+                                            <History size={18} />
+                                        </button>
+                                    </>
                                 )}
                                 <button
                                     onClick={onCloseSidebar}
@@ -760,55 +1031,120 @@ export default function AISettingsPanel({
                             </div>
                         ) : (
                             /* 模型列表 */
-                            <ModelCard
-                                model={selectedModel}
-                                isDarkMode={isDarkMode}
-                                onClearMessages={onClearMessages}
-                                onExportChat={onExportChat}
-                                onOpenPromptSettings={onOpenPromptSettings}
-                                onOpenSettings={() => setShowParameterSettings(true)}
-                            />
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <h4 className={`text-lg font-semibold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                                        AI 模型
+                                    </h4>
+                                </div>
+
+                                {models.map((model) => (
+                                    <div
+                                        key={model.id}
+                                        className={`p-3 rounded-lg border cursor-pointer transition-all ${selectedModel.id === model.id
+                                            ? isDarkMode
+                                                ? 'border-blue-400/50 bg-blue-500/10 ring-1 ring-blue-400/30'
+                                                : 'border-blue-500 bg-blue-50 ring-1 ring-blue-500/30'
+                                            : isDarkMode
+                                                ? 'border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20'
+                                                : 'border-gray-200 bg-gray-50 hover:bg-gray-100 hover:border-gray-300'
+                                            }`}
+                                        onClick={selectedModel.id !== model.id ? () => onSwitchModel(model) : undefined}
+                                    >
+                                        <div className="flex items-start justify-between">
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-center">
+                                                    <div className={`text-sm font-medium truncate ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                                                        {model.name}
+                                                    </div>
+                                                    {selectedModel.id === model.id && (
+                                                        <div className={`ml-2 px-2 py-1 text-xs rounded-full ${isDarkMode
+                                                            ? 'bg-blue-500/20 text-blue-400 border border-blue-400/30'
+                                                            : 'bg-blue-100 text-blue-600 border border-blue-200'
+                                                            }`}>
+                                                            当前
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                <div className={`text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
+                                                    {model.provider}
+                                                </div>
+                                                <div className={`text-xs mt-1 truncate ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                                                    {model.description}
+                                                </div>
+                                            </div>
+                                            <div className="flex flex-col items-end space-y-1 ml-2" onClick={(e) => e.stopPropagation()}>
+                                                {/* 第一行：清空和导出按钮 */}
+                                                <div className="flex items-center space-x-1">
+                                                    <button
+                                                        onClick={onClearMessages}
+                                                        className={`p-1.5 rounded-lg transition-colors ${isDarkMode
+                                                            ? 'hover:bg-white/10 text-white/70'
+                                                            : 'hover:bg-gray-200 text-gray-600'
+                                                            }`}
+                                                        title="清空对话"
+                                                    >
+                                                        <RotateCcw size={14} />
+                                                    </button>
+                                                    <button
+                                                        onClick={onExportChat}
+                                                        className={`p-1.5 rounded-lg transition-colors ${isDarkMode
+                                                            ? 'hover:bg-white/10 text-white/70'
+                                                            : 'hover:bg-gray-200 text-gray-600'
+                                                            }`}
+                                                        title="导出对话"
+                                                    >
+                                                        <Download size={14} />
+                                                    </button>
+                                                </div>
+                                                {/* 第二行：提示词设置和参数设置按钮 */}
+                                                <div className="flex items-center space-x-1">
+                                                    <button
+                                                        onClick={onOpenPromptSettings}
+                                                        className={`p-1.5 rounded-lg transition-colors ${isDarkMode
+                                                            ? 'hover:bg-white/10 text-white/70'
+                                                            : 'hover:bg-gray-200 text-gray-600'
+                                                            }`}
+                                                        title="提示词设置"
+                                                    >
+                                                        <MessageSquare size={14} />
+                                                    </button>
+                                                    <button
+                                                        onClick={() => setShowModelSettings(true)}
+                                                        className={`p-1.5 rounded-lg transition-colors ${isDarkMode
+                                                            ? 'hover:bg-white/10 text-white/70'
+                                                            : 'hover:bg-gray-200 text-gray-600'
+                                                            }`}
+                                                        title="设置"
+                                                    >
+                                                        <Settings size={14} />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         )}
                     </div>
 
-                    {/* 未来可以在这里添加更多模型 */}
-                    {/* 
-                    <div className="mb-6">
-                        <h4 className={`font-medium mb-3 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                            可用模型
-                        </h4>
-                        <div className="space-y-3">
-                            {availableModels.map((model, index) => (
-                                <ModelCard
-                                    key={index}
-                                    model={model}
-                                    isDarkMode={isDarkMode}
-                                    onClearMessages={() => handleClearMessages(model)}
-                                    onExportChat={() => handleExportChat(model)}
-                                    onOpenPromptSettings={() => handleOpenPromptSettings(model)}
-                                    onOpenSettings={() => handleOpenSettings(model)}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                    */}
+                    {/* 参数设置弹窗 */}
+                    <AnimatePresence>
+                        {showModelSettings && (
+                            <ModelSettingsModal
+                                selectedModel={selectedModel}
+                                modelParams={modelParams}
+                                isDarkMode={isDarkMode}
+                                onParamUpdate={onParamUpdate}
+                                onModelUpdate={onModelUpdate}
+                                onClose={() => setShowModelSettings(false)}
+                                onShowHelp={() => setShowGlobalHelp(true)}
+                            />
+                        )}
+                    </AnimatePresence>
+
+
                 </div>
-
-                {/* 参数设置弹窗 */}
-                <AnimatePresence>
-                    {showParameterSettings && (
-                        <ParameterSettingsModal
-                            selectedModel={selectedModel}
-                            modelParams={modelParams}
-                            isDarkMode={isDarkMode}
-                            onParamUpdate={onParamUpdate}
-                            onClose={() => setShowParameterSettings(false)}
-                            onShowHelp={() => setShowGlobalHelp(true)}
-                        />
-                    )}
-                </AnimatePresence>
-
-
             </motion.div>
 
             {/* 全局参数说明窗口 - 在最高层级 */}

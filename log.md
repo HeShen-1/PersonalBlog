@@ -315,5 +315,8 @@ export interface ChatSessionAction {
 - 添加组件
   - 音乐播放器
   - 动态图片展示
-- 设置网站图标
 - 实现其他页面功能
+- GitHub Pages部署页面后无法正确使用API
+- 修改模型卡片的设置,点击设置应该先展示模型的api密钥,URL等信息,然后包括参数信息
+- 使用langchain重构代码
+- 新增上传文件的功能

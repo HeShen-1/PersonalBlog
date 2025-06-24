@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 interface SkillsDisplayProps {
     basePath?: string
@@ -27,9 +28,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="SpringBoot"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/springboot.svg`}
                             alt="SpringBoot"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -40,9 +43,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Docker"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/Docker.svg`}
                             alt="Docker"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -53,9 +58,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Idea"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/Idea.svg`}
                             alt="Idea"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -66,9 +73,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Java"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/java.svg`}
                             alt="Java"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -79,9 +88,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Linux"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/linux.svg`}
                             alt="Linux"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -92,9 +103,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="MySQL"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/mysql.svg`}
                             alt="MySQL"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -105,9 +118,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Ollama"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/ollama.svg`}
                             alt="Ollama"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -118,9 +133,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Python"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/Python.svg`}
                             alt="Python"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -131,9 +148,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Pytorch"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/Pytorch.svg`}
                             alt="Pytorch"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -144,9 +163,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Tensorflow"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/TensorFlow.svg`}
                             alt="Tensorflow"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -157,9 +178,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Terminal"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/terminal.svg`}
                             alt="Terminal"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -170,9 +193,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="VSCode"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/vscode.svg`}
                             alt="VSCode"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -183,9 +208,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="TypeScript"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/ts.svg`}
                             alt="TypeScript"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -196,9 +223,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="React"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/React.svg`}
                             alt="React"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -209,9 +238,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Git"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/git.svg`}
                             alt="Git"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -222,9 +253,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="GitHub"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/github.svg`}
                             alt="GitHub"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -235,9 +268,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="JavaScript"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/javascript.svg`}
                             alt="JavaScript"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -248,9 +283,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Vue"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/vue.svg`}
                             alt="Vue"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -261,9 +298,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Node.js"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/node.svg`}
                             alt="Node.js"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>
@@ -274,9 +313,11 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                         whileHover={{ scale: 1.1 }}
                         title="Redis"
                     >
-                        <img
+                        <Image
                             src={`${basePath}/image/svg/redis.svg`}
                             alt="Redis"
+                            width={48}
+                            height={48}
                             className="w-8 h-8 group-hover:scale-110 transition-transform"
                         />
                     </motion.div>

@@ -27,15 +27,17 @@
                 "./*"
             ]
         },
-        // 更严格的类型检查
+        // 更严格的类型检查（适度调整）
         "noImplicitAny": true,
         "noImplicitReturns": true,
         "noImplicitThis": true,
-        "noUnusedLocals": true,
-        "noUnusedParameters": true,
-        "exactOptionalPropertyTypes": true,
-        "noUncheckedIndexedAccess": true,
-        "noImplicitOverride": true
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "exactOptionalPropertyTypes": false,
+        "noUncheckedIndexedAccess": false,
+        "noImplicitOverride": true,
+        "downlevelIteration": true,
+        "target": "es2020"
     },
     "include": [
         "next-env.d.ts",

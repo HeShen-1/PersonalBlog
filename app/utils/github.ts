@@ -23,7 +23,6 @@ export const fetchGitHubContributions = async (username: string): Promise<Contri
                 // 如果不满100个，说明已经是最后一页
                 if (events.length < 100) break
             } else {
-                console.warn(`获取第${page}页事件数据失败`)
                 break
             }
 
@@ -32,7 +31,6 @@ export const fetchGitHubContributions = async (username: string): Promise<Contri
         }
 
         if (allEvents.length > 0) {
-            console.log(`成功获取 ${allEvents.length} 个GitHub事件`)
             return generateContributionsFromEvents(allEvents)
         }
 
@@ -47,7 +45,6 @@ export const fetchGitHubContributions = async (username: string): Promise<Contri
         throw new Error('无法获取GitHub贡献数据')
 
     } catch (error) {
-        console.error('获取GitHub贡献数据失败:', error)
         throw error
     }
 }
@@ -188,7 +185,6 @@ export const generateContributionsFromEvents = (events: GitHubEvent[], contribut
 export const parseContributionsFromHTML = (_html: string): ContributionResult => {
     // 这里可以解析GitHub页面的HTML来提取贡献图数据
     // 由于HTML结构可能变化，这里提供一个简化的实现
-    console.log('尝试从HTML解析贡献数据')
 
     // 如果解析失败，返回基于当前时间的模拟数据
     return generateRealisticContributions()

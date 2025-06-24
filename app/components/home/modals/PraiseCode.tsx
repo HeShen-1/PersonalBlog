@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import Image from 'next/image'
 
 interface PraiseCodeProps {
     onClose: () => void
@@ -42,10 +43,12 @@ export default function PraiseCode({ onClose, basePath }: PraiseCodeProps) {
 
                 <div className="flex justify-center mb-6">
                     <div className="w-64 h-64 bg-white rounded-2xl p-4 shadow-2xl">
-                        <img
+                        <Image
                             src={`${basePath}/image/ZanShangMa.jpg`}
                             alt="赞赏码"
                             className="w-full h-full object-contain"
+                            width={256}
+                            height={256}
                             onError={(e) => {
                                 e.currentTarget.src = `${basePath}/image/pic.png`
                             }}
