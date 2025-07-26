@@ -1,12 +1,12 @@
 'use client'
 
 // React核心导入
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 // 组件导入
 import { useTheme } from './components/ThemeProvider'
-import Navbar from './components/Navbar'
+import PageWrapper from './components/PageWrapper'
 
 // 新的自定义Hooks导入
 import { useProfile } from './hooks/useProfile'
@@ -15,8 +15,6 @@ import { useGitHubContributions } from './hooks/useGitHubContributions'
 
 // 配置数据导入
 import {
-    getBackgroundImages,
-    BLUR_LEVELS,
     getSocialLinks,
     SITE_CONFIGS,
     PROJECT_CONFIGS
@@ -30,13 +28,11 @@ import TimelineSection from './components/home/TimelineSection'
 import GitHubContributions from './components/home/GitHubContributions'
 import SitesSection from './components/home/SitesSection'
 import ProjectsSection from './components/home/ProjectsSection'
-import BackgroundSelector from './components/home/BackgroundSelector'
 import TimeCalendarWidget from './components/home/TimeCalendarWidget'
 
 // 弹窗组件导入
 import EmailCard from './components/home/modals/EmailCard'
 import PraiseCode from './components/home/modals/PraiseCode'
-import AIChat from './components/home/modals/AIChat'
 
 /**
  * 个人博客首页组件
@@ -49,16 +45,10 @@ export default function Home() {
     // 基础路径配置
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
-    // 背景设置状态
-    const [currentBg, setCurrentBg] = useState(`${basePath}/image/bg/Aoyama Hara not old.png`)
-    const [showBgSelector, setShowBgSelector] = useState(false)
-    const [backgroundBlur, setBackgroundBlur] = useState(1)
-
     // 弹窗状态
     const [showPraiseCode, setShowPraiseCode] = useState(false)
     const [showEmailCard, setShowEmailCard] = useState(false)
     const [showCopySuccess, setShowCopySuccess] = useState(false)
-    const [showAIChat, setShowAIChat] = useState(false)
 
     // 使用自定义Hooks管理状态
     const profile = useProfile(basePath)
@@ -66,7 +56,6 @@ export default function Home() {
     const github = useGitHubContributions()
 
     // 获取配置数据
-    const backgroundImages = getBackgroundImages(basePath)
     const socialLinks = getSocialLinks(setShowEmailCard, setShowPraiseCode)
 
     // 邮箱复制处理函数
@@ -81,55 +70,18 @@ export default function Home() {
     }
 
     return (
-        <div className="min-h-screen relative overflow-hidden">
-            {/* 导航栏 */}
-            <Navbar
-                onImageToggle={() => setShowBgSelector(!showBgSelector)}
-                showImageToggle={theme === 'light'}
-                basePath={basePath}
-                onAIToggle={() => setShowAIChat(true)}
-            />
-
-            {/* 背景层 */}
-            {theme === 'dark' ? (
-                <div className="fixed inset-0 bg-black" />
-            ) : (
-                <div
-                    className="fixed inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-                    style={{
-                        backgroundImage: `url('${currentBg}')`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundAttachment: 'fixed'
-                    }}
-                />
-            )}
-
-            <div className={`fixed inset-0 ${theme === 'dark' ? 'bg-black/20' : 'bg-black/30'} ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-sm'}`} />
-
-            {/* 背景选择器组件 */}
-            {theme === 'light' && showBgSelector && (
-                <BackgroundSelector
-                    backgroundImages={backgroundImages}
-                    currentBg={currentBg}
-                    setCurrentBg={setCurrentBg}
-                    backgroundBlur={backgroundBlur}
-                    setBackgroundBlur={setBackgroundBlur}
-                    onClose={() => setShowBgSelector(false)}
-                />
-            )}
-
+        <PageWrapper isHomePage={true}>
             {/* 时间和日历组件 - 右上角浮动定位 */}
             <TimeCalendarWidget />
 
             {/* 主要内容区域 */}
-            <div className="relative z-10 flex min-h-screen navbar-safe-area">
+            <div className="flex flex-col lg:flex-row min-h-screen navbar-safe-area">
                 {/* 左侧栏 */}
                 <motion.div
                     initial={{ x: -300, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ duration: 0.8 }}
-                    className="w-80 p-6 space-y-6 h-fit"
+                    className="w-full lg:w-80 p-4 sm:p-6 space-y-4 sm:space-y-6 h-fit"
                 >
                     {/* 个人信息卡片 */}
                     <ProfileCard
@@ -148,22 +100,22 @@ export default function Home() {
                 </motion.div>
 
                 {/* 主要内容区域 */}
-                <div className="flex-1 p-6 space-y-8 min-h-screen flex flex-col">
+                <div className="flex-1 p-4 sm:p-6 space-y-6 sm:space-y-8 min-h-screen flex flex-col">
                     {/* 欢迎区域 */}
                     <motion.div
                         initial={{ y: -50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="text-left w-80 mb-8"
+                        className="text-left w-full sm:w-80 mb-6 sm:mb-8"
                     >
-                        <h1 className="text-6xl font-bold text-white mb-4">
+                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
                             Hello I&apos;m <span className="bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">River</span>
                         </h1>
 
                         {/* 动态文字效果 */}
-                        <div className="mb-6">
+                        <div className="mb-4 sm:mb-6">
                             <motion.span
-                                className="text-lg bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-medium"
+                                className="text-base sm:text-lg bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-medium"
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{
                                     opacity: 1,
@@ -186,7 +138,7 @@ export default function Home() {
                         </div>
 
                         <motion.p
-                            className="text-lg mb-8"
+                            className="text-base sm:text-lg mb-6 sm:mb-8"
                             initial={{ opacity: 0, scale: 0.8 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.8, delay: 0.7 }}
@@ -209,17 +161,17 @@ export default function Home() {
                         </motion.p>
 
                         {/* 社交链接 */}
-                        <div className="flex space-x-4 mb-8">
+                        <div className="flex space-x-4 mb-6 sm:mb-8">
                             {socialLinks.map((link) => {
                                 if (link.type === 'button') {
                                     return (
                                         <button
                                             key={link.label}
                                             onClick={link.onClick}
-                                            className="p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-white/20 transition-all duration-300"
+                                            className="p-2.5 sm:p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-white/20 transition-all duration-300"
                                             title={link.label}
                                         >
-                                            <link.icon size={20} className="text-white" />
+                                            <link.icon size={18} className="sm:w-5 sm:h-5 text-white" />
                                         </button>
                                     )
                                 } else {
@@ -227,12 +179,12 @@ export default function Home() {
                                         <a
                                             key={link.label}
                                             href={link.href}
-                                            className="p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-white/20 transition-all duration-300"
+                                            className="p-2.5 sm:p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-white/20 transition-all duration-300"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             title={link.label}
                                         >
-                                            <link.icon size={20} className="text-white" />
+                                            <link.icon size={18} className="sm:w-5 sm:h-5 text-white" />
                                         </a>
                                     )
                                 }
@@ -301,13 +253,7 @@ export default function Home() {
                         basePath={basePath}
                     />
                 )}
-
-                {showAIChat && (
-                    <AIChat
-                        onClose={() => setShowAIChat(false)}
-                    />
-                )}
             </AnimatePresence>
-        </div>
+        </PageWrapper>
     )
 } 

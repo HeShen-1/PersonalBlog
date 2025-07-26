@@ -1,0 +1,161 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import { ExternalLink, Github, Star, GitFork } from 'lucide-react'
+import Link from 'next/link'
+import { PROJECT_CONFIGS } from '../data/constants'
+import ProjectStatusBadge from '../components/ProjectStatusBadge'
+import PageWrapper from '../components/PageWrapper'
+
+/**
+ * 项目页面
+ * 展示个人项目作品集
+ */
+export default function ProjectsPage() {
+    // 扩展项目数据，添加更多详细信息
+    const projects = PROJECT_CONFIGS.map(project => ({
+        ...project,
+        description: project.subtitle,
+        technologies: [], // 后续可以添加技术栈
+        stars: 0, // 后续可以从GitHub API获取
+        forks: 0, // 后续可以从GitHub API获取
+    }))
+
+    return (
+        <PageWrapper>
+            <div className="navbar-safe-area">
+                {/* 页面标题区域 */}
+                <div className="relative overflow-hidden py-16">
+                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <motion.h1
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5 }}
+                            className="text-4xl md:text-5xl font-bold text-white mb-4"
+                        >
+                            项目作品集
+                        </motion.h1>
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.1 }}
+                            className="text-lg text-gray-300 max-w-2xl mx-auto"
+                        >
+                            探索我的开源项目和技术实践，每个项目都是一次学习与成长的旅程
+                        </motion.p>
+                    </div>
+                </div>
+
+                {/* 项目网格 */}
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {projects.map((project, index) => (
+                            <motion.div
+                                key={project.title}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                className="group"
+                            >
+                                <div className="h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105">
+                                    {/* 项目图标和标题 */}
+                                    <div className="flex items-start justify-between mb-4">
+                                        <div className="flex items-center">
+                                            <div className="text-4xl mr-3">{project.icon}</div>
+                                            <div>
+                                                <h3 className="text-xl font-semibold text-white">
+                                                    {project.title}
+                                                </h3>
+                                                {/* 使用ProjectStatusBadge组件 */}
+                                                <div className="mt-1">
+                                                    <ProjectStatusBadge
+                                                        statusId={project.status || 'active'}
+                                                        showDescription={false}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* 项目描述 */}
+                                    <p className="text-gray-400 mb-4">
+                                        {project.description}
+                                    </p>
+
+                                    {/* GitHub 统计（占位） */}
+                                    <div className="flex items-center space-x-4 mb-4 text-sm text-gray-500">
+                                        <span className="flex items-center">
+                                            <Star className="w-4 h-4 mr-1" />
+                                            {project.stars}
+                                        </span>
+                                        <span className="flex items-center">
+                                            <GitFork className="w-4 h-4 mr-1" />
+                                            {project.forks}
+                                        </span>
+                                    </div>
+
+                                    {/* 技术栈（占位） */}
+                                    {project.technologies.length > 0 && (
+                                        <div className="flex flex-wrap gap-2 mb-4">
+                                            {project.technologies.map(tech => (
+                                                <span
+                                                    key={tech}
+                                                    className="px-2 py-1 text-xs bg-gray-700 text-gray-300 rounded"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {/* 操作按钮 */}
+                                    <div className="flex items-center justify-between pt-4 border-t border-gray-700">
+                                        <a
+                                            href={project.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center text-sm text-gray-400 hover:text-white transition-colors"
+                                        >
+                                            <Github className="w-4 h-4 mr-1" />
+                                            查看源码
+                                        </a>
+                                        <a
+                                            href={project.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                                        >
+                                            <ExternalLink className="w-4 h-4 mr-1" />
+                                            在线演示
+                                        </a>
+                                    </div>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    {/* 更多项目提示 */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.5, delay: 0.6 }}
+                        className="text-center mt-12"
+                    >
+                        <p className="text-gray-500 mb-4">
+                            更多项目正在开发中...
+                        </p>
+                        <a
+                            href={`https://github.com/HeShen-1`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors"
+                        >
+                            <Github className="w-5 h-5 mr-2" />
+                            访问我的 GitHub
+                        </a>
+                    </motion.div>
+                </div>
+            </div>
+        </PageWrapper>
+    )
+} 

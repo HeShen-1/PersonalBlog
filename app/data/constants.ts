@@ -2,6 +2,67 @@ import { BackgroundImage, BlurLevel, SocialLink, SiteConfig, ProjectConfig } fro
 import { Github, Mail, Gift } from 'lucide-react'
 
 /**
+ * 项目状态配置
+ */
+export interface ProjectStatus {
+    id: string
+    label: string
+    color: string
+    bgColor: string
+    description: string
+}
+
+/**
+ * 项目状态列表
+ */
+export const PROJECT_STATUS_CONFIG: Record<string, ProjectStatus> = {
+    active: {
+        id: 'active',
+        label: '活跃开发中',
+        color: 'text-green-400',
+        bgColor: 'bg-green-500/20',
+        description: '正在积极开发和维护的项目'
+    },
+    maintained: {
+        id: 'maintained',
+        label: '维护中',
+        color: 'text-blue-400',
+        bgColor: 'bg-blue-500/20',
+        description: '定期维护，偶尔更新的项目'
+    },
+    completed: {
+        id: 'completed',
+        label: '已完成',
+        color: 'text-purple-400',
+        bgColor: 'bg-purple-500/20',
+        description: '开发已完成的项目'
+    },
+    archived: {
+        id: 'archived',
+        label: '已归档',
+        color: 'text-gray-400',
+        bgColor: 'bg-gray-500/20',
+        description: '不再维护的项目'
+    },
+    experimental: {
+        id: 'experimental',
+        label: '实验性',
+        color: 'text-yellow-400',
+        bgColor: 'bg-yellow-500/20',
+        description: '实验性功能，可能不稳定'
+    },
+    planning: {
+        id: 'planning',
+        label: '规划中',
+        color: 'text-orange-400',
+        bgColor: 'bg-orange-500/20',
+        description: '正在规划中的项目'
+    }
+}
+
+
+
+/**
  * 技能建议列表
  * 用于技能标签的自动补全和推荐
  */
@@ -85,7 +146,7 @@ export const SITE_CONFIGS: SiteConfig[] = [
         subtitle: '收集有趣的作品',
         icon: '🔬',
         color: 'bg-pink-500/20',
-        href: '#'
+        href: '/lab'
     },
     {
         title: '杂谈',
@@ -106,7 +167,16 @@ export const PROJECT_CONFIGS: ProjectConfig[] = [
         subtitle: '基于栅格地图的寻路算法可视化仿真平台',
         icon: '🗺️',
         color: 'bg-blue-500/20',
-        href: 'https://github.com/HeShen-1/GridMapEditor'
+        href: 'https://github.com/HeShen-1/GridMapEditor',
+        status: 'active' // 活跃开发中
+    },
+    {
+        title: 'AI工具',
+        subtitle: '基于Streamlit和Langchain构建的AI工具',
+        icon: '🤖',
+        color: 'bg-pink-500/20',
+        href: 'https://github.com/HeShen-1/LangChain',
+        status: 'maintained' // 维护中
     }
 ]
 

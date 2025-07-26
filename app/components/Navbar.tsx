@@ -29,8 +29,8 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
     const navItems = [
         { name: '首页', href: '/', icon: Home },
         { name: '博客', href: '/blog', icon: BookOpen },
-        { name: '关于', href: '#about', icon: User },
-        { name: '项目', href: '#projects', icon: Briefcase },
+        { name: '关于', href: '/about', icon: User },
+        { name: '项目', href: '/projects', icon: Briefcase },
     ]
 
     return (
@@ -88,6 +88,35 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
 
                         {/* 右侧按钮区域 */}
                         <div className="flex items-center justify-end space-x-4 w-80">
+                            {/* 背景切换按钮 - 放在最左边，隐藏时不影响其他按钮 */}
+                            <div className="w-12 flex justify-center">
+                                {showImageToggle && (
+                                    <motion.button
+                                        whileHover={{ scale: 1.1 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        onClick={onImageToggle}
+                                        className="p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
+                                        title="切换背景"
+                                    >
+                                        <ImageIcon size={20} className="text-white" />
+                                    </motion.button>
+                                )}
+                            </div>
+
+                            {/* 主题切换按钮 */}
+                            <motion.button
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.9 }}
+                                onClick={toggleTheme}
+                                className="p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
+                                title="切换主题"
+                            >
+                                {theme === 'dark' ? (
+                                    <Sun size={20} className="text-white" />
+                                ) : (
+                                    <Moon size={20} className="text-white" />
+                                )}
+                            </motion.button>
 
                             {/* AI机器人按钮 */}
                             <motion.button
@@ -99,32 +128,6 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             >
                                 <Bot size={20} className="text-white" />
                             </motion.button>
-
-                            {/* 主题按钮 */}
-                            <motion.button
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                                onClick={toggleTheme}
-                                className="p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
-                            >
-                                {theme === 'dark' ? (
-                                    <Sun size={20} className="text-white" />
-                                ) : (
-                                    <Moon size={20} className="text-white" />
-                                )}
-                            </motion.button>
-
-                            {/* 图片切换按钮 */}
-                            {showImageToggle && (
-                                <motion.button
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    onClick={onImageToggle}
-                                    className="p-3 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 border border-white/20"
-                                >
-                                    <ImageIcon size={20} className="text-white" />
-                                </motion.button>
-                            )}
 
                             {/* Mobile menu button */}
                             <div className="md:hidden">

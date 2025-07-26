@@ -1,0 +1,121 @@
+'use client'
+
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+
+interface BackgroundContextType {
+    currentBg: string
+    setCurrentBg: (bg: string) => void
+    backgroundBlur: number
+    setBackgroundBlur: (blur: number) => void
+    showBgSelector: boolean
+    setShowBgSelector: (show: boolean) => void
+}
+
+const BackgroundContext = createContext<BackgroundContextType | undefined>(undefined)
+
+interface BackgroundProviderProps {
+    children: ReactNode
+    basePath?: string
+}
+
+/**
+ * 背景管理提供者
+ * 管理全局背景图片、模糊程度和背景选择器状态
+ */
+export function BackgroundProvider({ children, basePath = '' }: BackgroundProviderProps) {
+    const [mounted, setMounted] = useState(false)
+    const [currentBg, setCurrentBgState] = useState(`${basePath}/image/bg/Aoyama Hara not old.png`)
+    const [backgroundBlur, setBackgroundBlurState] = useState(1)
+    const [showBgSelector, setShowBgSelector] = useState(false)
+
+    // 组件挂载后从 localStorage 读取保存的设置
+    useEffect(() => {
+        setMounted(true)
+
+        try {
+            const savedBg = localStorage.getItem('background-image')
+            const savedBlur = localStorage.getItem('background-blur')
+
+            if (savedBg) {
+                setCurrentBgState(savedBg)
+            }
+
+            if (savedBlur) {
+                setBackgroundBlurState(parseInt(savedBlur, 10))
+            }
+        } catch (error) {
+            console.warn('Failed to load background settings from localStorage:', error)
+        }
+    }, [basePath])
+
+    // 保存背景图片到 localStorage
+    const setCurrentBg = (bg: string) => {
+        setCurrentBgState(bg)
+        if (mounted && typeof window !== 'undefined') {
+            try {
+                localStorage.setItem('background-image', bg)
+            } catch (error) {
+                console.warn('Failed to save background image to localStorage:', error)
+            }
+        }
+    }
+
+    // 保存模糊程度到 localStorage
+    const setBackgroundBlur = (blur: number) => {
+        setBackgroundBlurState(blur)
+        if (mounted && typeof window !== 'undefined') {
+            try {
+                localStorage.setItem('background-blur', blur.toString())
+            } catch (error) {
+                console.warn('Failed to save background blur to localStorage:', error)
+            }
+        }
+    }
+
+    const contextValue = {
+        currentBg,
+        setCurrentBg,
+        backgroundBlur,
+        setBackgroundBlur,
+        showBgSelector,
+        setShowBgSelector
+    }
+
+    return (
+        <BackgroundContext.Provider value={contextValue}>
+            {children}
+        </BackgroundContext.Provider>
+    )
+}
+
+/**
+ * 使用背景上下文的 Hook
+ */
+export function useBackground() {
+    const context = useContext(BackgroundContext)
+    if (context === undefined) {
+        throw new Error('useBackground must be used within a BackgroundProvider. Make sure BackgroundProvider wraps your component tree.')
+    }
+    return context
+}
+
+/**
+ * 安全版本的背景Hook，在没有Provider时返回默认值
+ */
+export function useBackgroundSafe() {
+    const context = useContext(BackgroundContext)
+
+    // 如果没有Provider，返回默认值
+    if (context === undefined) {
+        return {
+            currentBg: '/image/bg/Aoyama Hara not old.png',
+            setCurrentBg: () => { },
+            backgroundBlur: 1,
+            setBackgroundBlur: () => { },
+            showBgSelector: false,
+            setShowBgSelector: () => { }
+        }
+    }
+
+    return context
+} 

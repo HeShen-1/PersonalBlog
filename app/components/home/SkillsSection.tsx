@@ -22,7 +22,7 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
         }
         // 前端框架类
         if (['react', 'vue', 'angular', 'next.js', 'nuxt.js', '前端', '全栈'].includes(skillLower)) {
-            return 'from-green-500/30 to-emerald-500/30 hover:from-green-500/50 hover:to-emerald-500/50'
+            return 'from-green-300/30 to-emerald-500/30 hover:from-green-500/50 hover:to-emerald-500/50'
         }
         // 后端技术类
         if (['spring boot', 'django', 'flask', 'node.js', 'express', '后端'].includes(skillLower)) {
@@ -34,7 +34,7 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
         }
         // AI/ML类
         if (['ai', 'ml', 'dl', 'tensorflow', 'pytorch', 'machine learning', 'deep learning', '算法', '人工智能'].includes(skillLower)) {
-            return 'from-pink-500/30 to-rose-500/30 hover:from-pink-500/50 hover:to-rose-500/50'
+            return 'from-pink-500/30 to-rose-500/30 hover:from-pink-500/50 hover:to-rose-600/50'
         }
         // 系统/工具类
         if (['linux', 'docker', 'kubernetes', 'git', 'devops', '运维'].includes(skillLower)) {
@@ -42,15 +42,15 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
         }
         // 兴趣爱好类
         if (['音乐', '摄影', '写作', '游戏', '旅行', '阅读'].includes(skillLower)) {
-            return 'from-yellow-500/30 to-amber-500/30 hover:from-yellow-500/50 hover:to-amber-500/50'
+            return 'from-yellow-400/30 to-amber-500/30 hover:from-yellow-500/50 hover:to-amber-400/50'
         }
         // 特殊颜色处理
         if (skillLower === 'blue') {
-            return 'from-sky-500/30 to-blue-600/30 hover:from-sky-500/50 hover:to-blue-600/50'
+            return 'from-blue-400/40 to-blue-700/30 hover:from-sky-500/50 hover:to-blue-600/50'
         }
 
         // 默认颜色
-        return 'from-white/10 to-white/20 hover:from-white/20 hover:to-white/30'
+        return 'from-white/30 to-white/20 hover:from-white/20 hover:to-white/30'
     }
 
     /**

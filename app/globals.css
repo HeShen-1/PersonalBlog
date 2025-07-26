@@ -318,3 +318,264 @@ html {
     scroll-padding-top: 6rem;
     /* 为锚点链接预留导航栏空间 */
 }
+
+/* 自定义CSS样式 */
+
+/* 导航栏安全区域 */
+.navbar-safe-area {
+    padding-top: 72px;
+    /* 导航栏高度 */
+}
+
+/* 移动端导航栏安全区域调整 */
+@media (max-width: 768px) {
+    .navbar-safe-area {
+        padding-top: 60px;
+        /* 移动端导航栏高度 */
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 深色模式下的滚动条 */
+.dark ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 选择文本颜色 */
+::selection {
+    background-color: rgba(59, 130, 246, 0.3);
+    color: white;
+}
+
+/* 响应式文字大小 */
+@media (max-width: 640px) {
+    .text-responsive-xs {
+        font-size: 0.75rem;
+        /* 12px */
+        line-height: 1rem;
+        /* 16px */
+    }
+
+    .text-responsive-sm {
+        font-size: 0.875rem;
+        /* 14px */
+        line-height: 1.25rem;
+        /* 20px */
+    }
+
+    .text-responsive-base {
+        font-size: 1rem;
+        /* 16px */
+        line-height: 1.5rem;
+        /* 24px */
+    }
+
+    .text-responsive-lg {
+        font-size: 1.125rem;
+        /* 18px */
+        line-height: 1.75rem;
+        /* 28px */
+    }
+
+    .text-responsive-xl {
+        font-size: 1.25rem;
+        /* 20px */
+        line-height: 1.75rem;
+        /* 28px */
+    }
+
+    .text-responsive-2xl {
+        font-size: 1.5rem;
+        /* 24px */
+        line-height: 2rem;
+        /* 32px */
+    }
+
+    .text-responsive-3xl {
+        font-size: 1.875rem;
+        /* 30px */
+        line-height: 2.25rem;
+        /* 36px */
+    }
+
+    .text-responsive-4xl {
+        font-size: 2.25rem;
+        /* 36px */
+        line-height: 2.5rem;
+        /* 40px */
+    }
+}
+
+/* 响应式间距 */
+@media (max-width: 640px) {
+    .spacing-responsive-xs {
+        padding: 0.5rem;
+        /* 8px */
+    }
+
+    .spacing-responsive-sm {
+        padding: 0.75rem;
+        /* 12px */
+    }
+
+    .spacing-responsive-base {
+        padding: 1rem;
+        /* 16px */
+    }
+
+    .spacing-responsive-lg {
+        padding: 1.5rem;
+        /* 24px */
+    }
+
+    .spacing-responsive-xl {
+        padding: 2rem;
+        /* 32px */
+    }
+}
+
+/* 平滑过渡动画 */
+.transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+    transition: all 0.3s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 移动端触摸优化 */
+@media (max-width: 768px) {
+    .touch-target {
+        min-height: 44px;
+        /* iOS推荐的最小触摸目标 */
+        min-width: 44px;
+    }
+
+    /* 移动端按钮优化 */
+    button,
+    .btn {
+        min-height: 44px;
+        padding: 12px 16px;
+    }
+
+    /* 移动端输入框优化 */
+    input,
+    textarea {
+        font-size: 16px;
+        /* 防止iOS缩放 */
+        min-height: 44px;
+    }
+}
+
+/* 网格背景效果 */
+.bg-grid-white\/\[0\.02\] {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* 渐变文字效果 */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 玻璃态效果 */
+.glassmorphism {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glassmorphism-dark {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 响应式容器 */
+.container-responsive {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+    .container-responsive {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container-responsive {
+        padding: 0 2rem;
+    }
+}
+
+/* 隐藏移动端滚动条但保持滚动功能 */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+}
+
+/* 安全区域适配 */
+@supports (padding: max(0px)) {
+    .safe-area-inset-top {
+        padding-top: max(env(safe-area-inset-top), 1rem);
+    }
+
+    .safe-area-inset-bottom {
+        padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+    }
+
+    .safe-area-inset-left {
+        padding-left: max(env(safe-area-inset-left), 1rem);
+    }
+
+    .safe-area-inset-right {
+        padding-right: max(env(safe-area-inset-right), 1rem);
+    }
+}

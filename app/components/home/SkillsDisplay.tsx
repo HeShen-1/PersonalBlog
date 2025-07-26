@@ -101,7 +101,7 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
 
                     {/* Ollama - SVG 图标 */}
                     <motion.div
-                        className="w-12 h-12 bg-sky-50/20 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer group"
+                        className="w-12 h-12 bg-slate-50/20 rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer group"
                         whileHover={{ scale: 1.1 }}
                         title="Ollama"
                     >

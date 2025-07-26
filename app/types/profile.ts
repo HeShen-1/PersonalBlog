@@ -67,12 +67,20 @@ export interface SiteConfig {
 }
 
 /**
- * 项目配置类型定义
+ * 项目配置接口
+ * 定义项目展示所需的基本信息
  */
 export interface ProjectConfig {
+    /** 项目标题 */
     title: string
+    /** 项目副标题/描述 */
     subtitle: string
+    /** 项目图标emoji */
     icon: string
+    /** 项目主题颜色类名 */
     color: string
+    /** 项目链接 */
     href: string
+    /** 项目状态ID */
+    status?: string
 } 
