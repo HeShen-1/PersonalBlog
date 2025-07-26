@@ -176,6 +176,7 @@ export const PROJECT_CONFIGS: ProjectConfig[] = [
         icon: '🤖',
         color: 'bg-pink-500/20',
         href: 'https://github.com/HeShen-1/LangChain',
+        demoUrl: 'https://xiweibing-bot.streamlit.app/',
         status: 'maintained' // 维护中
     }
 ]

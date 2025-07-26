@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { Calendar, Clock, Tag, ArrowRight } from 'lucide-react'
-import BlogCard from './BlogCard'
 import { BlogPost } from '../../types/blog'
 
 interface BlogListProps {

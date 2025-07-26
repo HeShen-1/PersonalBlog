@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion'
 import { Gamepad2, Globe, Code, Sparkles, FlaskConical, Cpu } from 'lucide-react'
-import Link from 'next/link'
 import PageWrapper from '../components/PageWrapper'
 
 /**

@@ -8,8 +8,6 @@ import { AnimatePresence } from 'framer-motion'
 
 interface PageWrapperProps {
     children: React.ReactNode
-    /** 是否为首页（首页有特殊的背景处理） */
-    isHomePage?: boolean
     /** 自定义背景样式类名 */
     backgroundClassName?: string
 }
@@ -20,7 +18,6 @@ interface PageWrapperProps {
  */
 export default function PageWrapper({
     children,
-    isHomePage = false,
     backgroundClassName = ''
 }: PageWrapperProps) {
     const { theme } = useTheme()
@@ -57,8 +54,8 @@ export default function PageWrapper({
 
             {/* 背景遮罩层 */}
             <div className={`fixed inset-0 ${theme === 'dark'
-                    ? 'bg-black/20'
-                    : 'bg-black/30'
+                ? 'bg-black/20'
+                : 'bg-black/30'
                 } ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-sm'}`} />
 
             {/* 背景选择器 - 浅色模式下显示 */}

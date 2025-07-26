@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { usePathname } from 'next/navigation'
 import Navbar from './Navbar'
 import AIChat from './home/modals/AIChat'
 import { useTheme } from './ThemeProvider'
@@ -19,12 +18,8 @@ interface LayoutWrapperProps {
 export default function LayoutWrapper({ children }: LayoutWrapperProps) {
     const [showAIChat, setShowAIChat] = useState(false)
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-    const pathname = usePathname()
     const { theme } = useTheme()
     const { setShowBgSelector } = useBackground()
-
-    // 判断是否在首页
-    const isHomePage = pathname === '/'
 
     // 处理背景切换
     const handleImageToggle = () => {

@@ -79,8 +79,10 @@ export interface ProjectConfig {
     icon: string
     /** 项目主题颜色类名 */
     color: string
-    /** 项目链接 */
+    /** 项目代码仓库链接 */
     href: string
+    /** 项目在线演示链接 */
+    demoUrl?: string
     /** 项目状态ID */
     status?: string
 } 

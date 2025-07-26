@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Search, Filter, Tag, Folder } from 'lucide-react'
+import { Search, Tag, Folder } from 'lucide-react'
 import { useState } from 'react'
 
 interface BlogNavigationProps {

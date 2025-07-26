@@ -1,11 +1,11 @@
 'use client'
 
 // React核心导入
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 // 组件导入
-import { useTheme } from './components/ThemeProvider'
+
 import PageWrapper from './components/PageWrapper'
 
 // 新的自定义Hooks导入
@@ -40,7 +40,7 @@ import PraiseCode from './components/home/modals/PraiseCode'
  */
 export default function Home() {
     // 获取主题状态
-    const { theme } = useTheme()
+
 
     // 基础路径配置
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
@@ -70,7 +70,7 @@ export default function Home() {
     }
 
     return (
-        <PageWrapper isHomePage={true}>
+        <PageWrapper>
             {/* 时间和日历组件 - 右上角浮动定位 */}
             <TimeCalendarWidget />
 

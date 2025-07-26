@@ -2,9 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ExternalLink, Github, Star, GitFork } from 'lucide-react'
-import Link from 'next/link'
 import { PROJECT_CONFIGS } from '../data/constants'
-import ProjectStatusBadge from '../components/ProjectStatusBadge'
 import PageWrapper from '../components/PageWrapper'
 
 /**
@@ -66,12 +64,43 @@ export default function ProjectsPage() {
                                                 <h3 className="text-xl font-semibold text-white">
                                                     {project.title}
                                                 </h3>
-                                                {/* 使用ProjectStatusBadge组件 */}
+                                                {/* 项目状态显示 */}
                                                 <div className="mt-1">
-                                                    <ProjectStatusBadge
-                                                        statusId={project.status || 'active'}
-                                                        showDescription={false}
-                                                    />
+                                                    {project.status === 'active' && (
+                                                        <span className="px-2 py-1 text-xs bg-green-500/20 text-green-400 rounded">
+                                                            活跃开发中
+                                                        </span>
+                                                    )}
+                                                    {project.status === 'maintained' && (
+                                                        <span className="px-2 py-1 text-xs bg-blue-500/20 text-blue-400 rounded">
+                                                            维护中
+                                                        </span>
+                                                    )}
+                                                    {project.status === 'completed' && (
+                                                        <span className="px-2 py-1 text-xs bg-purple-500/20 text-purple-400 rounded">
+                                                            已完成
+                                                        </span>
+                                                    )}
+                                                    {project.status === 'archived' && (
+                                                        <span className="px-2 py-1 text-xs bg-gray-500/20 text-gray-400 rounded">
+                                                            已归档
+                                                        </span>
+                                                    )}
+                                                    {project.status === 'experimental' && (
+                                                        <span className="px-2 py-1 text-xs bg-yellow-500/20 text-yellow-400 rounded">
+                                                            实验性
+                                                        </span>
+                                                    )}
+                                                    {project.status === 'planning' && (
+                                                        <span className="px-2 py-1 text-xs bg-orange-500/20 text-orange-400 rounded">
+                                                            规划中
+                                                        </span>
+                                                    )}
+                                                    {!project.status && (
+                                                        <span className="px-2 py-1 text-xs bg-green-500/20 text-green-400 rounded">
+                                                            活跃开发中
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </div>
                                         </div>
@@ -119,15 +148,21 @@ export default function ProjectsPage() {
                                             <Github className="w-4 h-4 mr-1" />
                                             查看源码
                                         </a>
-                                        <a
-                                            href={project.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center text-sm text-blue-400 hover:text-blue-300 transition-colors"
-                                        >
-                                            <ExternalLink className="w-4 h-4 mr-1" />
-                                            在线演示
-                                        </a>
+                                        {project.demoUrl ? (
+                                            <a
+                                                href={project.demoUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex items-center text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                                            >
+                                                <ExternalLink className="w-4 h-4 mr-1" />
+                                                在线演示
+                                            </a>
+                                        ) : (
+                                            <span className="text-sm text-gray-500">
+                                                演示开发中
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
                             </motion.div>
