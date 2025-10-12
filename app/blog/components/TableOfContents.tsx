@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { TocItem } from '@/app/utils/markdown'
+import { logger } from '@/app/utils/logger'
 
 interface TableOfContentsProps {
     /** 目录项列表 */
@@ -29,22 +30,22 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
     useEffect(() => {
         const scrollContainer = document.getElementById('main-scroll-container');
         if (!scrollContainer) {
-            console.error('TableOfContents: main-scroll-container not found');
+            logger.error('TableOfContents: main-scroll-container not found');
             return;
         }
 
-        console.log('TableOfContents: Found scroll container:', scrollContainer);
+        logger.log('TableOfContents: Found scroll container:', scrollContainer);
 
         // 监听滚动事件来高亮当前章节
         const handleScroll = () => {
             const headings = document.querySelectorAll('.markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4, .markdown-content h5, .markdown-content h6');
             
             if (headings.length === 0) {
-                console.warn('TableOfContents: No headings found in .markdown-content');
+                logger.warn('TableOfContents: No headings found in .markdown-content');
                 return;
             }
 
-            console.log('TableOfContents: Found headings:', headings.length);
+            logger.log('TableOfContents: Found headings:', headings.length);
 
             const scrollTop = scrollContainer.scrollTop;
             const containerRect = scrollContainer.getBoundingClientRect();
@@ -61,7 +62,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
                 // 当标题进入视口顶部150px范围内时激活
                 if (headingTop <= scrollTop + 150) {
                     foundActiveId = heading.id;
-                    console.log('TableOfContents: Active heading found:', foundActiveId);
+                    logger.log('TableOfContents: Active heading found:', foundActiveId);
                     break;
                 }
             }
@@ -73,7 +74,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
                 // 如果没有找到，说明在第一个标题之前，激活第一个标题
                 const firstHeading = headings[0] as HTMLElement;
                 setActiveId(firstHeading.id);
-                console.log('TableOfContents: Using first heading as active:', firstHeading.id);
+                logger.log('TableOfContents: Using first heading as active:', firstHeading.id);
             }
         };
 
@@ -81,7 +82,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
         
         // 延迟初始化，等待内容渲染完成
         const initTimer = setTimeout(() => {
-            console.log('TableOfContents: Initializing scroll handler');
+            logger.log('TableOfContents: Initializing scroll handler');
             handleScroll();
         }, 500); // 增加延迟时间，确保内容完全渲染
 
@@ -139,26 +140,26 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
      * 平滑滚动到指定章节
      */
     const scrollToHeading = (id: string) => {
-        console.log('TableOfContents: Attempting to scroll to heading:', id);
+        logger.log('TableOfContents: Attempting to scroll to heading:', id);
         
         const element = document.getElementById(id);
         const scrollContainer = document.getElementById('main-scroll-container');
         
         if (!element) {
-            console.error('TableOfContents: Element not found with id:', id);
+            logger.error('TableOfContents: Element not found with id:', id);
             // 尝试查找所有可能的标题元素
             const allHeadings = document.querySelectorAll('.markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4, .markdown-content h5, .markdown-content h6');
-            console.log('TableOfContents: Available heading IDs:', Array.from(allHeadings).map(h => ({ id: h.id, text: h.textContent })));
-            console.log('TableOfContents: Looking for ID:', id);
+            logger.log('TableOfContents: Available heading IDs:', Array.from(allHeadings).map(h => ({ id: h.id, text: h.textContent })));
+            logger.log('TableOfContents: Looking for ID:', id);
             return;
         }
         
         if (!scrollContainer) {
-            console.error('TableOfContents: Scroll container not found');
+            logger.error('TableOfContents: Scroll container not found');
             return;
         }
         
-        console.log('TableOfContents: Found element:', element, 'in container:', scrollContainer);
+        logger.log('TableOfContents: Found element:', element, 'in container:', scrollContainer);
         
         // 计算元素相对于滚动容器的位置
         const containerRect = scrollContainer.getBoundingClientRect();
@@ -166,7 +167,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
         const currentScrollTop = scrollContainer.scrollTop;
         const targetScrollTop = currentScrollTop + elementRect.top - containerRect.top - 100; // 100px 偏移量，给标题留出更多空间
         
-        console.log('TableOfContents: Current scroll:', currentScrollTop, 'Target scroll:', targetScrollTop);
+        logger.log('TableOfContents: Current scroll:', currentScrollTop, 'Target scroll:', targetScrollTop);
         
         // 平滑滚动到目标位置
         scrollContainer.scrollTo({
@@ -176,7 +177,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
         
         // 立即更新激活状态
         setActiveId(id);
-        console.log('TableOfContents: Successfully scrolled to:', id);
+        logger.log('TableOfContents: Successfully scrolled to:', id);
     };
 
     /**

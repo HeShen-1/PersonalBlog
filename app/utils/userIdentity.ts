@@ -3,6 +3,8 @@
  * 用于识别评论作者，支持删除自己的评论
  */
 
+import { logger } from './logger'
+
 const USER_ID_KEY = 'blog_user_id'
 
 /**
@@ -29,7 +31,7 @@ export function getCurrentUserId(): string {
         
         return userId
     } catch (error) {
-        console.error('获取用户ID失败:', error)
+        logger.error('获取用户ID失败:', error)
         return generateUserId()
     }
 }

@@ -1,4 +1,5 @@
 import { ProfileData, TimelineItem } from '../types/profile'
+import { logger } from './logger'
 
 /**
  * 本地存储键名常量
@@ -29,7 +30,7 @@ export const loadProfileFromStorage = (): ProfileData | null => {
             try {
                 return JSON.parse(savedProfile)
             } catch (error) {
-                console.error('解析个人信息数据失败:', error)
+                logger.error('解析个人信息数据失败:', error)
                 return null
             }
         }
@@ -58,7 +59,7 @@ export const loadTimelineFromStorage = (): TimelineItem[] | null => {
             try {
                 return JSON.parse(savedTimeline)
             } catch (error) {
-                console.error('解析时间线数据失败:', error)
+                logger.error('解析时间线数据失败:', error)
                 return null
             }
         }

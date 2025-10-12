@@ -3,6 +3,8 @@
  * 用于加载和处理 Markdown 文件
  */
 
+import { logger } from './logger'
+
 /**
  * 从public目录加载Markdown文件
  * @param filePath 文件路径（相对于public目录）
@@ -16,7 +18,7 @@ export async function loadMarkdownFile(filePath: string): Promise<string> {
         }
         return await response.text()
     } catch (error) {
-        console.error('加载Markdown文件出错:', error)
+        logger.error('加载Markdown文件出错:', error)
         return '# 文章内容加载失败\n\n抱歉，无法加载文章内容。请稍后再试。'
     }
 }
@@ -159,7 +161,7 @@ export function extractTableOfContents(markdown: string, slugger?: ReturnType<ty
         // 使用标准化后的文本生成ID
         const id = idGenerator.slug(normalizedText)
         
-        console.log('TOC: Found heading:', { level, rawText, normalizedText, id })
+        logger.log('TOC: Found heading:', { level, rawText, normalizedText, id })
         
         const item: TocItem = {
             text: rawText, // 保留原始文本用于显示
@@ -230,7 +232,7 @@ export function addHeadingIds(markdown: string): string {
 export function normalizeMarkdown(markdown: string): string {
     if (!markdown) return ''
     // 去 BOM，统一为 \n，并清理零宽字符
-    let text = markdown
+    const text = markdown
         .replace(/^\uFEFF/, '') // 去除 BOM
         .replace(/\r\n?/g, '\n') // 统一换行符
         .replace(/[\u200B-\u200D\uFEFF]/g, '') // 去除零宽字符（零宽空格、零宽非断字符、零宽连字符等）

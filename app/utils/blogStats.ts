@@ -3,6 +3,8 @@
  * 用于管理浏览量、点赞等统计数据
  */
 
+import { logger } from './logger'
+
 /**
  * 浏览量统计数据接口
  */
@@ -37,7 +39,7 @@ function getViewStatsFromStorage(): ViewStats {
         const data = localStorage.getItem(VIEW_STATS_KEY)
         return data ? JSON.parse(data) : {}
     } catch (error) {
-        console.error('读取浏览量数据失败:', error)
+        logger.error('读取浏览量数据失败:', error)
         return {}
     }
 }
@@ -51,7 +53,7 @@ function saveViewStatsToStorage(stats: ViewStats): void {
     try {
         localStorage.setItem(VIEW_STATS_KEY, JSON.stringify(stats))
     } catch (error) {
-        console.error('保存浏览量数据失败:', error)
+        logger.error('保存浏览量数据失败:', error)
     }
 }
 
@@ -65,7 +67,7 @@ function getLikeStatsFromStorage(): LikeStats {
         const data = localStorage.getItem(LIKE_STATS_KEY)
         return data ? JSON.parse(data) : {}
     } catch (error) {
-        console.error('读取点赞数据失败:', error)
+        logger.error('读取点赞数据失败:', error)
         return {}
     }
 }
@@ -79,7 +81,7 @@ function saveLikeStatsToStorage(stats: LikeStats): void {
     try {
         localStorage.setItem(LIKE_STATS_KEY, JSON.stringify(stats))
     } catch (error) {
-        console.error('保存点赞数据失败:', error)
+        logger.error('保存点赞数据失败:', error)
     }
 }
 
@@ -189,9 +191,9 @@ export function clearAllStats(): void {
     try {
         localStorage.removeItem(VIEW_STATS_KEY)
         localStorage.removeItem(LIKE_STATS_KEY)
-        console.log('统计数据已清除')
+        logger.log('统计数据已清除')
     } catch (error) {
-        console.error('清除统计数据失败:', error)
+        logger.error('清除统计数据失败:', error)
     }
 }
 

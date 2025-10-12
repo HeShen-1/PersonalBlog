@@ -1,6 +1,7 @@
 'use client'
 
 import { MapPin } from 'lucide-react'
+import Image from 'next/image'
 import { ProfileData } from '../../types/profile'
 
 interface ProfileCardProps {
@@ -18,10 +19,13 @@ export default function ProfileCard({ profileData }: ProfileCardProps) {
             {/* 头像和基本信息 */}
             <div className="flex items-center space-x-4 mb-4">
                 <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/20">
-                    <img
+                    <Image
                         src={profileData.avatar}
                         alt={profileData.name}
+                        width={80}
+                        height={80}
                         className="w-full h-full object-cover"
+                        unoptimized
                     />
                 </div>
                 <div className="flex-1">

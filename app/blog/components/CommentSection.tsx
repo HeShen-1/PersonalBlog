@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useState, useEffect, useCallback, memo } from 'react'
 import { Reply, Send, User, Trash2 } from 'lucide-react'
+import Image from 'next/image'
 import { Comment, getCommentsByBlogId, addComment, deleteComment } from '@/app/utils/commentStorage'
 import { getCurrentUserId, isCommentAuthor } from '@/app/utils/userIdentity'
 
@@ -91,10 +92,13 @@ const CommentItem = memo(({
                     <div className="flex-shrink-0">
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
                             {comment.author.avatar ? (
-                                <img
+                                <Image
                                     src={basePath + comment.author.avatar}
                                     alt={comment.author.name}
+                                    width={40}
+                                    height={40}
                                     className="w-full h-full rounded-full object-cover"
+                                    unoptimized
                                 />
                             ) : (
                                 <User size={20} className="text-white" />
@@ -242,6 +246,7 @@ export default function CommentSection({
         if (savedName) {
             setAuthorName(savedName)
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [blogId])
 
     /**

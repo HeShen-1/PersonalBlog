@@ -17,7 +17,7 @@ export default function ProjectsPage() {
     )
     
     // 获取 GitHub 统计信息
-    const { allStats, isLoading: statsLoading } = useMultipleGitHubStats(repoUrls)
+    const { allStats } = useMultipleGitHubStats(repoUrls)
 
     // 扩展项目数据，添加更多详细信息
     const projects = PROJECT_CONFIGS.map((project, index) => {

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 interface SkillsDisplayProps {
     basePath?: string
@@ -72,10 +73,13 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
                             title={`点击访问 ${skill.name} 官网`}
                             onClick={() => handleSkillClick(skill.url)}
                         >
-                            <img
+                            <Image
                                 src={`${basePath}/image/svg/${skill.icon}`}
                                 alt={skill.name}
+                                width={32}
+                                height={32}
                                 className="w-8 h-8 group-hover:scale-110 transition-transform"
+                                unoptimized
                             />
                         </motion.div>
                     ))}

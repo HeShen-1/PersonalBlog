@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { logger } from '../utils/logger'
 
 interface BackgroundContextType {
     currentBg: string
@@ -44,7 +45,7 @@ export function BackgroundProvider({ children, basePath = '' }: BackgroundProvid
                 setBackgroundBlurState(parseInt(savedBlur, 10))
             }
         } catch (error) {
-            console.warn('Failed to load background settings from localStorage:', error)
+            logger.warn('Failed to load background settings from localStorage:', error)
         }
     }, [basePath])
 
@@ -55,7 +56,7 @@ export function BackgroundProvider({ children, basePath = '' }: BackgroundProvid
             try {
                 localStorage.setItem('background-image', bg)
             } catch (error) {
-                console.warn('Failed to save background image to localStorage:', error)
+                logger.warn('Failed to save background image to localStorage:', error)
             }
         }
     }
@@ -67,7 +68,7 @@ export function BackgroundProvider({ children, basePath = '' }: BackgroundProvid
             try {
                 localStorage.setItem('background-blur', blur.toString())
             } catch (error) {
-                console.warn('Failed to save background blur to localStorage:', error)
+                logger.warn('Failed to save background blur to localStorage:', error)
             }
         }
     }

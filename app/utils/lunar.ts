@@ -1,4 +1,5 @@
 import { Solar } from 'lunar-javascript'
+import { logger } from './logger'
 
 /**
  * 农历信息接口
@@ -55,7 +56,7 @@ export const getLunarInfo = (date: Date): LunarInfo => {
             ganzhi: ganzhi || '',
         }
     } catch (error) {
-        console.error('获取农历信息失败:', error)
+        logger.error('获取农历信息失败:', error)
         return {
             lunarDate: '',
             lunarYear: '',

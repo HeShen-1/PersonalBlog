@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { logger } from '../utils/logger'
 
 /**
  * GitHub 仓库统计信息接口
@@ -67,7 +68,7 @@ export const useGitHubStats = (repoUrl: string): GitHubStats => {
                 })
 
             } catch (error) {
-                console.warn(`获取 ${repoUrl} 的 GitHub 统计信息失败:`, error)
+                logger.warn(`获取 ${repoUrl} 的 GitHub 统计信息失败:`, error)
                 setStats({
                     stars: 0,
                     forks: 0,
@@ -140,7 +141,7 @@ export const useMultipleGitHubStats = (repoUrls: string[]) => {
                         }
 
                     } catch (error) {
-                        console.warn(`获取 ${repoUrl} 的 GitHub 统计信息失败:`, error)
+                        logger.warn(`获取 ${repoUrl} 的 GitHub 统计信息失败:`, error)
                         return {
                             stars: 0,
                             forks: 0,
@@ -154,7 +155,7 @@ export const useMultipleGitHubStats = (repoUrls: string[]) => {
                 setAllStats(results)
                 
             } catch (error) {
-                console.error('批量获取 GitHub 统计信息失败:', error)
+                logger.error('批量获取 GitHub 统计信息失败:', error)
             } finally {
                 setIsLoading(false)
             }

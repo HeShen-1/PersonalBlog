@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, X, Home, User, Briefcase, BookOpen, Sun, Moon, Image as ImageIcon, Bot } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useTheme } from './ThemeProvider'
 
 interface NavbarProps {
@@ -53,10 +54,13 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             >
                                 <Link href="/" className="flex items-center space-x-3">
                                     <div className="w-10 h-10 bg-zinc-600/20 rounded-xl overflow-hidden shadow-lg">
-                                        <img
+                                        <Image
                                             src={`${basePath}/image/svg/logo.svg`}
                                             alt="River Logo"
+                                            width={40}
+                                            height={40}
                                             className="w-full h-full object-cover"
+                                            unoptimized
                                         />
                                     </div>
                                     <span className="font-bold text-white text-2xl tracking-tight">River</span>

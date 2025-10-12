@@ -3,6 +3,8 @@
  * 使用 localStorage 实现评论数据的持久化
  */
 
+import { logger } from './logger'
+
 /**
  * 评论接口定义
  */
@@ -33,7 +35,7 @@ function getAllCommentsFromStorage(): Comment[] {
         const data = localStorage.getItem(COMMENTS_KEY)
         return data ? JSON.parse(data) : []
     } catch (error) {
-        console.error('读取评论数据失败:', error)
+        logger.error('读取评论数据失败:', error)
         return []
     }
 }
@@ -47,7 +49,7 @@ function saveAllCommentsToStorage(comments: Comment[]): void {
     try {
         localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments))
     } catch (error) {
-        console.error('保存评论数据失败:', error)
+        logger.error('保存评论数据失败:', error)
     }
 }
 
@@ -138,9 +140,9 @@ export function clearAllComments(): void {
     
     try {
         localStorage.removeItem(COMMENTS_KEY)
-        console.log('所有评论已清除')
+        logger.log('所有评论已清除')
     } catch (error) {
-        console.error('清除评论数据失败:', error)
+        logger.error('清除评论数据失败:', error)
     }
 }
 

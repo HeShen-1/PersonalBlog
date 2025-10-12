@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { logger } from '../utils/logger'
 import { ContributionData } from '../types/github'
 import {
     fetchGitHubContributions,
@@ -31,7 +32,7 @@ export const useGitHubContributions = () => {
         
         // 防御性检查：确保 targetUsername 是字符串且不为空
         if (typeof targetUsername !== 'string' || !targetUsername || targetUsername === '[object Object]') {
-            console.error('无效的GitHub用户名:', targetUsername)
+            logger.error('无效的GitHub用户名:', targetUsername)
             targetUsername = GITHUB_USERNAME // 回退到配置文件中的默认值
         }
         
@@ -47,10 +48,10 @@ export const useGitHubContributions = () => {
             setContributions(transformedData.contributions)
             setTotalContributions(transformedData.totalContributions)
 
-            console.log(`成功获取 ${targetUsername} 在 ${contributionsYear} 年的GitHub贡献数据，总计：${transformedData.totalContributions} 次`)
+            logger.log(`成功获取 ${targetUsername} 在 ${contributionsYear} 年的GitHub贡献数据，总计：${transformedData.totalContributions} 次`)
 
         } catch (error) {
-            console.warn('获取GitHub贡献数据失败，使用模拟数据:', error)
+            logger.warn('获取GitHub贡献数据失败，使用模拟数据:', error)
             setContributionsError('无法获取真实数据，显示模拟贡献图')
             // 使用更真实的模拟数据作为备用方案，传入当前选中的年份
             const fallbackData = generateRealisticContributions(contributionsYear)

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
-import { Calendar, Clock, Eye, Heart, MessageCircle, User, Tag } from 'lucide-react'
+import { Calendar, Eye, Heart, MessageCircle, User, Tag } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { BlogPost } from '../../types/blog'
 
 interface BlogCardProps {
@@ -54,11 +55,12 @@ export default function BlogCard({ post, delay = 0, basePath = '' }: BlogCardPro
             {/* 文章封面图片 */}
             <div className="relative h-48 overflow-hidden">
                 {post.coverImage ? (
-                    <img
+                    <Image
                         src={post.coverImage}
                         alt={post.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        loading="lazy"
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                 ) : (
                     <div className="w-full h-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center">
@@ -132,12 +134,14 @@ export default function BlogCard({ post, delay = 0, basePath = '' }: BlogCardPro
                     {/* 左侧：作者和发布时间 */}
                     <div className="flex items-center space-x-4">
                         <div className="flex items-center space-x-2">
-                            <div className="w-6 h-6 rounded-full overflow-hidden">
+                            <div className="w-6 h-6 rounded-full overflow-hidden relative">
                                 {post.author.avatar ? (
-                                    <img
+                                    <Image
                                         src={basePath + post.author.avatar}
                                         alt={post.author.name}
-                                        className="w-full h-full object-cover"
+                                        fill
+                                        className="object-cover"
+                                        sizes="24px"
                                     />
                                 ) : (
                                     <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">

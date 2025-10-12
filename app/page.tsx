@@ -12,6 +12,7 @@ import PageWrapper from './components/PageWrapper'
 import { useProfile } from './hooks/useProfile'
 import { useTimeline } from './hooks/useTimeline'
 import { useGitHubContributions } from './hooks/useGitHubContributions'
+import { logger } from './utils/logger'
 
 // 配置数据导入
 import {
@@ -65,7 +66,7 @@ export default function Home() {
             setShowCopySuccess(true)
             setTimeout(() => setShowCopySuccess(false), 700)
         } catch (err) {
-            console.error('复制失败:', err)
+            logger.error('复制失败:', err)
         }
     }
 

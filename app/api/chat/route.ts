@@ -4,6 +4,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { logger } from '@/app/utils/logger'
 
 // 限流映射
 const rateLimitMap = new Map<string, { count: number; lastReset: number }>()
@@ -123,7 +124,7 @@ export async function POST(request: NextRequest) {
         const baseUrl = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1'
 
         if (!apiKey) {
-            console.error('OpenAI API密钥未配置')
+            logger.error('OpenAI API密钥未配置')
             return NextResponse.json(
                 { error: 'OpenAI服务配置错误，请配置OPENAI_API_KEY' },
                 { status: 500 }
@@ -133,7 +134,7 @@ export async function POST(request: NextRequest) {
         // 构建OpenAI请求体
         const apiRequest = buildOpenAIRequest(data, model, maxTokens)
 
-        console.log('调用OpenAI API:', {
+        logger.log('调用OpenAI API:', {
             model: model,
             baseUrl: baseUrl,
             messagesCount: data.messages.length
@@ -153,7 +154,7 @@ export async function POST(request: NextRequest) {
 
         if (!response.ok) {
             const errorText = await response.text()
-            console.error('OpenAI API错误:', {
+            logger.error('OpenAI API错误:', {
                 status: response.status,
                 statusText: response.statusText,
                 url: apiEndpoint,
@@ -218,7 +219,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(result)
 
     } catch (error) {
-        console.error('聊天API错误:', error)
+        logger.error('聊天API错误:', error)
         return NextResponse.json(
             { error: '服务器内部错误，请稍后重试' },
             { status: 500 }

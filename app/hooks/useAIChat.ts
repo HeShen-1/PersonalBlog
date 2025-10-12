@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { AIModel, ChatMessage, ModelParams, ChatHistory, PromptTemplate, AISettings, ChatSession } from '../types/aiChat'
 import { callOpenAIStream, convertToOpenAIMessages, validateAPIConfig, validateCustomAPIConfig } from '../utils/openai'
+import { logger } from '../utils/logger'
 
 /**
  * AI聊天Hook - 管理聊天状态和逻辑
@@ -63,7 +64,7 @@ export const useAIChat = () => {
                 const saved = localStorage.getItem('ai-chat-settings')
                 return saved ? JSON.parse(saved) : null
             } catch (error) {
-                console.error('加载设置失败:', error)
+                logger.error('加载设置失败:', error)
                 return null
             }
         }
@@ -92,7 +93,7 @@ export const useAIChat = () => {
                     }))
                 }
             } catch (error) {
-                console.error('加载提示词模板失败:', error)
+                logger.error('加载提示词模板失败:', error)
             }
         }
         return getDefaultPromptTemplates()
@@ -134,7 +135,7 @@ export const useAIChat = () => {
                     return fixedModels
                 }
             } catch (error) {
-                console.error('加载自定义模型失败:', error)
+                logger.error('加载自定义模型失败:', error)
             }
         }
         return []
@@ -243,7 +244,7 @@ export const useAIChat = () => {
                 }))
             }
         } catch (error) {
-            console.error('加载历史对话失败:', error)
+            logger.error('加载历史对话失败:', error)
         }
         return []
     })
@@ -287,7 +288,7 @@ export const useAIChat = () => {
                     }
                 }
             } catch (error) {
-                console.error('API连接检查失败:', error)
+                logger.error('API连接检查失败:', error)
                 setIsAPIConnected(false)
                 setApiError(error instanceof Error ? error.message : '未知错误')
             }
@@ -348,7 +349,7 @@ export const useAIChat = () => {
         // 不能删除默认模板
         const template = promptTemplates.find(t => t.id === id)
         if (!template || template.isDefault) {
-            console.warn('无法删除默认模板')
+            logger.warn('无法删除默认模板')
             return false
         }
 
@@ -378,7 +379,7 @@ export const useAIChat = () => {
         try {
             localStorage.setItem('ai-chat-sessions', JSON.stringify(sessions))
         } catch (error) {
-            console.error('保存历史对话失败:', error)
+            logger.error('保存历史对话失败:', error)
         }
     }
 
@@ -562,7 +563,7 @@ export const useAIChat = () => {
             }
 
         } catch (error) {
-            console.error('发送消息失败:', error)
+            logger.error('发送消息失败:', error)
             const errorContent = `发送失败: ${error instanceof Error ? error.message : '未知错误'}`
 
             const errorMessages = messagesWithTemp.map(msg =>

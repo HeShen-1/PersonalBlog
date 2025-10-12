@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Edit, Trash2, Save, X, Copy, Check } from 'lucide-react'
 import { PromptTemplate } from '../../../types/aiChat'
+import { logger } from '@/app/utils/logger'
 
 interface PromptTemplateManagerProps {
     templates: PromptTemplate[]
@@ -102,7 +103,7 @@ export default function PromptTemplateManager({
             setCopiedTemplateId(template.id)
             setTimeout(() => setCopiedTemplateId(null), 2000)
         } catch (error) {
-            console.error('复制失败:', error)
+            logger.error('复制失败:', error)
         }
     }
 

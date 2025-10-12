@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { useState } from 'react'
+import Image from 'next/image'
 
 interface PraiseCodeProps {
     onClose: () => void
@@ -70,13 +71,13 @@ export default function PraiseCode({ onClose, basePath }: PraiseCodeProps) {
 
                 <div className="flex justify-center mb-6">
                     <div className="w-64 h-64 bg-white rounded-2xl p-4 shadow-2xl">
-                        <img
+                        <Image
                             src={isWechat ? `${basePath}/image/ZanShangMa.jpg` : `${basePath}/image/zhifubao.jpg`}
                             alt={isWechat ? "微信赞赏码" : "支付宝赞赏码"}
+                            width={256}
+                            height={256}
                             className="w-full h-full object-contain"
-                            onError={(e) => {
-                                e.currentTarget.src = `${basePath}/image/pic.png`
-                            }}
+                            unoptimized
                         />
                     </div>
                 </div>

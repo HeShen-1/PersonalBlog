@@ -7,12 +7,14 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import 'highlight.js/styles/github-dark.css'
+import Image from 'next/image'
 import { BlogPost } from '@/app/types/blog'
 import { loadMarkdownFile, extractTableOfContents, TocItem, createSlugger, normalizeMarkdown, normalizeHeadingText } from '@/app/utils/markdown'
 import TableOfContents from './TableOfContents'
 import CommentSection from './CommentSection'
 import { useViewCount, useLike } from '@/app/hooks/useBlogStats'
 import { getCommentCount } from '@/app/utils/commentStorage'
+import { logger } from '@/app/utils/logger'
 
 interface BlogDetailProps {
     blog: BlogPost
@@ -38,6 +40,40 @@ const getRawTextFromAstNode = (node: any): string => {
         return node.children.map(getRawTextFromAstNode).join('')
     }
     return ''
+}
+
+/**
+ * 代码块组件 - 支持复制功能
+ * 必须是独立组件才能使用 React Hooks
+ */
+const CodeBlock = ({ children }: { children: React.ReactNode }) => {
+    const [copied, setCopied] = useState(false)
+    const preEl = useRef<HTMLPreElement | null>(null)
+    
+    const doCopy = async () => {
+        try {
+            const text = preEl.current?.innerText || ''
+            await navigator.clipboard.writeText(text)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 1200)
+        } catch (_e) {
+            // 复制失败时静默处理
+        }
+    }
+    
+    return (
+        <div className="relative group my-4 -mx-2 sm:mx-0">
+            <button
+                onClick={doCopy}
+                className="absolute right-2 top-2 z-10 px-2 py-1 text-xs rounded bg-gray-700/70 hover:bg-gray-600 text-gray-200 opacity-0 group-hover:opacity-100 transition"
+            >
+                {copied ? '已复制' : '复制'}
+            </button>
+            <pre ref={preEl} className="bg-gray-900 rounded-lg p-3 sm:p-4 overflow-x-auto border border-gray-700 text-xs sm:text-sm">
+                {children}
+            </pre>
+        </div>
+    )
 }
 
 
@@ -94,12 +130,12 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
             setLoading(true)
             
             if (blog.markdownFile) {
-                console.log('BlogDetail: Loading markdown file:', blog.markdownFile)
+                logger.log('BlogDetail: Loading markdown file:', blog.markdownFile)
                 // 从外部文件加载Markdown内容
                 const raw = await loadMarkdownFile(blog.markdownFile)
-                console.log('BlogDetail: Raw content length:', raw.length)
+                logger.log('BlogDetail: Raw content length:', raw.length)
                 const content = normalizeMarkdown(raw)
-                console.log('BlogDetail: Normalized content length:', content.length)
+                logger.log('BlogDetail: Normalized content length:', content.length)
                 
                 // 重置 slugger 和 ID 映射，确保每次加载新文章时 ID 生成从头开始
                 sluggerRef.current = createSlugger()
@@ -107,7 +143,7 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                 
                 // 提取目录 - 使用相同的 slugger 实例确保ID一致性
                 const tocItems = extractTableOfContents(content, sluggerRef.current)
-                console.log('BlogDetail: Extracted TOC items:', tocItems.length, tocItems)
+                logger.log('BlogDetail: Extracted TOC items:', tocItems.length, tocItems)
                 
                 // 构建标题文本到ID的映射
                 const buildHeadingMap = (items: TocItem[]) => {
@@ -124,13 +160,13 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                 }
                 buildHeadingMap(tocItems)
                 
-                console.log('BlogDetail: Heading ID map:', Array.from(headingIdMapRef.current.entries()))
+                logger.log('BlogDetail: Heading ID map:', Array.from(headingIdMapRef.current.entries()))
                 setToc(tocItems)
                 
                 // 设置内容，此时ID映射已经准备好
                 setMarkdownContent(content)
             } else {
-                console.log('BlogDetail: No markdown file specified for blog:', blog.title)
+                logger.log('BlogDetail: No markdown file specified for blog:', blog.title)
                 // 使用内联的Markdown内容（向后兼容）
                 setMarkdownContent('# 内容加载中...\n\n暂无文章内容。')
                 setToc([])
@@ -140,6 +176,7 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
         }
 
         loadContent()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [blog.markdownFile])
 
     // 不再需要在useEffect中添加ID，因为已经在ReactMarkdown组件中直接添加了
@@ -382,31 +419,7 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                                             </code>
                                         )
                                     },
-                                    pre: ({ children }) => {
-                                        const [copied, setCopied] = useState(false)
-                                        const preEl = useRef<HTMLPreElement | null>(null)
-                                        const doCopy = async () => {
-                                            try {
-                                                const text = preEl.current?.innerText || ''
-                                                await navigator.clipboard.writeText(text)
-                                                setCopied(true)
-                                                setTimeout(() => setCopied(false), 1200)
-                                            } catch (_e) {}
-                                        }
-                                        return (
-                                            <div className="relative group my-4 -mx-2 sm:mx-0">
-                                                <button
-                                                    onClick={doCopy}
-                                                    className="absolute right-2 top-2 z-10 px-2 py-1 text-xs rounded bg-gray-700/70 hover:bg-gray-600 text-gray-200 opacity-0 group-hover:opacity-100 transition"
-                                                >
-                                                    {copied ? '已复制' : '复制'}
-                                                </button>
-                                                <pre ref={preEl} className="bg-gray-900 rounded-lg p-3 sm:p-4 overflow-x-auto border border-gray-700 text-xs sm:text-sm">
-                                                    {children}
-                                                </pre>
-                                            </div>
-                                        )
-                                    },
+                                    pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
                                     // 自定义链接样式
                                     a: ({ href, children }) => (
                                         <a 
@@ -449,10 +462,13 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                                     ),
                                     // 自定义图片样式
                                     img: ({ src, alt }) => (
-                                        <img 
-                                            src={src} 
-                                            alt={alt} 
+                                        <Image 
+                                            src={src || ''} 
+                                            alt={alt || ''} 
+                                            width={800}
+                                            height={600}
                                             className="rounded-lg my-4 max-w-full h-auto"
+                                            unoptimized
                                         />
                                     ),
                                     // 自定义分割线样式

@@ -1,4 +1,5 @@
 import { ContributionData, ContributionResult, GitHubEvent } from '../types/github'
+import { logger } from './logger'
 
 /**
  * 获取GitHub贡献图数据
@@ -16,7 +17,7 @@ export const fetchGitHubContributions = async (username: string, year?: number):
 
         const trimmedUsername = username.trim()
         const targetYear = year || new Date().getFullYear()
-        console.log(`开始获取 ${trimmedUsername} 在 ${targetYear} 年的GitHub贡献数据`)
+        logger.log(`开始获取 ${trimmedUsername} 在 ${targetYear} 年的GitHub贡献数据`)
 
         // 方法1：使用GitHub贡献图API（第三方服务）
         try {
@@ -31,13 +32,13 @@ export const fetchGitHubContributions = async (username: string, year?: number):
 
             if (response.ok) {
                 const data = await response.json()
-                console.log(`成功从GitHub贡献API获取 ${targetYear} 年的数据`)
+                logger.log(`成功从GitHub贡献API获取 ${targetYear} 年的数据`)
                 return transformGitHubContributionsAPI(data, targetYear)
             } else {
-                console.warn(`GitHub贡献API请求失败: ${response.status}`)
+                logger.warn(`GitHub贡献API请求失败: ${response.status}`)
             }
         } catch (apiError) {
-            console.warn('GitHub贡献API调用失败，尝试其他方法:', apiError)
+            logger.warn('GitHub贡献API调用失败，尝试其他方法:', apiError)
         }
 
         // 方法2：尝试获取GitHub Events数据（只能获取最近90天）
@@ -67,18 +68,18 @@ export const fetchGitHubContributions = async (username: string, year?: number):
             }
 
             if (allEvents.length > 0) {
-                console.log(`成功获取 ${allEvents.length} 个GitHub事件（仅最近数据）`)
+                logger.log(`成功获取 ${allEvents.length} 个GitHub事件（仅最近数据）`)
                 return generateContributionsFromEvents(allEvents, targetYear)
             }
         } catch (eventsError) {
-            console.warn('获取GitHub Events数据失败:', eventsError)
+            logger.warn('获取GitHub Events数据失败:', eventsError)
         }
 
         // 如果所有方法都失败，抛出错误
         throw new Error('无法获取GitHub贡献数据')
 
     } catch (error) {
-        console.error('获取GitHub贡献数据失败:', error)
+        logger.error('获取GitHub贡献数据失败:', error)
         throw error
     }
 }
@@ -285,7 +286,7 @@ export const generateContributionsFromEvents = (events: GitHubEvent[], contribut
 export const parseContributionsFromHTML = (_html: string): ContributionResult => {
     // 这里可以解析GitHub页面的HTML来提取贡献图数据
     // 由于HTML结构可能变化，这里提供一个简化的实现
-    console.log('尝试从HTML解析贡献数据')
+    logger.log('尝试从HTML解析贡献数据')
 
     // 如果解析失败，返回基于当前时间的模拟数据
     return generateRealisticContributions()
