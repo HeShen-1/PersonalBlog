@@ -156,13 +156,6 @@ export default function BlogCard({ post, delay = 0, basePath = '' }: BlogCardPro
 
                     {/* 右侧：统计信息 */}
                     <div className="flex items-center space-x-3">
-                        {/* 阅读时长 */}
-                        {post.readTime && (
-                            <div className="flex items-center space-x-1">
-                                <Clock size={14} />
-                                <span>{post.readTime}分钟</span>
-                            </div>
-                        )}
 
                         {/* 浏览量 */}
                         <div className="flex items-center space-x-1">

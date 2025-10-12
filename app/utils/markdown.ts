@@ -264,9 +264,8 @@ export function normalizeMarkdown(markdown: string): string {
             // 去除行尾空白
             line = (line || '').replace(/\s+$/g, '')
             
-            // 处理内联代码，防止双重渲染
-            // 将已经被渲染的内联代码标记进行转义，避免ReactMarkdown再次处理
-            line = processInlineCode(line)
+            // 移除有问题的内联代码处理，交由ReactMarkdown处理
+            // line = processInlineCode(line)
             
             const isEmpty = line.trim() === ''
             if (isEmpty) {
@@ -291,25 +290,6 @@ export function normalizeMarkdown(markdown: string): string {
     while (result.length > 0 && result[result.length - 1] === '') result.pop()
 
     return result.join('\n')
-}
-
-/**
- * 处理内联代码，防止双重渲染
- * 检测并规范化内联代码标记
- * @param line 文本行
- * @returns 处理后的文本行
- */
-function processInlineCode(line: string): string {
-    // 匹配内联代码：`code` 或 ``code``
-    // 使用正则表达式匹配反引号包围的内容，但要避免匹配代码块
-    return line.replace(/`([^`\n]+)`/g, (match, code) => {
-        // 确保代码内容不为空且不包含换行符
-        if (code && code.trim()) {
-            // 保持原有的内联代码格式，但确保格式正确
-            return `\`${code}\``
-        }
-        return match
-    })
 }
 
 /**

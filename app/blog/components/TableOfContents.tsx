@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { TocItem } from '../../utils/markdown'
+import { TocItem } from '@/app/utils/markdown'
 
 interface TableOfContentsProps {
     /** 目录项列表 */
@@ -217,7 +217,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
 
                 {hasChildren && (
                     <ul className="space-y-1">
-                        {item.children!.map((child, childIndex) => 
+                        {item.children!.map((child: TocItem, childIndex: number) => 
                             renderTocItem(child, childIndex)
                         )}
                     </ul>

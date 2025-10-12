@@ -1,28 +1,23 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Search, X } from 'lucide-react'
 import BlogList from './components/BlogList'
-import BlogDetail from './components/BlogDetail'
 import { mockBlogPosts, getAllCategories } from '../data/blogData'
 import PageWrapper from '../components/PageWrapper'
 
 /**
  * 博客页面组件
- * 包含博客列表、详情、分类筛选和搜索功能
+ * 包含博客列表、分类筛选和搜索功能
  */
 export default function BlogPage() {
-    const [selectedBlogId, setSelectedBlogId] = useState<string | null>(null)
     const [selectedCategory, setSelectedCategory] = useState<string>('全部')
     const [searchKeyword, setSearchKeyword] = useState<string>('')
 
     // 使用静态数据
     const allBlogs = mockBlogPosts
     const categories = ['全部', ...getAllCategories()]
-
-    // 当前选中的博客
-    const selectedBlog = selectedBlogId ? allBlogs.find(blog => blog.id === selectedBlogId) : null
 
     // 根据分类和搜索关键词筛选博客
     const filteredBlogs = useMemo(() => {
@@ -77,8 +72,7 @@ export default function BlogPage() {
                 </div>
 
                 {/* 搜索和筛选区域 */}
-                {!selectedBlog && (
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
                         <div className="space-y-6">
                             {/* 搜索框 */}
                             <motion.div
@@ -148,21 +142,10 @@ export default function BlogPage() {
                             )}
                         </div>
                     </div>
-                )}
 
-                {/* 主要内容区域 */}
+                {/* 主要内容区域 - 博客列表 */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                    {selectedBlog ? (
-                        <BlogDetail
-                            blog={selectedBlog}
-                            onBack={() => setSelectedBlogId(null)}
-                        />
-                    ) : (
-                        <BlogList
-                            blogs={filteredBlogs}
-                            onSelectBlog={setSelectedBlogId}
-                        />
-                    )}
+                    <BlogList blogs={filteredBlogs} />
                 </div>
             </div>
         </PageWrapper>

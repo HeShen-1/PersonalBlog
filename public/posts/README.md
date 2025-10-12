@@ -51,6 +51,7 @@ console.log(greeting);
 ```typescript
 {
     id: '10',  // 唯一ID
+    slug: 'new-md',
     title: '我的新文章标题',
     excerpt: '文章摘要，简短描述文章内容...',
     author: {
@@ -61,8 +62,6 @@ console.log(greeting);
     tags: ['标签1', '标签2', '标签3'],
     coverImage: 'https://images.unsplash.com/photo-xxxx',
     viewCount: 0,
-    likeCount: 0,
-    commentCount: 0,
     readTime: 10,
     category: '技术分类',
     featured: false,

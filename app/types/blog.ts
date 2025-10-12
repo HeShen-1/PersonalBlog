@@ -4,6 +4,8 @@
 export interface BlogPost {
     /** 文章唯一标识 */
     id: string
+    /** URL友好的文章标识符，用于动态路由 */
+    slug: string
     /** 文章标题 */
     title: string
     /** 文章摘要/简介 */
@@ -33,8 +35,6 @@ export interface BlogPost {
     likeCount?: number
     /** 评论数 */
     commentCount?: number
-    /** 阅读时长（分钟） */
-    readTime?: number
     /** 文章分类 */
     category?: string
     /** 是否置顶 */
