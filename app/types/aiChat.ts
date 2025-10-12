@@ -4,7 +4,8 @@
 
 export interface AIModel {
     id: string
-    name: string
+    name: string // API模型名称
+    displayName?: string // 用户友好的显示名称
     provider: string
     maxTokens: number
     description: string

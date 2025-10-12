@@ -26,20 +26,28 @@ export const useGitHubContributions = () => {
      * @param username 可选的GitHub用户名，默认使用当前设置的用户名
      */
     const refreshContributions = async (username?: string) => {
-        const targetUsername = username || githubUsername
+        // 确保用户名是字符串类型，并且有效
+        let targetUsername = username || githubUsername
+        
+        // 防御性检查：确保 targetUsername 是字符串且不为空
+        if (typeof targetUsername !== 'string' || !targetUsername || targetUsername === '[object Object]') {
+            console.error('无效的GitHub用户名:', targetUsername)
+            targetUsername = GITHUB_USERNAME // 回退到配置文件中的默认值
+        }
+        
         try {
             setIsLoadingContributions(true)
             setContributionsError(null)
 
-            // 尝试获取真实的GitHub贡献数据
-            const data = await fetchGitHubContributions(targetUsername)
+            // 尝试获取真实的GitHub贡献数据，传递年份参数
+            const data = await fetchGitHubContributions(targetUsername, contributionsYear)
             const transformedData = transformContributionsData(data, contributionsYear)
 
             // 设置贡献数据
             setContributions(transformedData.contributions)
             setTotalContributions(transformedData.totalContributions)
 
-            console.log(`成功获取 ${targetUsername} 的GitHub贡献数据`)
+            console.log(`成功获取 ${targetUsername} 在 ${contributionsYear} 年的GitHub贡献数据，总计：${transformedData.totalContributions} 次`)
 
         } catch (error) {
             console.warn('获取GitHub贡献数据失败，使用模拟数据:', error)
@@ -71,26 +79,12 @@ export const useGitHubContributions = () => {
 
     /**
      * 加载GitHub贡献数据副作用
-     * 在组件挂载时获取真实的GitHub贡献数据
+     * 在组件挂载时或年份变化时获取GitHub贡献数据
      */
     useEffect(() => {
         refreshContributions()
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
-
-    /**
-     * 监听年份变化并自动刷新贡献数据
-     * 当用户切换年份时，自动重新获取对应年份的贡献数据
-     */
-    useEffect(() => {
-        // 使用一个标记来避免初始加载时的重复刷新
-        const isInitialLoad = contributionsYear === new Date().getFullYear() && contributions.length === 0
-
-        if (!isInitialLoad) {
-            refreshContributions()
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [contributionsYear])
+    }, [contributionsYear]) // 只监听年份变化，初始化时会自动触发一次
 
     return {
         // 状态

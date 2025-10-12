@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { AIModel, ChatMessage, ModelParams, ChatHistory, PromptTemplate, AISettings, ChatSession } from '../types/aiChat'
-import { callOpenAIStream, convertToOpenAIMessages, validateAPIConfig } from '../utils/openai'
+import { callOpenAIStream, convertToOpenAIMessages, validateAPIConfig, validateCustomAPIConfig } from '../utils/openai'
 
 /**
  * AI聊天Hook - 管理聊天状态和逻辑
@@ -10,7 +10,8 @@ export const useAIChat = () => {
     const getDefaultModels = (): AIModel[] => [
         {
             id: 'gpt-3.5-turbo',
-            name: 'GPT-3.5 Turbo',
+            name: 'gpt-3.5-turbo', // API模型名称
+            displayName: 'GPT-3.5 Turbo', // 用户友好的显示名称
             provider: 'OpenAI',
             maxTokens: 4096,
             description: '快速、高效的对话模型'
@@ -97,17 +98,81 @@ export const useAIChat = () => {
         return getDefaultPromptTemplates()
     }
 
-    // 模型状态 - 固定为默认模型
-    const [models] = useState<AIModel[]>(getDefaultModels())
+    // 保存自定义模型到localStorage
+    const saveCustomModels = (models: AIModel[]) => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('ai-chat-custom-models', JSON.stringify(models))
+        }
+    }
+
+    // 从localStorage加载自定义模型
+    const loadCustomModels = (): AIModel[] => {
+        if (typeof window !== 'undefined') {
+            try {
+                const saved = localStorage.getItem('ai-chat-custom-models')
+                if (saved) {
+                    const models: AIModel[] = JSON.parse(saved)
+                    // 修复旧的DeepSeek模型名称
+                    const fixedModels = models.map(model => {
+                        if (model.provider === 'DeepSeek') {
+                            // 如果模型名称不是正确的API名称，修复它
+                            if (model.name !== 'deepseek-chat' && model.name !== 'deepseek-reasoner') {
+                                return {
+                                    ...model,
+                                    name: model.displayName?.toLowerCase().includes('reasoner') 
+                                        ? 'deepseek-reasoner' 
+                                        : 'deepseek-chat'
+                                }
+                            }
+                        }
+                        return model
+                    })
+                    // 如果有修复，保存回localStorage
+                    if (JSON.stringify(models) !== JSON.stringify(fixedModels)) {
+                        localStorage.setItem('ai-chat-custom-models', JSON.stringify(fixedModels))
+                    }
+                    return fixedModels
+                }
+            } catch (error) {
+                console.error('加载自定义模型失败:', error)
+            }
+        }
+        return []
+    }
+
+    // 模型状态 - 包含默认模型和自定义模型
+    const [customModels, setCustomModels] = useState<AIModel[]>(() => loadCustomModels())
 
     // 初始化状态时从localStorage加载设置
-    const [selectedModel] = useState<AIModel>(() => {
+    const [selectedModel, setSelectedModel] = useState<AIModel>(() => {
         const defaultModels = getDefaultModels()
-        const fallbackModel = defaultModels[0]
-        if (!fallbackModel) {
-            throw new Error('No default models available')
+        const customModels = loadCustomModels()
+        const allModels = [...defaultModels, ...customModels]
+        
+        const savedSettings = loadSettings()
+        if (savedSettings && savedSettings.selectedModelId) {
+            const savedModel = allModels.find(m => m.id === savedSettings.selectedModelId)
+            if (savedModel) {
+                // 确保DeepSeek模型使用正确的名称
+                if (savedModel.provider === 'DeepSeek') {
+                    if (savedModel.name !== 'deepseek-chat' && savedModel.name !== 'deepseek-reasoner') {
+                        return {
+                            ...savedModel,
+                            name: savedModel.displayName?.toLowerCase().includes('reasoner') 
+                                ? 'deepseek-reasoner' 
+                                : 'deepseek-chat'
+                        }
+                    }
+                }
+                return savedModel
+            }
         }
-        return fallbackModel // 始终使用GPT-3.5 Turbo
+        
+        const fallbackModel = allModels[0]
+        if (!fallbackModel) {
+            throw new Error('No models available')
+        }
+        return fallbackModel
     })
 
     const [_modelChatHistory, setModelChatHistory] = useState<ChatHistory>({})
@@ -202,12 +267,24 @@ export const useAIChat = () => {
     useEffect(() => {
         const checkAPIConnection = async () => {
             try {
-                const result = await validateAPIConfig()
-                setIsAPIConnected(result.valid)
-                if (!result.valid) {
-                    setApiError(result.error || 'API配置无效，请检查API密钥和基础URL设置')
+                // 如果是自定义模型，使用自定义的API配置进行验证
+                if (selectedModel.apiKey && selectedModel.baseURL) {
+                    const result = await validateCustomAPIConfig(selectedModel.apiKey, selectedModel.baseURL, selectedModel.id)
+                    setIsAPIConnected(result.valid)
+                    if (!result.valid) {
+                        setApiError(result.error || '自定义模型API配置无效，请检查API密钥和基础URL设置')
+                    } else {
+                        setApiError(null)
+                    }
                 } else {
-                    setApiError(null)
+                    // 使用默认的API验证
+                    const result = await validateAPIConfig()
+                    setIsAPIConnected(result.valid)
+                    if (!result.valid) {
+                        setApiError(result.error || 'API配置无效，请检查API密钥和基础URL设置')
+                    } else {
+                        setApiError(null)
+                    }
                 }
             } catch (error) {
                 console.error('API连接检查失败:', error)
@@ -450,7 +527,9 @@ export const useAIChat = () => {
                             ? { ...msg, content: fullContent }
                             : msg
                     ))
-                }
+                },
+                selectedModel.apiKey, // 传递API密钥
+                selectedModel.baseURL  // 传递基础URL
             )
 
             // 完成后保存到聊天历史
@@ -568,9 +647,90 @@ export const useAIChat = () => {
         }
     }
 
+    // 添加自定义模型
+    const addCustomModel = (modelData: Omit<AIModel, 'id'>) => {
+        // 根据提供商确定正确的模型名称
+        let actualModelName = modelData.name
+        if (modelData.provider === 'DeepSeek') {
+            // DeepSeek的API统一使用 deepseek-chat 模型名称
+            // 无论是V3.2、V3.1还是其他版本，API调用时都使用 deepseek-chat
+            if (modelData.name.toLowerCase().includes('reasoner')) {
+                actualModelName = 'deepseek-reasoner' // 推理模型
+            } else {
+                actualModelName = 'deepseek-chat' // 默认对话模型
+            }
+        } else if (modelData.provider === 'Anthropic') {
+            actualModelName = 'claude-3-sonnet-20240229'
+        } else if (modelData.provider === 'OpenAI') {
+            if (modelData.name.includes('GPT-4')) {
+                actualModelName = modelData.name.includes('Turbo') ? 'gpt-4-turbo-preview' : 'gpt-4'
+            } else {
+                actualModelName = 'gpt-3.5-turbo'
+            }
+        }
+
+        const newModel: AIModel = {
+            ...modelData,
+            id: `custom-${Date.now()}`,
+            name: actualModelName, // 使用实际的API模型名称
+            displayName: modelData.name // 保存用户友好的显示名称
+        }
+        
+        const updatedCustomModels = [...customModels, newModel]
+        setCustomModels(updatedCustomModels)
+        saveCustomModels(updatedCustomModels)
+        
+        return newModel
+    }
+
+    // 选择模型
+    const selectModel = (model: AIModel) => {
+        // 确保DeepSeek模型使用正确的名称
+        let fixedModel = model
+        if (model.provider === 'DeepSeek') {
+            if (model.name !== 'deepseek-chat' && model.name !== 'deepseek-reasoner') {
+                fixedModel = {
+                    ...model,
+                    name: model.displayName?.toLowerCase().includes('reasoner') 
+                        ? 'deepseek-reasoner' 
+                        : 'deepseek-chat'
+                }
+            }
+        }
+        
+        setSelectedModel(fixedModel)
+        // 清空当前对话，因为切换了模型
+        setMessages([])
+        setCurrentSessionId(null)
+    }
+
+    // 删除自定义模型
+    const deleteCustomModel = (modelId: string) => {
+        const updatedCustomModels = customModels.filter(model => model.id !== modelId)
+        setCustomModels(updatedCustomModels)
+        saveCustomModels(updatedCustomModels)
+        
+        // 如果删除的是当前选中的模型，切换到默认模型
+        if (selectedModel.id === modelId) {
+            const defaultModels = getDefaultModels()
+            const fallbackModel = defaultModels[0]
+            if (fallbackModel) {
+                setSelectedModel(fallbackModel)
+                // 清空当前对话
+                setMessages([])
+                setCurrentSessionId(null)
+            }
+        }
+    }
+
+    // 获取所有可用模型（包括默认模型和自定义模型）
+    const getAllAvailableModels = (): AIModel[] => {
+        return [...getDefaultModels(), ...customModels]
+    }
+
     return {
         // 状态
-        models,
+        models: getAllAvailableModels(), // 返回所有可用模型
         selectedModel,
         messages,
         inputMessage,
@@ -614,6 +774,12 @@ export const useAIChat = () => {
         loadChatSession,
         pinChatSession,
         renameChatSession,
-        deleteChatSession
+        deleteChatSession,
+
+        // 模型管理函数
+        addCustomModel,
+        selectModel,
+        deleteCustomModel,
+        getAllAvailableModels
     }
 } 

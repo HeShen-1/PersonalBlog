@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HelpCircle, X, Move, RotateCcw, Download, Settings, MessageSquare, ChevronLeft, History, ChevronRight, MoreVertical, Pin, Edit2, Trash2 } from 'lucide-react'
+import { HelpCircle, X, Move, RotateCcw, Settings, MessageSquare, ChevronLeft, History, ChevronRight, MoreVertical, Pin, Edit2, Trash2, Plus } from 'lucide-react'
 import { AIModel, ModelParams, ChatSession, ChatSessionAction } from '../../../types/aiChat'
 
 interface AISettingsPanelProps {
@@ -8,15 +8,18 @@ interface AISettingsPanelProps {
     modelParams: ModelParams
     isDarkMode: boolean
     chatSessions: ChatSession[]
+    availableModels: AIModel[]
     onParamUpdate: (key: keyof ModelParams, value: number) => void
     onClearMessages: () => void
-    onExportChat: () => void
     onOpenPromptSettings: () => void
     onCloseSidebar: () => void
     onLoadChatSession: (session: ChatSession) => void
     onPinChatSession: (sessionId: string) => void
     onRenameChatSession: (sessionId: string, newTitle: string) => void
     onDeleteChatSession: (sessionId: string) => void
+    onAddCustomModel: () => void
+    onSelectModel: (model: AIModel) => void
+    onDeleteCustomModel: (modelId: string) => void
 }
 
 /**
@@ -560,32 +563,43 @@ function DraggableParameterHelpWindow({ isDarkMode, onClose }: { isDarkMode: boo
 
 /**
  * 模型卡片模板组件
- * 为所有AI模型提供统一的卡片模板，包含三个标准功能：清空对话、导出对话、参数设置
+ * 为所有AI模型提供统一的卡片模板，包含四个标准功能：清空对话、提示词设置、参数设置、删除模型
  */
 function ModelCard({
     model,
     isDarkMode,
+    isSelected,
     onClearMessages,
-    onExportChat,
     onOpenPromptSettings,
-    onOpenSettings
+    onOpenSettings,
+    onSelect,
+    onDelete
 }: {
     model: AIModel
     isDarkMode: boolean
+    isSelected: boolean
     onClearMessages: () => void
-    onExportChat: () => void
     onOpenPromptSettings: () => void
     onOpenSettings: () => void
+    onSelect: () => void
+    onDelete?: () => void
 }) {
     return (
-        <div className={`p-3 rounded-lg border ${isDarkMode
-            ? 'border-blue-400/50 bg-blue-500/10'
-            : 'border-blue-500 bg-blue-50'
-            }`}>
+        <div 
+            className={`p-3 rounded-lg border cursor-pointer transition-colors ${isSelected 
+                ? isDarkMode
+                    ? 'border-blue-400/50 bg-blue-500/10'
+                    : 'border-blue-500 bg-blue-50'
+                : isDarkMode
+                    ? 'border-white/10 hover:border-white/20 hover:bg-white/5'
+                    : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                }`}
+            onClick={onSelect}
+        >
             <div className="flex items-start justify-between">
                 <div className="flex-1">
                     <div className={`text-sm font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                        {model.name}
+                        {model.displayName || model.name}
                     </div>
                     <div className={`text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
                         {model.provider}
@@ -593,12 +607,21 @@ function ModelCard({
                     <div className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
                         {model.description}
                     </div>
+                    {/* 显示API密钥状态 */}
+                    {model.apiKey && (
+                        <div className={`text-xs mt-1 ${isDarkMode ? 'text-green-400' : 'text-green-600'}`}>
+                            ✓ 已配置API密钥
+                        </div>
+                    )}
                 </div>
                 <div className="flex flex-col items-end space-y-1 ml-2">
-                    {/* 第一行：清空和导出按钮 */}
+                    {/* 第一行：清空对话和提示词设置 */}
                     <div className="flex items-center space-x-1">
                         <button
-                            onClick={onClearMessages}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                onClearMessages()
+                            }}
                             className={`p-1.5 rounded-lg transition-colors ${isDarkMode
                                 ? 'hover:bg-white/10 text-white/70'
                                 : 'hover:bg-gray-200 text-gray-600'
@@ -608,20 +631,10 @@ function ModelCard({
                             <RotateCcw size={14} />
                         </button>
                         <button
-                            onClick={onExportChat}
-                            className={`p-1.5 rounded-lg transition-colors ${isDarkMode
-                                ? 'hover:bg-white/10 text-white/70'
-                                : 'hover:bg-gray-200 text-gray-600'
-                                }`}
-                            title="导出对话"
-                        >
-                            <Download size={14} />
-                        </button>
-                    </div>
-                    {/* 第二行：提示词设置和参数设置按钮 */}
-                    <div className="flex items-center space-x-1">
-                        <button
-                            onClick={onOpenPromptSettings}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                onOpenPromptSettings()
+                            }}
                             className={`p-1.5 rounded-lg transition-colors ${isDarkMode
                                 ? 'hover:bg-white/10 text-white/70'
                                 : 'hover:bg-gray-200 text-gray-600'
@@ -630,8 +643,14 @@ function ModelCard({
                         >
                             <MessageSquare size={14} />
                         </button>
+                    </div>
+                    {/* 第二行：参数设置和删除按钮 */}
+                    <div className="flex items-center space-x-1">
                         <button
-                            onClick={onOpenSettings}
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                onOpenSettings()
+                            }}
                             className={`p-1.5 rounded-lg transition-colors ${isDarkMode
                                 ? 'hover:bg-white/10 text-white/70'
                                 : 'hover:bg-gray-200 text-gray-600'
@@ -640,6 +659,24 @@ function ModelCard({
                         >
                             <Settings size={14} />
                         </button>
+                        {/* 删除按钮 - 仅对自定义模型显示 */}
+                        {onDelete && model.id.startsWith('custom-') && (
+                            <button
+                                onClick={(e) => {
+                                    e.stopPropagation()
+                                    if (confirm('确定要删除这个自定义模型吗？')) {
+                                        onDelete()
+                                    }
+                                }}
+                                className={`p-1.5 rounded-lg transition-colors ${isDarkMode
+                                    ? 'hover:bg-red-500/20 text-red-400'
+                                    : 'hover:bg-red-100 text-red-600'
+                                    }`}
+                                title="删除模型"
+                            >
+                                <Trash2 size={14} />
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>
@@ -656,15 +693,18 @@ export default function AISettingsPanel({
     modelParams,
     isDarkMode,
     chatSessions,
+    availableModels,
     onParamUpdate,
     onClearMessages,
-    onExportChat,
     onOpenPromptSettings,
     onCloseSidebar,
     onLoadChatSession,
     onPinChatSession,
     onRenameChatSession,
-    onDeleteChatSession
+    onDeleteChatSession,
+    onAddCustomModel,
+    onSelectModel,
+    onDeleteCustomModel
 }: AISettingsPanelProps) {
     const [showParameterSettings, setShowParameterSettings] = useState(false)
     const [showGlobalHelp, setShowGlobalHelp] = useState(false)
@@ -760,14 +800,48 @@ export default function AISettingsPanel({
                             </div>
                         ) : (
                             /* 模型列表 */
-                            <ModelCard
-                                model={selectedModel}
-                                isDarkMode={isDarkMode}
-                                onClearMessages={onClearMessages}
-                                onExportChat={onExportChat}
-                                onOpenPromptSettings={onOpenPromptSettings}
-                                onOpenSettings={() => setShowParameterSettings(true)}
-                            />
+                            <div className="space-y-3">
+                                {/* 当前选中的模型 */}
+                                <ModelCard
+                                    model={selectedModel}
+                                    isDarkMode={isDarkMode}
+                                    isSelected={true}
+                                    onClearMessages={onClearMessages}
+                                    onOpenPromptSettings={onOpenPromptSettings}
+                                    onOpenSettings={() => setShowParameterSettings(true)}
+                                    onSelect={() => onSelectModel(selectedModel)}
+                                    {...(selectedModel.id.startsWith('custom-') && { onDelete: () => onDeleteCustomModel(selectedModel.id) })}
+                                />
+                                
+                                {/* 其他可用模型 */}
+                                {availableModels.filter(model => model.id !== selectedModel.id).map((model) => (
+                                    <ModelCard
+                                        key={model.id}
+                                        model={model}
+                                        isDarkMode={isDarkMode}
+                                        isSelected={false}
+                                        onClearMessages={onClearMessages}
+                                        onOpenPromptSettings={onOpenPromptSettings}
+                                        onOpenSettings={() => setShowParameterSettings(true)}
+                                        onSelect={() => onSelectModel(model)}
+                                        {...(model.id.startsWith('custom-') && { onDelete: () => onDeleteCustomModel(model.id) })}
+                                    />
+                                ))}
+                                
+                                {/* 添加自定义模型按钮 */}
+                                <button
+                                    onClick={onAddCustomModel}
+                                    className={`w-full p-3 rounded-lg border-2 border-dashed transition-colors ${isDarkMode
+                                        ? 'border-white/20 hover:border-white/40 hover:bg-white/5 text-white/70 hover:text-white'
+                                        : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50 text-gray-600 hover:text-gray-900'
+                                        }`}
+                                >
+                                    <div className="flex items-center justify-center space-x-2">
+                                        <Plus size={16} />
+                                        <span className="text-sm">添加自定义模型</span>
+                                    </div>
+                                </button>
+                            </div>
                         )}
                     </div>
 

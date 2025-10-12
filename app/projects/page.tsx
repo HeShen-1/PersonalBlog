@@ -4,20 +4,36 @@ import { motion } from 'framer-motion'
 import { ExternalLink, Github, Star, GitFork } from 'lucide-react'
 import { PROJECT_CONFIGS } from '../data/constants'
 import PageWrapper from '../components/PageWrapper'
+import { useMultipleGitHubStats } from '../hooks/useGitHubStats'
 
 /**
  * 项目页面
  * 展示个人项目作品集
  */
 export default function ProjectsPage() {
+    // 获取所有项目的 GitHub URL
+    const repoUrls = PROJECT_CONFIGS.map(project => project.href).filter(href => 
+        href && href.includes('github.com')
+    )
+    
+    // 获取 GitHub 统计信息
+    const { allStats, isLoading: statsLoading } = useMultipleGitHubStats(repoUrls)
+
     // 扩展项目数据，添加更多详细信息
-    const projects = PROJECT_CONFIGS.map(project => ({
-        ...project,
-        description: project.subtitle,
-        technologies: [], // 后续可以添加技术栈
-        stars: 0, // 后续可以从GitHub API获取
-        forks: 0, // 后续可以从GitHub API获取
-    }))
+    const projects = PROJECT_CONFIGS.map((project, index) => {
+        // 找到对应的统计信息
+        const stats = allStats[index] || { stars: 0, forks: 0, isLoading: false, error: null }
+        
+        return {
+            ...project,
+            description: project.subtitle,
+            technologies: [], // 后续可以添加技术栈
+            stars: stats.stars,
+            forks: stats.forks,
+            statsLoading: stats.isLoading,
+            statsError: stats.error
+        }
+    })
 
     return (
         <PageWrapper>
@@ -111,15 +127,27 @@ export default function ProjectsPage() {
                                         {project.description}
                                     </p>
 
-                                    {/* GitHub 统计（占位） */}
+                                    {/* GitHub 统计 */}
                                     <div className="flex items-center space-x-4 mb-4 text-sm text-gray-500">
                                         <span className="flex items-center">
                                             <Star className="w-4 h-4 mr-1" />
-                                            {project.stars}
+                                            {project.statsLoading ? (
+                                                <span className="animate-pulse">加载中...</span>
+                                            ) : project.statsError ? (
+                                                <span className="text-red-400" title={project.statsError}>--</span>
+                                            ) : (
+                                                project.stars
+                                            )}
                                         </span>
                                         <span className="flex items-center">
                                             <GitFork className="w-4 h-4 mr-1" />
-                                            {project.forks}
+                                            {project.statsLoading ? (
+                                                <span className="animate-pulse">加载中...</span>
+                                            ) : project.statsError ? (
+                                                <span className="text-red-400" title={project.statsError}>--</span>
+                                            ) : (
+                                                project.forks
+                                            )}
                                         </span>
                                     </div>
 

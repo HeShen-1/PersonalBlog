@@ -1,7 +1,7 @@
 import { BlogPost } from '../types/blog'
 
 /**
- * 博客文章模拟数据
+ * 博客文章数据
  * 用于静态展示，包含多篇文章的完整信息
  */
 export const mockBlogPosts: BlogPost[] = [
@@ -13,8 +13,8 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-15',
-        updateDate: '2024-01-16',
+        publishDate: '2025-06-25',
+        updateDate: '2025-06-27',
         tags: ['React', 'JavaScript', '前端开发', '性能优化'],
         coverImage: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&h=400&fit=crop',
         viewCount: 1248,
@@ -23,7 +23,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 8,
         category: '前端技术',
         featured: true,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/react-18-features.md'
     },
     {
         id: '2',
@@ -33,7 +34,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-12',
+        publishDate: '2025-06-25',
         tags: ['TypeScript', 'JavaScript', '类型系统', '开发工具'],
         coverImage: 'https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=800&h=400&fit=crop',
         viewCount: 956,
@@ -42,7 +43,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 12,
         category: '编程语言',
         featured: false,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/typescript-5-0-guide.md'
     },
     {
         id: '3',
@@ -52,7 +54,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-10',
+        publishDate: '2025-06-25',
         tags: ['Spring Boot', 'Java', '微服务', '后端开发'],
         coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop',
         viewCount: 1456,
@@ -61,7 +63,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 15,
         category: '后端技术',
         featured: true,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/spring-boot-microservices.md'
     },
     {
         id: '4',
@@ -71,7 +74,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-08',
+        publishDate: '2025-07-02',
         tags: ['Vue.js', 'Composition API', '前端框架', 'JavaScript'],
         coverImage: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=400&fit=crop',
         viewCount: 834,
@@ -80,7 +83,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 10,
         category: '前端技术',
         featured: false,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/vue-3-composition-api-advanced.md'
     },
     {
         id: '5',
@@ -90,7 +94,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-05',
+        publishDate: '2025-07-02',
         tags: ['MySQL', '数据库', '性能优化', 'SQL'],
         coverImage: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&h=400&fit=crop',
         viewCount: 1123,
@@ -99,7 +103,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 13,
         category: '数据库',
         featured: false,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/mysql-8-performance-tuning.md'
     },
     {
         id: '6',
@@ -109,7 +114,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-03',
+        publishDate: '2025-07-02',
         tags: ['Docker', '容器化', 'DevOps', '部署'],
         coverImage: 'https://images.unsplash.com/photo-1605745341112-85968b19335a?w=800&h=400&fit=crop',
         viewCount: 1567,
@@ -118,7 +123,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 18,
         category: '运维部署',
         featured: true,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/docker-deployment-guide.md'
     },
     {
         id: '7',
@@ -128,7 +134,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2024-01-01',
+        publishDate: '2025-07-02',
         tags: ['Redis', '缓存', '分布式', 'NoSQL'],
         coverImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop',
         viewCount: 923,
@@ -137,7 +143,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 11,
         category: '数据库',
         featured: false,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/redis-caching-and-distributed-locks.md'
     },
     {
         id: '8',
@@ -147,7 +154,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2023-12-28',
+        publishDate: '2025-07-02',
         tags: ['AI', '大模型', 'API集成', '人工智能'],
         coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
         viewCount: 2134,
@@ -156,7 +163,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 16,
         category: '人工智能',
         featured: true,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/ai-llm-integration.md'
     },
     {
         id: '9',
@@ -166,7 +174,7 @@ export const mockBlogPosts: BlogPost[] = [
             name: 'River',
             avatar: '/image/ico/R.png'
         },
-        publishDate: '2023-12-25',
+        publishDate: '2025-07-02',
         tags: ['Next.js', 'React', 'App Router', '全栈开发'],
         coverImage: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=400&fit=crop',
         viewCount: 1089,
@@ -175,7 +183,8 @@ export const mockBlogPosts: BlogPost[] = [
         readTime: 14,
         category: '前端技术',
         featured: false,
-        status: 'published'
+        status: 'published',
+        markdownFile: '/posts/nextjs-14-app-router-deep-dive.md'
     }
 ]
 
@@ -247,4 +256,4 @@ export const getPostsByCategory = (category: string, limit?: number): BlogPost[]
     )
 
     return limit ? posts.slice(0, limit) : posts
-} 
+}

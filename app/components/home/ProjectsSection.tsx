@@ -23,12 +23,18 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
                 {projects.map((project, index) => {
                     return (
-                        <Link key={index} href={project.href} target="_blank" rel="noopener noreferrer">
-                            <div className="bg-black/20 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:bg-black/30 transition-all duration-300 cursor-pointer group">
+                        <div key={index} className="bg-black/20 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:bg-black/30 transition-all duration-300 group">
+                            {/* 项目主要内容区域 - 可点击跳转到源码 */}
+                            <Link 
+                                href={project.href} 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                className="block cursor-pointer"
+                            >
                                 <div className="flex items-start mb-3 sm:mb-4">
                                     <div className="text-2xl sm:text-4xl mr-3 sm:mr-4">{project.icon}</div>
                                     <div className="flex-1">
-                                        <h3 className="text-white font-semibold mb-1 sm:mb-2 text-sm sm:text-base">{project.title}</h3>
+                                        <h3 className="text-white font-semibold mb-1 sm:mb-2 text-sm sm:text-base group-hover:text-blue-400 transition-colors">{project.title}</h3>
                                         {/* 项目状态显示 */}
                                         <div className="mb-2">
                                             {project.status === 'active' && (
@@ -50,25 +56,30 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                         <p className="text-white/60 text-xs sm:text-sm leading-relaxed">{project.subtitle}</p>
                                     </div>
                                 </div>
-                                {/* 底部操作按钮 */}
-                                <div className="flex items-center justify-between pt-2">
-                                    <span className="text-xs text-gray-500">
-                                        源码
-                                    </span>
-                                    {project.demoUrl && (
-                                        <a
-                                            href={project.demoUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            onClick={(e) => e.stopPropagation()}
-                                            className="text-xs text-green-400 hover:text-green-300 transition-colors flex items-center"
-                                        >
-                                            🚀 在线演示
-                                        </a>
-                                    )}
-                                </div>
+                            </Link>
+                            
+                            {/* 底部操作按钮区域 - 独立的链接 */}
+                            <div className="flex items-center justify-between pt-2 border-t border-white/5">
+                                <Link 
+                                    href={project.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-xs text-gray-400 hover:text-gray-300 transition-colors flex items-center"
+                                >
+                                    📦 源码
+                                </Link>
+                                {project.demoUrl && (
+                                    <Link
+                                        href={project.demoUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-xs text-green-400 hover:text-green-300 transition-colors flex items-center"
+                                    >
+                                        🚀 在线演示
+                                    </Link>
+                                )}
                             </div>
-                        </Link>
+                        </div>
                     )
                 })}
             </div>

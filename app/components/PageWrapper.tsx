@@ -34,7 +34,7 @@ export default function PageWrapper({
     const backgroundImages = getBackgroundImages(basePath)
 
     return (
-        <div className={`min-h-screen relative overflow-hidden ${backgroundClassName}`}>
+        <div className={`h-screen relative overflow-hidden ${backgroundClassName}`}>
             {/* 背景层 */}
             {theme === 'dark' ? (
                 // 深色模式：全黑背景
@@ -73,7 +73,7 @@ export default function PageWrapper({
             )}
 
             {/* 页面内容 */}
-            <div className="relative z-10">
+            <div id="main-scroll-container" className="relative z-10 h-full overflow-y-auto scroll-pt-24">
                 {children}
             </div>
         </div>

@@ -579,3 +579,139 @@ html {
         padding-right: max(env(safe-area-inset-right), 1rem);
     }
 }
+
+/* ====== 博客文章内容响应式优化 ====== */
+
+/* Markdown 内容容器 - 确保内容不会溢出 */
+.markdown-content {
+    width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+}
+
+/* 代码块响应式处理 */
+.markdown-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+    word-wrap: normal;
+}
+
+.markdown-content code {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* 表格响应式处理 */
+.markdown-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 图片响应式处理 */
+.markdown-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 长URL和长文本处理 */
+.markdown-content a {
+    word-break: break-all;
+    overflow-wrap: break-word;
+}
+
+/* 移动端特殊优化 */
+@media (max-width: 768px) {
+    /* 代码块在小屏幕上的优化 */
+    .markdown-content pre {
+        font-size: 0.75rem;
+        padding: 0.75rem;
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+        border-radius: 0.5rem;
+    }
+    
+    /* 表格在小屏幕上的优化 */
+    .markdown-content table {
+        font-size: 0.75rem;
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+    }
+    
+    .markdown-content th,
+    .markdown-content td {
+        padding: 0.5rem;
+        min-width: 80px;
+    }
+    
+    /* 标题在小屏幕上的优化 */
+    .markdown-content h1 {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+    
+    .markdown-content h2 {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+    }
+    
+    .markdown-content h3 {
+        font-size: 1.125rem;
+        line-height: 1.5rem;
+    }
+}
+
+/* 确保内容区域不会超出容器 */
+.prose {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* 代码块复制按钮在移动端的优化 */
+@media (max-width: 640px) {
+    .markdown-content pre + button,
+    .markdown-content .copy-button {
+        font-size: 0.625rem;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* 滚动时标题的偏移，避免被导航栏遮挡 */
+.markdown-content h1[id],
+.markdown-content h2[id],
+.markdown-content h3[id],
+.markdown-content h4[id],
+.markdown-content h5[id],
+.markdown-content h6[id] {
+    scroll-margin-top: 6rem;
+}
+
+@media (max-width: 768px) {
+    .markdown-content h1[id],
+    .markdown-content h2[id],
+    .markdown-content h3[id],
+    .markdown-content h4[id],
+    .markdown-content h5[id],
+    .markdown-content h6[id] {
+        scroll-margin-top: 5rem;
+    }
+}
+
+/* 确保所有内容都能正确换行 */
+* {
+    min-width: 0;
+}
+
+/* 防止内容溢出的通用规则 */
+.overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
+}
+
+.break-words {
+    word-break: break-word;
+    overflow-wrap: break-word;
+}

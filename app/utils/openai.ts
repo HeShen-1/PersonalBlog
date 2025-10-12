@@ -51,6 +51,25 @@ export const callOpenAI = async (
     try {
         const apiUrl = baseURL || OPENAI_CONFIG.baseURL
         const apiToken = apiKey || OPENAI_CONFIG.apiKey
+        
+        // 检测是否是DeepSeek API
+        const isDeepSeek = apiUrl.includes('deepseek.com')
+        
+        // 构建请求体，根据不同的API提供商调整参数
+        const requestBody: any = {
+            model: model,
+            messages: messages,
+            temperature: params.temperature,
+            max_tokens: params.maxTokens,
+            stream: false
+        }
+        
+        // 非DeepSeek API才添加这些参数
+        if (!isDeepSeek) {
+            requestBody.top_p = params.topP
+            requestBody.frequency_penalty = params.frequencyPenalty
+            requestBody.presence_penalty = params.presencePenalty
+        }
 
         const response = await fetch(`${apiUrl}/chat/completions`, {
             method: 'POST',
@@ -58,16 +77,7 @@ export const callOpenAI = async (
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${apiToken}`
             },
-            body: JSON.stringify({
-                model: model,
-                messages: messages,
-                temperature: params.temperature,
-                max_tokens: params.maxTokens,
-                top_p: params.topP,
-                frequency_penalty: params.frequencyPenalty,
-                presence_penalty: params.presencePenalty,
-                stream: false
-            })
+            body: JSON.stringify(requestBody)
         })
 
         if (!response.ok) {
@@ -234,22 +244,32 @@ const callExternalOpenAIStream = async (
     apiKey: string,
     baseURL: string
 ): Promise<void> => {
+    // 检测是否是DeepSeek API
+    const isDeepSeek = baseURL.includes('deepseek.com')
+    
+    // 构建请求体，根据不同的API提供商调整参数
+    const requestBody: any = {
+        model: model,
+        messages: messages,
+        temperature: params.temperature,
+        max_tokens: params.maxTokens,
+        stream: true
+    }
+    
+    // 非DeepSeek API才添加这些参数
+    if (!isDeepSeek) {
+        requestBody.top_p = params.topP
+        requestBody.frequency_penalty = params.frequencyPenalty
+        requestBody.presence_penalty = params.presencePenalty
+    }
+    
     const response = await fetch(`${baseURL}/chat/completions`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${apiKey}`
         },
-        body: JSON.stringify({
-            model: model,
-            messages: messages,
-            temperature: params.temperature,
-            max_tokens: params.maxTokens,
-            top_p: params.topP,
-            frequency_penalty: params.frequencyPenalty,
-            presence_penalty: params.presencePenalty,
-            stream: true
-        })
+        body: JSON.stringify(requestBody)
     })
 
     if (!response.ok) {
@@ -330,6 +350,66 @@ export const validateAPIConfig = async (): Promise<{ valid: boolean; error?: str
             return {
                 valid: false,
                 error: errorData.error || `API验证失败: ${response.status}`
+            }
+        }
+
+        return { valid: true }
+    } catch (error) {
+        return {
+            valid: false,
+            error: error instanceof Error ? error.message : '配置验证失败'
+        }
+    }
+}
+
+/**
+ * 验证自定义API配置是否有效
+ * @param apiKey API密钥
+ * @param baseURL 基础URL
+ * @param model 模型名称
+ * @returns 是否配置有效
+ */
+export const validateCustomAPIConfig = async (
+    apiKey: string, 
+    baseURL: string, 
+    model: string
+): Promise<{ valid: boolean; error?: string }> => {
+    try {
+        // 检测是否是DeepSeek API
+        const isDeepSeek = baseURL.includes('deepseek.com')
+        
+        // 构建请求体，根据不同的API提供商调整参数
+        const requestBody: any = {
+            messages: [
+                { role: 'user', content: '你好' }
+            ],
+            model: model,
+            temperature: 0.7,
+            max_tokens: 10,
+            stream: false
+        }
+        
+        // 非DeepSeek API才添加这些参数
+        if (!isDeepSeek) {
+            requestBody.top_p = 1.0
+            requestBody.frequency_penalty = 0.0
+            requestBody.presence_penalty = 0.0
+        }
+        
+        const response = await fetch(`${baseURL}/chat/completions`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify(requestBody)
+        })
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}))
+            return {
+                valid: false,
+                error: errorData.error?.message || errorData.message || `API验证失败: ${response.status} ${response.statusText}`
             }
         }
 

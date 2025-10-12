@@ -8,8 +8,10 @@ export interface BlogPost {
     title: string
     /** 文章摘要/简介 */
     excerpt: string
-    /** 文章内容 */
+    /** 文章内容（Markdown格式） */
     content?: string
+    /** Markdown文件路径（相对于public目录） */
+    markdownFile?: string
     /** 作者信息 */
     author: {
         /** 作者姓名 */

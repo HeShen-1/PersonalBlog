@@ -178,6 +178,22 @@ export const PROJECT_CONFIGS: ProjectConfig[] = [
         href: 'https://github.com/HeShen-1/LangChain',
         demoUrl: 'https://xiweibing-bot.streamlit.app/',
         status: 'maintained' // 维护中
+    },
+    {
+        title: '智能法律助手',
+        subtitle: '基于 Spring AI + RAG + Agent 的法律合规智能审查系统。',
+        icon: '⚖️',
+        color: 'bg-green-500/20',
+        href: 'https://github.com/HeShen-1/AI-Powered-LegalComplianceAssistant',
+        status: 'active' // 活跃开发中
+    },
+    {
+        title: '多智能体科研助手',
+        subtitle: '基于CrewAI的多智能体系统，用于自动化生成结构化研究报告。',
+        icon: '🔬',
+        color: 'bg-purple-500/20',
+        href: 'https://github.com/HeShen-1/Multi-agent-scientific-research-assistant',
+        status: 'maintained' // 规划中
     }
 ]
 

@@ -2,54 +2,151 @@ import { ContributionData, ContributionResult, GitHubEvent } from '../types/gith
 
 /**
  * 获取GitHub贡献图数据
- * 使用GitHub用户页面获取贡献数据（无需Token）
+ * 使用多种方法获取贡献数据（无需Token）
  * @param username GitHub用户名
+ * @param year 要获取的年份，默认为当前年份
  * @returns Promise<贡献数据数组>
  */
-export const fetchGitHubContributions = async (username: string): Promise<ContributionResult> => {
+export const fetchGitHubContributions = async (username: string, year?: number): Promise<ContributionResult> => {
     try {
-        // 方法1：尝试获取更多页的事件数据来统计更全面的贡献
-        const allEvents: GitHubEvent[] = []
+        // 验证用户名是否有效
+        if (!username || typeof username !== 'string' || username.trim() === '') {
+            throw new Error(`无效的GitHub用户名: ${username}`)
+        }
 
-        // 获取多页事件数据（最多5页，每页100个事件）
-        for (let page = 1; page <= 5; page++) {
-            const response = await fetch(`https://api.github.com/users/${username}/events?per_page=100&page=${page}`)
+        const trimmedUsername = username.trim()
+        const targetYear = year || new Date().getFullYear()
+        console.log(`开始获取 ${trimmedUsername} 在 ${targetYear} 年的GitHub贡献数据`)
+
+        // 方法1：使用GitHub贡献图API（第三方服务）
+        try {
+            const response = await fetch(
+                `https://github-contributions-api.jogruber.de/v4/${trimmedUsername}?y=${targetYear}`,
+                {
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                }
+            )
 
             if (response.ok) {
-                const events = await response.json()
-                if (events.length === 0) break // 没有更多数据
-                allEvents.push(...events)
-
-                // 如果不满100个，说明已经是最后一页
-                if (events.length < 100) break
+                const data = await response.json()
+                console.log(`成功从GitHub贡献API获取 ${targetYear} 年的数据`)
+                return transformGitHubContributionsAPI(data, targetYear)
             } else {
-                console.warn(`获取第${page}页事件数据失败`)
-                break
+                console.warn(`GitHub贡献API请求失败: ${response.status}`)
+            }
+        } catch (apiError) {
+            console.warn('GitHub贡献API调用失败，尝试其他方法:', apiError)
+        }
+
+        // 方法2：尝试获取GitHub Events数据（只能获取最近90天）
+        try {
+            const allEvents: GitHubEvent[] = []
+            // 只获取2页，减少请求次数
+            for (let page = 1; page <= 2; page++) {
+                const response = await fetch(
+                    `https://api.github.com/users/${trimmedUsername}/events?per_page=100&page=${page}`,
+                    {
+                        headers: {
+                            'Accept': 'application/vnd.github.v3+json',
+                        }
+                    }
+                )
+
+                if (response.ok) {
+                    const events = await response.json()
+                    if (events.length === 0) break
+                    allEvents.push(...events)
+                    if (events.length < 100) break
+                } else {
+                    break
+                }
+
+                await new Promise(resolve => setTimeout(resolve, 100))
             }
 
-            // 添加延迟避免API限制
-            await new Promise(resolve => setTimeout(resolve, 100))
+            if (allEvents.length > 0) {
+                console.log(`成功获取 ${allEvents.length} 个GitHub事件（仅最近数据）`)
+                return generateContributionsFromEvents(allEvents, targetYear)
+            }
+        } catch (eventsError) {
+            console.warn('获取GitHub Events数据失败:', eventsError)
         }
 
-        if (allEvents.length > 0) {
-            console.log(`成功获取 ${allEvents.length} 个GitHub事件`)
-            return generateContributionsFromEvents(allEvents)
-        }
-
-        // 方法2：如果API失败，使用第三方服务
-        const proxyResponse = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(`https://github.com/${username}`)}`)
-
-        if (proxyResponse.ok) {
-            const data = await proxyResponse.json()
-            return parseContributionsFromHTML(data.contents)
-        }
-
+        // 如果所有方法都失败，抛出错误
         throw new Error('无法获取GitHub贡献数据')
 
     } catch (error) {
         console.error('获取GitHub贡献数据失败:', error)
         throw error
     }
+}
+
+/**
+ * 转换GitHub贡献API返回的数据
+ * @param data API返回的数据
+ * @param year 目标年份
+ * @returns 贡献数据结果
+ */
+const transformGitHubContributionsAPI = (data: any, year: number): ContributionResult => {
+    const contributions: ContributionData[] = []
+    let totalContributions = 0
+
+    // GitHub贡献API返回的数据格式
+    if (data && data.contributions) {
+        const contributionsList = data.contributions
+        
+        // 创建日期到贡献数的映射
+        const dateMap: { [key: string]: number } = {}
+        contributionsList.forEach((item: any) => {
+            dateMap[item.date] = item.count
+            totalContributions += item.count
+        })
+
+        // 生成53周x7天的网格数据
+        const yearStart = new Date(year, 0, 1)
+        const startDayOfWeek = yearStart.getDay()
+
+        for (let week = 0; week < 53; week++) {
+            for (let day = 0; day < 7; day++) {
+                const dayOffset = week * 7 + day - startDayOfWeek
+                const date = new Date(yearStart.getTime() + dayOffset * 24 * 60 * 60 * 1000)
+
+                if (date.getFullYear() === year) {
+                    const dateKey = date.toISOString().split('T')[0] || ''
+                    const count = dateKey ? (dateMap[dateKey] || 0) : 0
+
+                    // 计算贡献等级
+                    let level = 0
+                    if (count > 0) {
+                        if (count <= 3) level = 1
+                        else if (count <= 6) level = 2
+                        else if (count <= 9) level = 3
+                        else level = 4
+                    }
+
+                    contributions.push({
+                        week,
+                        day,
+                        level,
+                        date,
+                        count
+                    })
+                } else {
+                    contributions.push({
+                        week,
+                        day,
+                        level: -1,
+                        date,
+                        count: 0
+                    })
+                }
+            }
+        }
+    }
+
+    return { contributions, totalContributions, year }
 }
 
 /**

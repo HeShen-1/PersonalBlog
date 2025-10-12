@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { useState } from 'react'
 
 interface PraiseCodeProps {
     onClose: () => void
@@ -8,9 +9,10 @@ interface PraiseCodeProps {
 
 /**
  * 赞赏码弹窗组件
- * 显示赞赏二维码
+ * 显示赞赏二维码，支持微信和支付宝切换
  */
 export default function PraiseCode({ onClose, basePath }: PraiseCodeProps) {
+    const [isWechat, setIsWechat] = useState(true)
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -40,11 +42,37 @@ export default function PraiseCode({ onClose, basePath }: PraiseCodeProps) {
                     <p className="text-white/70 text-sm">感谢您的支持与鼓励</p>
                 </div>
 
+                {/* 切换按钮 */}
+                <div className="flex justify-center mb-4">
+                    <div className="bg-white/10 backdrop-blur-md rounded-full p-1 border border-white/20">
+                        <button
+                            onClick={() => setIsWechat(true)}
+                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                                isWechat
+                                    ? 'bg-white/20 text-white'
+                                    : 'text-white/70 hover:text-white'
+                            }`}
+                        >
+                            微信
+                        </button>
+                        <button
+                            onClick={() => setIsWechat(false)}
+                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                                !isWechat
+                                    ? 'bg-white/20 text-white'
+                                    : 'text-white/70 hover:text-white'
+                            }`}
+                        >
+                            支付宝
+                        </button>
+                    </div>
+                </div>
+
                 <div className="flex justify-center mb-6">
                     <div className="w-64 h-64 bg-white rounded-2xl p-4 shadow-2xl">
                         <img
-                            src={`${basePath}/image/ZanShangMa.jpg`}
-                            alt="赞赏码"
+                            src={isWechat ? `${basePath}/image/ZanShangMa.jpg` : `${basePath}/image/zhifubao.jpg`}
+                            alt={isWechat ? "微信赞赏码" : "支付宝赞赏码"}
                             className="w-full h-full object-contain"
                             onError={(e) => {
                                 e.currentTarget.src = `${basePath}/image/pic.png`
