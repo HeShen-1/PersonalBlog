@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import mermaid from 'mermaid'
+import { logger } from '@/app/utils/logger'
 
 /**
  * Mermaid 图表渲染组件
@@ -35,7 +36,6 @@ export default function MermaidBlock({ code }: MermaidBlockProps) {
                 mainBkg: '#1e293b',
                 secondBkg: '#0f172a',
                 labelBackground: '#334155',
-                labelTextColor: '#e2e8f0',
                 nodeBorder: '#475569',
                 clusterBkg: '#334155',
                 clusterBorder: '#64748b',
@@ -117,7 +117,7 @@ export default function MermaidBlock({ code }: MermaidBlockProps) {
                 setSvgContent(svg)
                 setError('')
             } catch (err) {
-                console.error('Mermaid 渲染错误:', err)
+                logger.error('Mermaid 渲染错误:', err)
                 setError(`图表渲染失败: ${err instanceof Error ? err.message : '未知错误'}`)
             }
         }
@@ -132,7 +132,7 @@ export default function MermaidBlock({ code }: MermaidBlockProps) {
             setCopied(true)
             setTimeout(() => setCopied(false), 1200)
         } catch (err) {
-            console.error('复制失败:', err)
+            logger.error('复制失败:', err)
         }
     }
 
@@ -177,7 +177,7 @@ export default function MermaidBlock({ code }: MermaidBlockProps) {
                         <div className="text-red-400 text-sm">
                             <p className="font-semibold mb-2">渲染错误</p>
                             <p>{error}</p>
-                            <p className="mt-2 text-gray-400">请点击"查看代码"检查 Mermaid 语法</p>
+                            <p className="mt-2 text-gray-400">请点击&ldquo;查看代码&rdquo;检查 Mermaid 语法</p>
                         </div>
                     ) : (
                         <div 
