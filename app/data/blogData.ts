@@ -6,13 +6,31 @@ import { BlogPost } from '../types/blog'
  */
 export const mockBlogPosts: BlogPost[] = [
     {
+        id: '0',
+        slug: 'mermaid-test',
+        title: 'Mermaid 图表测试：各种图表类型展示',
+        excerpt: '测试博客系统的 Mermaid 图表渲染功能，包含流程图、时序图、类图、甘特图等多种图表类型的示例。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        tags: ['Mermaid', '可视化', '测试', '图表'],
+        coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '技术文档',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/mermaid-test.md`
+    },
+    {
         id: '1',
         slug: 'react-18-features',
         title: 'React 18 新特性深度解析：并发渲染与自动批处理',
         excerpt: '深入探讨 React 18 带来的革命性变化，包括并发渲染、自动批处理、Suspense 改进等核心特性，以及这些特性如何提升应用性能和用户体验。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-06-25',
         updateDate: '2025-06-27',
@@ -22,7 +40,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '前端技术',
         featured: true,
         status: 'published',
-        markdownFile: '/posts/react-18-features.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/react-18-features.md`
     },
     {
         id: '2',
@@ -31,7 +49,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: 'TypeScript 5.0 正式发布！本文详细介绍了新版本的装饰器支持、const 断言优化、性能改进等重要更新，帮助开发者快速上手新特性。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-06-25',
         tags: ['TypeScript', 'JavaScript', '类型系统', '开发工具'],
@@ -40,7 +58,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '编程语言',
         featured: false,
         status: 'published',
-        markdownFile: '/posts/typescript-5-0-guide.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/typescript-5-0-guide.md`
     },
     {
         id: '3',
@@ -49,7 +67,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: '基于 Spring Boot 3.x 构建企业级微服务架构的完整指南，涵盖服务发现、配置管理、链路追踪、容错处理等核心话题。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-06-25',
         tags: ['Spring Boot', 'Java', '微服务', '后端开发'],
@@ -58,7 +76,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '后端技术',
         featured: true,
         status: 'published',
-        markdownFile: '/posts/spring-boot-microservices.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/spring-boot-microservices.md`
     },
     {
         id: '4',
@@ -67,7 +85,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: 'Composition API 是 Vue 3 的核心特性之一，本文分享在实际项目中使用 Composition API 的进阶技巧和最佳实践经验。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-07-02',
         tags: ['Vue.js', 'Composition API', '前端框架', 'JavaScript'],
@@ -76,7 +94,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '前端技术',
         featured: false,
         status: 'published',
-        markdownFile: '/posts/vue-3-composition-api-advanced.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/vue-3-composition-api-advanced.md`
     },
     {
         id: '5',
@@ -85,7 +103,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: '数据库性能直接影响应用体验，本文深入分析 MySQL 8.0 的性能优化策略，包括索引设计原则、查询优化技巧和监控方法。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-07-02',
         tags: ['MySQL', '数据库', '性能优化', 'SQL'],
@@ -94,7 +112,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '数据库',
         featured: false,
         status: 'published',
-        markdownFile: '/posts/mysql-8-performance-tuning.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/mysql-8-performance-tuning.md`
     },
     {
         id: '6',
@@ -103,7 +121,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: '容器化已成为现代应用部署的标准实践，本文详细介绍如何使用 Docker 构建、部署和管理应用容器，从开发环境到生产环境的完整流程。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-07-02',
         tags: ['Docker', '容器化', 'DevOps', '部署'],
@@ -112,7 +130,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '运维部署',
         featured: true,
         status: 'published',
-        markdownFile: '/posts/docker-deployment-guide.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/docker-deployment-guide.md`
     },
     {
         id: '7',
@@ -121,7 +139,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: 'Redis 在现代应用架构中扮演重要角色，本文详细讲解 Redis 的缓存策略选择、分布式锁实现方案以及常见的性能优化技巧。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-07-02',
         tags: ['Redis', '缓存', '分布式', 'NoSQL'],
@@ -130,7 +148,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '数据库',
         featured: false,
         status: 'published',
-        markdownFile: '/posts/redis-caching-and-distributed-locks.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/redis-caching-and-distributed-locks.md`
     },
     {
         id: '8',
@@ -139,7 +157,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: '随着 AI 技术的快速发展，如何将大模型集成到实际应用中成为热门话题。本文分享大模型 API 集成的实践经验和应用开发技巧。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-07-02',
         tags: ['AI', '大模型', 'API集成', '人工智能'],
@@ -148,7 +166,7 @@ export const mockBlogPosts: BlogPost[] = [
         category: '人工智能',
         featured: true,
         status: 'published',
-        markdownFile: '/posts/ai-llm-integration.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ai-llm-integration.md`
     },
     {
         id: '9',
@@ -157,7 +175,7 @@ export const mockBlogPosts: BlogPost[] = [
         excerpt: 'Next.js 14 的 App Router 带来了全新的路由体验，本文深入分析其工作原理、最佳实践以及在实际项目中的应用场景。',
         author: {
             name: 'River',
-            avatar: '/image/ico/R.png'
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
         },
         publishDate: '2025-07-02',
         tags: ['Next.js', 'React', 'App Router', '全栈开发'],
@@ -166,7 +184,140 @@ export const mockBlogPosts: BlogPost[] = [
         category: '前端技术',
         featured: false,
         status: 'published',
-        markdownFile: '/posts/nextjs-14-app-router-deep-dive.md'
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/nextjs-14-app-router-deep-dive.md`
+    },
+    {
+        id: '10',
+        slug: 'advanced-rag-with-spring-ai-and-langchain4j',
+        title: '从RAG到Advanced RAG：基于Spring AI与LangChain4j构建高级检索增强系统',
+        excerpt: '记录“法律智能助手”项目如何从一个基础RAG框架，逐步升级为具备查询理解、智能路由和多源检索能力的Advanced RAG系统。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['Java', 'Spring AI', 'LangChain4j', 'RAG', '系统架构'],
+        coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '后端技术',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/advanced-rag-with-spring-ai-and-langchain4j.md`
+    },
+    {
+        id: '11',
+        slug: 'sse-optimization-in-spring-boot-ai-app',
+        title: '盘活数据库连接：Spring Boot AI应用中SSE流式响应的性能优化实战',
+        excerpt: '复盘项目中因SSE流式响应导致的数据库连接池泄漏问题，分享如何通过优化JWT验证逻辑，根治连接泄漏并显著提升API响应速度。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['Java', 'Spring Boot', 'SSE', '性能优化', '数据库'],
+        coverImage: 'https://images.unsplash.com/photo-1581093450021-4a7360e9a296?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '后端技术',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/sse-optimization-in-spring-boot-ai-app.md`
+    },
+    {
+        id: '12',
+        slug: 'java-itext-pdf-chinese-font-guide',
+        title: '告别PDF中文乱码：iText与Spring Boot的终极解决方案',
+        excerpt: '结合项目实战经验，提供一个详尽、可复现的解决方案，通过多层回退的字体加载策略，彻底解决Java iText库生成PDF时的中文乱码和不显示问题。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['Java', 'iText', 'PDF', '后端开发', '问题解决'],
+        coverImage: 'https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '后端技术',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/java-itext-pdf-chinese-font-gusluge.md`
+    },
+    {
+        id: '13',
+        slug: 'spring-security-jwt-authentication-guide',
+        title: '现代Spring Boot应用安全基石：从零实现JWT认证',
+        excerpt: '详细介绍如何在Spring Boot 3项目中整合Spring Security 6，从零开始构建一套完整、安全、生产级的JWT认证系统。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['Java', 'Spring Security', 'JWT', '后端开发', '安全'],
+        coverImage: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '后端技术',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/spring-security-jwt-authentication-gusluge.md`
+    },
+    {
+        id: '14',
+        slug: 'vector-database-management-in-ai-projects',
+        title: 'AI项目踩坑实录：当两个向量表在同一个数据库中“狭路相逢”',
+        excerpt: '分享在AI项目中由于并用Spring AI和LangChain4j两个框架，导致出现两个向量表并引发数据关联问题的真实案例及解决方案。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['Java', 'AI', 'Vector Database', 'PostgreSQL', 'RAG'],
+        coverImage: 'https://images.unsplash.com/photo-1511376777868-611b54f68947?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '数据库',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/vector-database-management-in-ai-projects.md`
+    },
+    {
+        id: '15',
+        slug: 'building-ai-chat-history-feature',
+        title: '让AI拥有“记忆”：为你的Spring Boot聊天应用构建健壮的历史记录功能',
+        excerpt: '从数据库设计、后端API开发到前端状态管理，全过程分享如何为AI聊天应用设计并实现一套完整、可扩展的聊天历史功能。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['Java', 'Spring Boot', 'AI', 'Full Stack', 'Software Design'],
+        coverImage: 'https://images.unsplash.com/photo-1522199755839-a2bacb67c546?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/building-ai-chat-history-feature.md`
+    },
+    {
+        id: '16',
+        slug: 'the-art-of-ai-communication-prompt-engineering',
+        title: 'AI沟通的艺术：如何通过提示词工程驯服你的大语言模型',
+        excerpt: '分享在“法律智能助手”项目中，通过迭代式重构，运用五步法（赋予角色、明确指令、定义结构、提供示例、增加约束）优化合同审查任务提示词的实践经验。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-10-13',
+        updateDate: '2025-10-13',
+        tags: ['AI', 'Prompt Engineering', 'LLM', 'Best Practices'],
+        coverImage: 'https://images.unsplash.com/photo-1589254066213-a0c9dc853511?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/the-art-of-ai-communication-prompt-engineering.md`
     }
 ]
 

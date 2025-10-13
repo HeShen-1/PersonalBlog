@@ -129,17 +129,21 @@ export default function BlogPage() {
                             </motion.div>
 
                             {/* 搜索结果提示 */}
-                            {(selectedCategory !== '全部' || searchKeyword) && (
-                                <motion.div
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    className="text-center text-gray-400 text-sm"
-                                >
-                                    找到 {filteredBlogs.length} 篇文章
-                                    {selectedCategory !== '全部' && ` / 分类: ${selectedCategory}`}
-                                    {searchKeyword && ` / 关键词: "${searchKeyword}"`}
-                                </motion.div>
-                            )}
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                className="text-center text-gray-400 text-sm"
+                            >
+                                {selectedCategory === '全部' && !searchKeyword ? (
+                                    <>共有 {filteredBlogs.length} 篇文章</>
+                                ) : (
+                                    <>
+                                        找到 {filteredBlogs.length} 篇文章
+                                        {selectedCategory !== '全部' && ` / 分类: ${selectedCategory}`}
+                                        {searchKeyword && ` / 关键词: "${searchKeyword}"`}
+                                    </>
+                                )}
+                            </motion.div>
                         </div>
                     </div>
 

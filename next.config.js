@@ -1,13 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    ...(process.env.NODE_ENV === 'production' && { output: 'export' }),
+    // 仅在生产构建时使用静态导出和自定义输出目录
+    ...(process.env.NODE_ENV === 'production' && { 
+        output: 'export',
+        distDir: 'dist'
+    }),
     trailingSlash: true,
     skipTrailingSlashRedirect: true,
-    distDir: 'dist',
     images: {
         unoptimized: true
     },
-    // GitHub Pages配置
+    // GitHub Pages配置 - 仅在生产环境启用
     basePath: process.env.NODE_ENV === 'production' ? '/PersonalBlog' : '',
     assetPrefix: process.env.NODE_ENV === 'production' ? '/PersonalBlog/' : '',
     // 确保静态资源路径正确

@@ -12,6 +12,7 @@ import { BlogPost } from '@/app/types/blog'
 import { loadMarkdownFile, extractTableOfContents, TocItem, createSlugger, normalizeMarkdown, normalizeHeadingText } from '@/app/utils/markdown'
 import TableOfContents from './TableOfContents'
 import CommentSection from './CommentSection'
+import MermaidBlock from './MermaidBlock'
 import { useViewCount, useLike } from '@/app/hooks/useBlogStats'
 import { getCommentCount } from '@/app/utils/commentStorage'
 import { logger } from '@/app/utils/logger'
@@ -419,7 +420,23 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                                             </code>
                                         )
                                     },
-                                    pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+                                    pre: ({ children }) => {
+                                        // 检查是否为 Mermaid 代码块
+                                        const childElement = children as any
+                                        if (childElement?.props?.className?.includes('language-mermaid')) {
+                                            const codeContent = typeof childElement.props.children === 'string' 
+                                                ? childElement.props.children 
+                                                : Array.isArray(childElement.props.children) 
+                                                    ? childElement.props.children.join('') 
+                                                    : String(childElement.props.children || '')
+                                            
+                                            // 直接返回 MermaidBlock，不用 CodeBlock 包裹
+                                            return <MermaidBlock code={codeContent.trim()} />
+                                        }
+                                        
+                                        // 其他代码块用 CodeBlock 包裹
+                                        return <CodeBlock>{children}</CodeBlock>
+                                    },
                                     // 自定义链接样式
                                     a: ({ href, children }) => (
                                         <a 
