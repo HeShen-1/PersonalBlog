@@ -90,6 +90,7 @@ export default function BlogCard({ post, delay = 0, basePath = '' }: BlogCardPro
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <Link
                         href={`/blog/${post.id}`}
+                        prefetch={false}
                         className="px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-full border border-white/30 hover:bg-white/30 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0"
                     >
                         阅读文章 →
@@ -100,7 +101,7 @@ export default function BlogCard({ post, delay = 0, basePath = '' }: BlogCardPro
             {/* 文章内容区域 */}
             <div className="p-6 space-y-4">
                 {/* 文章标题 */}
-                <Link href={`/blog/${post.id}`}>
+                <Link href={`/blog/${post.id}`} prefetch={false}>
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 line-clamp-2 cursor-pointer">
                         {post.title}
                     </h2>

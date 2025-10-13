@@ -52,7 +52,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                             >
-                                <Link href="/" className="flex items-center space-x-3">
+                                <Link href="/" prefetch={false} className="flex items-center space-x-3">
                                     <div className="w-10 h-10 bg-zinc-600/20 rounded-xl overflow-hidden shadow-lg">
                                         <Image
                                             src={`${basePath}/image/svg/logo.svg`}
@@ -80,6 +80,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                                     >
                                         <Link
                                             href={item.href}
+                                            prefetch={false}
                                             className="flex items-center space-x-2 px-4 py-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 group"
                                         >
                                             <item.icon size={18} className="group-hover:scale-110 transition-transform" />
@@ -168,6 +169,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             >
                                 <Link
                                     href={item.href}
+                                    prefetch={false}
                                     onClick={() => setIsOpen(false)}
                                     className="flex items-center space-x-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200"
                                 >

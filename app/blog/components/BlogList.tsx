@@ -20,6 +20,7 @@ export default function BlogList({ blogs }: BlogListProps) {
                     <Link
                         key={blog.id}
                         href={`/blog/${blog.slug}`}
+                        prefetch={false}
                         className="block"
                     >
                         <motion.div

@@ -26,7 +26,8 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                         <div key={index} className="bg-black/20 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:bg-black/30 transition-all duration-300 group">
                             {/* 项目主要内容区域 - 可点击跳转到源码 */}
                             <Link 
-                                href={project.href} 
+                                href={project.href}
+                                prefetch={false}
                                 target="_blank" 
                                 rel="noopener noreferrer" 
                                 className="block cursor-pointer"
@@ -62,6 +63,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                             <div className="flex items-center justify-between pt-2 border-t border-white/5">
                                 <Link 
                                     href={project.href}
+                                    prefetch={false}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-xs text-gray-400 hover:text-gray-300 transition-colors flex items-center"
@@ -71,6 +73,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                 {project.demoUrl && (
                                     <Link
                                         href={project.demoUrl}
+                                        prefetch={false}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-xs text-green-400 hover:text-green-300 transition-colors flex items-center"
