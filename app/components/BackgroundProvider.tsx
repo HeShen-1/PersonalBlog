@@ -26,7 +26,7 @@ interface BackgroundProviderProps {
 export function BackgroundProvider({ children, basePath = '' }: BackgroundProviderProps) {
     const [mounted, setMounted] = useState(false)
     const [currentBg, setCurrentBgState] = useState(`${basePath}/image/bg/Aoyama Hara not old.png`)
-    const [backgroundBlur, setBackgroundBlurState] = useState(1)
+    const [backgroundBlur, setBackgroundBlurState] = useState(0)
     const [showBgSelector, setShowBgSelector] = useState(false)
 
     // 组件挂载后从 localStorage 读取保存的设置
@@ -111,7 +111,7 @@ export function useBackgroundSafe() {
         return {
             currentBg: '/image/bg/Aoyama Hara not old.png',
             setCurrentBg: () => { },
-            backgroundBlur: 1,
+            backgroundBlur: 0,
             setBackgroundBlur: () => { },
             showBgSelector: false,
             setShowBgSelector: () => { }

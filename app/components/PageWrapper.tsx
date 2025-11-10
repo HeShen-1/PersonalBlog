@@ -56,7 +56,7 @@ export default function PageWrapper({
             <div className={`fixed inset-0 ${theme === 'dark'
                 ? 'bg-black/20'
                 : 'bg-black/30'
-                } ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-sm'}`} />
+                } ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-none'}`} />
 
             {/* 背景选择器 - 浅色模式下显示 */}
             {theme === 'light' && showBgSelector && (

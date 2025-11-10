@@ -318,6 +318,60 @@ export const mockBlogPosts: BlogPost[] = [
         featured: true,
         status: 'published',
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/the-art-of-ai-communication-prompt-engineering.md`
+    },
+    {
+        id: '17',
+        slug: 'lora-peft-fine-tuning',
+        title: 'LoRA/PEFT 低成本高效率微调实战：从原理到生产部署',
+        excerpt: '系统讲解 LoRA/PEFT 的工作原理、适用场景与局限，给出基于 Hugging Face 的端到端微调、推理与部署实践，覆盖监督微调、QLoRA、全量/部分参数冻结策略与评测指标设计。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-11-10',
+        tags: ['AI', 'LoRA', 'PEFT', 'QLoRA', 'Fine-tuning'],
+        coverImage: 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/lora-peft-fine-tuning.md`
+    },
+    {
+        id: '18',
+        slug: 'huggingface-toolchain-guide',
+        title: 'Hugging Face 工具链高频操作指南：Datasets/Transformers/PEFT/Accelerate/TRL 一网打尽',
+        excerpt: '面向工程实践的 Hugging Face 工具链用法清单，覆盖模型加载、分布式训练、数据集处理、评测、推理加速与仓库管理，提供可复制的最佳实践脚手架。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-11-10',
+        tags: ['AI', 'Hugging Face', 'Transformers', 'Datasets', 'Accelerate'],
+        coverImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/huggingface-toolchain-guide.md`
+    },
+    {
+        id: '19',
+        slug: 'open-source-models-comparison-bert-qwen-deepseek',
+        title: '开源模型选型与对比：BERT、Qwen、DeepSeek 的能力边界与应用落地',
+        excerpt: '从任务类型、推理能力、中文表现、部署成本与生态工具五个维度，对 BERT、Qwen、DeepSeek 进行横评，给出不同业务场景的选型建议与落地清单。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-11-10',
+        tags: ['AI', 'BERT', 'Qwen', 'DeepSeek', '模型选型'],
+        coverImage: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/open-source-models-comparison-bert-qwen-deepseek.md`
     }
 ]
 

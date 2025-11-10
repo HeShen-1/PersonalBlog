@@ -35,7 +35,7 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
         { name: 'Python', icon: 'Python.svg', url: 'https://www.python.org/', bgColor: 'bg-blue-500/20' },
         { name: 'PyTorch', icon: 'Pytorch.svg', url: 'https://pytorch.org/', bgColor: 'bg-red-500/20' },
         { name: 'TensorFlow', icon: 'TensorFlow.svg', url: 'https://www.tensorflow.org/', bgColor: 'bg-green-500/20' },
-        { name: 'Terminal', icon: 'terminal.svg', url: 'https://en.wikipedia.org/wiki/Terminal_emulator', bgColor: 'bg-neutral-50/20' },
+        { name: 'LeetCode', icon: 'leetcode.svg', url: 'https://leetcode.com/', bgColor: 'bg-neutral-50/20' },
         { name: 'VSCode', icon: 'vscode.svg', url: 'https://code.visualstudio.com/', bgColor: 'bg-blue-400/20' },
         { name: 'TypeScript', icon: 'ts.svg', url: 'https://www.typescriptlang.org/', bgColor: 'bg-cyan-300/20' },
         { name: 'React', icon: 'React.svg', url: 'https://react.dev/', bgColor: 'bg-cyan-400/20' },
