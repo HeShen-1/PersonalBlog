@@ -124,7 +124,7 @@ export const getSocialLinks = (
 
 /**
  * 个人站点配置
- * 包含博客、云盘、实验室、杂谈等站点链接
+ * 包含博客、实验室等站点链接
  */
 export const SITE_CONFIGS: SiteConfig[] = [
     {
@@ -135,25 +135,11 @@ export const SITE_CONFIGS: SiteConfig[] = [
         href: '/blog'
     },
     {
-        title: '云盘',
-        subtitle: '存储收藏文件',
-        icon: '☁️',
-        color: 'bg-yellow-500/20',
-        href: '#'
-    },
-    {
         title: '实验室',
         subtitle: '收集有趣的作品',
         icon: '🔬',
         color: 'bg-pink-500/20',
         href: '/lab'
-    },
-    {
-        title: '杂谈',
-        subtitle: '记录生活',
-        icon: '🍵',
-        color: 'bg-green-500/20',
-        href: '#'
     }
 ]
 
@@ -193,7 +179,15 @@ export const PROJECT_CONFIGS: ProjectConfig[] = [
         icon: '🔬',
         color: 'bg-purple-500/20',
         href: 'https://github.com/HeShen-1/Multi-agent-scientific-research-assistant',
-        status: 'maintained' // 规划中
+        status: 'maintained' // 维护中
+    },
+    {
+        title: '矿井水颜色检测',
+        subtitle: '基于计算机视觉的矿井水质量颜色检测系统',
+        icon: '💧',
+        color: 'bg-cyan-500/20',
+        href: 'https://github.com/HeShen-1/ColorDetectionOfMineWater',
+        status: 'completed' // 已完成
     }
 ]
 
@@ -203,7 +197,7 @@ export const PROJECT_CONFIGS: ProjectConfig[] = [
 export const getDefaultProfile = (basePath: string) => ({
     name: 'River',
     title: 'Carpe Diem.',
-    location: 'China-Chongqing',
+    location: 'China',
     bio: '月下人独立。来去去，不见归鸿影。',
     skills: ['DL', 'blue', '全栈', 'linux', '音乐'],
     avatar: `${basePath}/image/pic.png`

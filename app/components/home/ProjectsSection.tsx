@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ProjectConfig } from '../../types/profile'
+import { ArrowRight } from 'lucide-react'
 
 interface ProjectsSectionProps {
     projects: ProjectConfig[]
@@ -8,9 +9,13 @@ interface ProjectsSectionProps {
 
 /**
  * 项目展示区域组件
- * 在首页展示项目卡片
+ * 在首页展示项目卡片，最多显示4个
  */
 export default function ProjectsSection({ projects }: ProjectsSectionProps) {
+    // 最多显示4个项目
+    const displayedProjects = projects.slice(0, 4)
+    const hasMoreProjects = projects.length > 4
+
     return (
         <motion.div
             initial={{ y: 50, opacity: 0 }}
@@ -21,7 +26,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                 🚀 projects
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
-                {projects.map((project, index) => {
+                {displayedProjects.map((project, index) => {
                     return (
                         <div key={index} className="bg-black/20 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:bg-black/30 transition-all duration-300 group">
                             {/* 项目主要内容区域 - 可点击跳转到源码 */}
@@ -86,6 +91,19 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                     )
                 })}
             </div>
+
+            {/* 查看更多按钮 - 当项目数量超过4个时显示 */}
+            {hasMoreProjects && (
+                <div className="flex justify-end">
+                    <Link
+                        href="/projects"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-300 group"
+                    >
+                        <span className="text-white font-medium">查看更多项目</span>
+                        <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
+                    </Link>
+                </div>
+            )}
         </motion.div>
     )
 } 

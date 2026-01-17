@@ -124,10 +124,14 @@ export const useMultipleGitHubStats = (repoUrls: string[]) => {
                             throw new Error('无法解析 GitHub 仓库 URL')
                         }
 
-                        const [, owner, repo] = urlMatch
-                        // 清理 repo 名称，移除可能的 .git 后缀和查询参数
-                        let cleanRepo = repo.replace(/\.git$/, '')
-                        // 安全地移除查询参数和锚点
+                        // 从 urlMatch 解构 owner 和 repo，同时保证 repo 不为 undefined
+                        const [, owner, repoRaw] = urlMatch
+                        if (!repoRaw) {
+                            throw new Error('仓库名称解析失败')
+                        }
+                        // 清理 repo 名称，移除 .git 后缀、查询参数和锚点
+                        let cleanRepo = repoRaw.replace(/\.git$/, '')
+                        // 安全地移除查询参数
                         const queryIndex = cleanRepo.indexOf('?')
                         if (queryIndex !== -1) {
                             cleanRepo = cleanRepo.substring(0, queryIndex)

@@ -94,7 +94,9 @@ export default function ParticlesPage() {
             transparent: true,
             depthTest: false,
             blending: THREE.AdditiveBlending,
-            onBeforeCompile: (shader) => {
+            // @ts-expect-error: 扩展THREE.PointsMaterial实现自定义shader
+            onBeforeCompile: (shader: any) => {
+                // 为shader添加time uniform，便于动画
                 shader.uniforms.time = gu.time
                 shader.vertexShader = `
                     uniform float time;
