@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { Github, RotateCcw } from 'lucide-react'
+import { Github, RotateCcw, ChevronDown } from 'lucide-react'
+import { useState } from 'react'
 import { ContributionData } from '../../types/github'
 
 interface GitHubContributionsProps {
@@ -27,6 +28,16 @@ export default function GitHubContributions({
     onRefresh,
     onYearChange
 }: GitHubContributionsProps) {
+    // 年份选择下拉菜单状态
+    const [showYearDropdown, setShowYearDropdown] = useState(false)
+    
+    /**
+     * 动态生成可选年份列表
+     * 从当前年份开始，往前推5年
+     */
+    const getCurrentYear = () => new Date().getFullYear()
+    const availableYears = Array.from({ length: 5 }, (_, i) => getCurrentYear() - i)
+    
     /**
      * 获取贡献等级对应的颜色
      */
@@ -51,16 +62,24 @@ export default function GitHubContributions({
         if (level === 0) return `${dateStr}: 无贡献`
         return `${dateStr}: ${count} 次贡献`
     }
+    
+    /**
+     * 处理年份选择
+     */
+    const handleYearSelect = (year: number) => {
+        onYearChange(year)
+        setShowYearDropdown(false)
+    }
 
     return (
         <motion.div
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex items-start space-x-4"
+            className="w-fit"
         >
             {/* GitHub贡献图主容器 */}
-            <div className="bg-black/20 backdrop-blur-md rounded-2xl p-6 border border-white/10 w-fit">
+            <div className="bg-black/20 backdrop-blur-md rounded-2xl p-6 border border-white/10 w-fit relative">
                 {/* 头部标题和控制按钮 */}
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex flex-col">
@@ -82,6 +101,45 @@ export default function GitHubContributions({
                                 {error}
                             </div>
                         )}
+                        
+                        {/* 年份选择按钮 */}
+                        <div className="relative">
+                            <button
+                                onClick={() => setShowYearDropdown(!showYearDropdown)}
+                                disabled={isLoading}
+                                className="px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-1 text-white/70 text-sm"
+                                title="选择年份"
+                            >
+                                <span>{currentYear}</span>
+                                <ChevronDown size={14} className={`transition-transform duration-200 ${showYearDropdown ? 'rotate-180' : ''}`} />
+                            </button>
+                            
+                            {/* 年份下拉菜单 */}
+                            {showYearDropdown && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    className="absolute right-0 mt-2 bg-black/90 backdrop-blur-md rounded-lg border border-white/10 shadow-xl z-10 overflow-hidden"
+                                >
+                                    {availableYears.map((year) => (
+                                        <button
+                                            key={year}
+                                            onClick={() => handleYearSelect(year)}
+                                            className={`w-full px-4 py-2 text-sm text-left transition-all duration-200 ${
+                                                currentYear === year
+                                                    ? 'bg-blue-500/30 text-blue-300'
+                                                    : 'text-white/70 hover:bg-white/10'
+                                            }`}
+                                        >
+                                            {year}
+                                        </button>
+                                    ))}
+                                </motion.div>
+                            )}
+                        </div>
+                        
+                        {/* 刷新按钮 */}
                         <button
                             onClick={onRefresh}
                             disabled={isLoading}
@@ -221,27 +279,6 @@ export default function GitHubContributions({
                         </div>
                     </div>
                 )}
-            </div>
-
-            {/* 年份选择按钮 */}
-            <div className="flex flex-col space-y-2 ml-4">
-                {[2025, 2024, 2023].map((year, index) => (
-                    <motion.button
-                        key={year}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.1 + index * 0.1 }}
-                        onClick={() => onYearChange(year)}
-                        disabled={isLoading}
-                        className={`px-4 py-2 text-sm rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed min-w-[60px] ${currentYear === year
-                            ? 'bg-blue-500/30 text-blue-300 border border-blue-400/30'
-                            : 'bg-white/10 text-white/70 hover:bg-white/20'
-                            }`}
-                        title={`查看${year}年贡献`}
-                    >
-                        {year}
-                    </motion.button>
-                ))}
             </div>
         </motion.div>
     )

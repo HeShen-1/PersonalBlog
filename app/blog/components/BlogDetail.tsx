@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Calendar, Tag, User, Eye, Heart, MessageCircle } from 'lucide-react'
+import { ArrowLeft, Calendar, Tag, User, Eye, Heart } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
@@ -11,10 +11,8 @@ import Image from 'next/image'
 import { BlogPost } from '@/app/types/blog'
 import { loadMarkdownFile, extractTableOfContents, TocItem, createSlugger, normalizeMarkdown, normalizeHeadingText } from '@/app/utils/markdown'
 import TableOfContents from './TableOfContents'
-import CommentSection from './CommentSection'
 import MermaidBlock from './MermaidBlock'
 import { useViewCount, useLike } from '@/app/hooks/useBlogStats'
-import { getCommentCount } from '@/app/utils/commentStorage'
 import { logger } from '@/app/utils/logger'
 
 interface BlogDetailProps {
@@ -95,36 +93,6 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
     // 使用统计 Hooks
     const viewCount = useViewCount(blog.id, blog.viewCount)
     const { likeCount, isLiked, isAnimating, handleToggleLike } = useLike(blog.id, blog.likeCount || 0)
-    
-    // 评论数统计
-    const [commentCount, setCommentCount] = useState(0)
-    
-    useEffect(() => {
-        // 加载评论数
-        const count = getCommentCount(blog.id)
-        setCommentCount(count)
-        
-        // 监听评论变化（通过storage事件）
-        const handleStorageChange = () => {
-            const newCount = getCommentCount(blog.id)
-            setCommentCount(newCount)
-        }
-        
-        window.addEventListener('storage', handleStorageChange)
-        
-        // 定期检查评论数（用于同一标签页内的更新）
-        const interval = setInterval(() => {
-            const newCount = getCommentCount(blog.id)
-            if (newCount !== commentCount) {
-                setCommentCount(newCount)
-            }
-        }, 3000)
-        
-        return () => {
-            window.removeEventListener('storage', handleStorageChange)
-            clearInterval(interval)
-        }
-    }, [blog.id, commentCount])
 
     useEffect(() => {
         const loadContent = async () => {
@@ -282,12 +250,6 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                             </motion.div>
                             <span className="font-medium">{likeCount.toLocaleString()}</span>
                         </motion.button>
-
-                        {/* 评论数 */}
-                        <div className="flex items-center gap-1.5 text-gray-400">
-                            <MessageCircle className="w-4 h-4" />
-                            <span>{commentCount} 条评论</span>
-                        </div>
                     </div>
                 </div>
 
@@ -514,7 +476,7 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                 </div>
 
                 {/* 分享和导航区域 */}
-                <div className="pt-6 pb-8 border-t border-gray-700 mb-8">
+                <div className="pt-6 pb-8 border-t border-gray-700">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div className="text-sm text-gray-400">
                             如果您觉得这篇文章有帮助，欢迎分享给更多人。
@@ -526,11 +488,6 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                             阅读更多文章
                         </button>
                     </div>
-                </div>
-
-                {/* 评论区域 */}
-                <div className="pt-8 border-t border-gray-700">
-                    <CommentSection blogId={blog.id} />
                 </div>
             </motion.div>
             </div>

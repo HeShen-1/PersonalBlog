@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Gamepad2, Globe, Code, Sparkles, FlaskConical, Cpu } from 'lucide-react'
 import PageWrapper from '../components/PageWrapper'
+import Link from 'next/link'
 
 /**
  * 实验室页面
@@ -17,7 +18,8 @@ export default function LabPage() {
             description: '在浏览器中运行的趣味游戏',
             icon: Gamepad2,
             color: 'from-purple-500 to-pink-500',
-            items: [] // 后续添加具体内容
+            items: 6, // 游戏数量
+            link: '/lab/web-games'
         },
         {
             id: 'cool-websites',
@@ -25,7 +27,8 @@ export default function LabPage() {
             description: '视觉效果出众的网页作品',
             icon: Globe,
             color: 'from-blue-500 to-cyan-500',
-            items: [] // 后续添加具体内容
+            items: 9, // 网页数量
+            link: '/lab/cool-websites'
         },
         {
             id: 'code-demos',
@@ -33,7 +36,8 @@ export default function LabPage() {
             description: '算法和技术的可视化展示',
             icon: Code,
             color: 'from-green-500 to-emerald-500',
-            items: [] // 后续添加具体内容
+            items: 6, // 演示数量
+            link: '/lab/code-demos'
         },
         {
             id: 'creative-tools',
@@ -41,7 +45,8 @@ export default function LabPage() {
             description: '提高效率的实用工具',
             icon: Sparkles,
             color: 'from-yellow-500 to-orange-500',
-            items: [] // 后续添加具体内容
+            items: 9, // 工具数量
+            link: '/lab/creative-tools'
         },
         {
             id: 'experiments',
@@ -49,7 +54,8 @@ export default function LabPage() {
             description: '探索新技术的实验性项目',
             icon: FlaskConical,
             color: 'from-red-500 to-rose-500',
-            items: [] // 后续添加具体内容
+            items: 6, // 项目数量
+            link: '/lab/experiments'
         },
         {
             id: 'ai-projects',
@@ -57,7 +63,8 @@ export default function LabPage() {
             description: '人工智能相关的创新应用',
             icon: Cpu,
             color: 'from-indigo-500 to-purple-500',
-            items: [] // 后续添加具体内容
+            items: 9, // AI项目数量
+            link: '/lab/ai-projects'
         }
     ]
 
@@ -97,39 +104,41 @@ export default function LabPage() {
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 className="group"
                             >
-                                <div className="relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105">
-                                    {/* 背景渐变效果 */}
-                                    <div className={`absolute inset-0 bg-gradient-to-br ${section.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`} />
+                                <Link href={section.link}>
+                                    <div className="relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105 cursor-pointer">
+                                        {/* 背景渐变效果 */}
+                                        <div className={`absolute inset-0 bg-gradient-to-br ${section.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`} />
 
-                                    {/* 内容 */}
-                                    <div className="relative z-10">
-                                        {/* 图标 */}
-                                        <div className={`w-12 h-12 bg-gradient-to-br ${section.color} rounded-xl flex items-center justify-center mb-4`}>
-                                            <section.icon className="w-6 h-6 text-white" />
-                                        </div>
+                                        {/* 内容 */}
+                                        <div className="relative z-10">
+                                            {/* 图标 */}
+                                            <div className={`w-12 h-12 bg-gradient-to-br ${section.color} rounded-xl flex items-center justify-center mb-4`}>
+                                                <section.icon className="w-6 h-6 text-white" />
+                                            </div>
 
-                                        {/* 标题和描述 */}
-                                        <h3 className="text-xl font-semibold text-white mb-2">
-                                            {section.title}
-                                        </h3>
-                                        <p className="text-gray-400 mb-4">
-                                            {section.description}
-                                        </p>
+                                            {/* 标题和描述 */}
+                                            <h3 className="text-xl font-semibold text-white mb-2">
+                                                {section.title}
+                                            </h3>
+                                            <p className="text-gray-400 mb-4">
+                                                {section.description}
+                                            </p>
 
-                                        {/* 项目数量或即将推出 */}
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-sm text-gray-500">
-                                                {section.items.length > 0
-                                                    ? `${section.items.length} 个项目`
-                                                    : '即将推出'
-                                                }
-                                            </span>
-                                            <span className={`text-sm ${section.color} bg-gradient-to-r bg-clip-text text-transparent`}>
-                                                探索 →
-                                            </span>
+                                            {/* 项目数量 */}
+                                            <div className="flex items-center justify-between">
+                                                <span className="text-sm text-gray-500">
+                                                    {section.items > 0
+                                                        ? `${section.items} 个项目`
+                                                        : '即将推出'
+                                                    }
+                                                </span>
+                                                <span className={`text-sm ${section.color} bg-gradient-to-r bg-clip-text text-transparent font-semibold`}>
+                                                    探索 →
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                </Link>
                             </motion.div>
                         ))}
                     </div>

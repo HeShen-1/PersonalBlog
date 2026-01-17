@@ -5,35 +5,47 @@ import { ExternalLink, Github, Star, GitFork } from 'lucide-react'
 import { PROJECT_CONFIGS } from '../data/constants'
 import PageWrapper from '../components/PageWrapper'
 import { useMultipleGitHubStats } from '../hooks/useGitHubStats'
+import { useMemo } from 'react'
 
 /**
  * 项目页面
  * 展示个人项目作品集
  */
 export default function ProjectsPage() {
-    // 获取所有项目的 GitHub URL
-    const repoUrls = PROJECT_CONFIGS.map(project => project.href).filter(href => 
-        href && href.includes('github.com')
+    // 使用 useMemo 缓存 repoUrls，避免每次渲染都重新创建数组
+    const repoUrls = useMemo(() => 
+        PROJECT_CONFIGS.map(project => project.href).filter(href => 
+            href && href.includes('github.com')
+        ), 
+        []
     )
     
-    // 获取 GitHub 统计信息
-    const { allStats } = useMultipleGitHubStats(repoUrls)
+    // 获取 GitHub 统计信息（返回的是映射表）
+    const { statsMap, isLoading: statsLoading } = useMultipleGitHubStats(repoUrls)
 
     // 扩展项目数据，添加更多详细信息
-    const projects = PROJECT_CONFIGS.map((project, index) => {
-        // 找到对应的统计信息
-        const stats = allStats[index] || { stars: 0, forks: 0, isLoading: false, error: null }
-        
-        return {
-            ...project,
-            description: project.subtitle,
-            technologies: [], // 后续可以添加技术栈
-            stars: stats.stars,
-            forks: stats.forks,
-            statsLoading: stats.isLoading,
-            statsError: stats.error
-        }
-    })
+    const projects = useMemo(() => 
+        PROJECT_CONFIGS.map((project) => {
+            // 根据项目的 href 从映射表中获取对应的统计信息
+            const stats = statsMap[project.href] || { 
+                stars: 0, 
+                forks: 0, 
+                isLoading: statsLoading, 
+                error: null 
+            }
+            
+            return {
+                ...project,
+                description: project.subtitle,
+                technologies: [], // 后续可以添加技术栈
+                stars: stats.stars,
+                forks: stats.forks,
+                statsLoading: stats.isLoading,
+                statsError: stats.error
+            }
+        }),
+        [statsMap, statsLoading]
+    )
 
     return (
         <PageWrapper>
@@ -128,28 +140,30 @@ export default function ProjectsPage() {
                                     </p>
 
                                     {/* GitHub 统计 */}
-                                    <div className="flex items-center space-x-4 mb-4 text-sm text-gray-500">
-                                        <span className="flex items-center">
-                                            <Star className="w-4 h-4 mr-1" />
-                                            {project.statsLoading ? (
-                                                <span className="animate-pulse">加载中...</span>
-                                            ) : project.statsError ? (
-                                                <span className="text-red-400" title={project.statsError}>--</span>
-                                            ) : (
-                                                project.stars
-                                            )}
-                                        </span>
-                                        <span className="flex items-center">
-                                            <GitFork className="w-4 h-4 mr-1" />
-                                            {project.statsLoading ? (
-                                                <span className="animate-pulse">加载中...</span>
-                                            ) : project.statsError ? (
-                                                <span className="text-red-400" title={project.statsError}>--</span>
-                                            ) : (
-                                                project.forks
-                                            )}
-                                        </span>
-                                    </div>
+                                    {project.href && project.href.includes('github.com') && (
+                                        <div className="flex items-center space-x-4 mb-4 text-sm">
+                                            <span className="flex items-center text-gray-400 hover:text-yellow-400 transition-colors">
+                                                <Star className="w-4 h-4 mr-1" />
+                                                {project.statsLoading ? (
+                                                    <span className="animate-pulse">...</span>
+                                                ) : project.statsError ? (
+                                                    <span className="text-red-400" title={project.statsError}>--</span>
+                                                ) : (
+                                                    <span className="font-medium">{project.stars}</span>
+                                                )}
+                                            </span>
+                                            <span className="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                                                <GitFork className="w-4 h-4 mr-1" />
+                                                {project.statsLoading ? (
+                                                    <span className="animate-pulse">...</span>
+                                                ) : project.statsError ? (
+                                                    <span className="text-red-400" title={project.statsError}>--</span>
+                                                ) : (
+                                                    <span className="font-medium">{project.forks}</span>
+                                                )}
+                                            </span>
+                                        </div>
+                                    )}
 
                                     {/* 技术栈（占位） */}
                                     {project.technologies.length > 0 && (
