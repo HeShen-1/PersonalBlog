@@ -1,23 +1,37 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    // 仅在生产构建时使用静态导出和自定义输出目录
-    ...(process.env.NODE_ENV === 'production' && { 
+    // 根据部署平台选择不同的配置
+    // Cloudflare Pages 部署时使用静态导出
+    ...(process.env.CF_PAGES === '1' && {
         output: 'export',
-        distDir: 'dist'
+        distDir: 'out',
+        trailingSlash: true,
+        skipTrailingSlashRedirect: true,
+        images: {
+            unoptimized: true
+        },
     }),
-    trailingSlash: true,
-    skipTrailingSlashRedirect: true,
-    images: {
-        unoptimized: true
-    },
-    // GitHub Pages配置 - 仅在生产环境启用
-    // 注意：basePath 和 assetPrefix 必须一致，都不带尾部斜杠
-    basePath: process.env.NODE_ENV === 'production' ? '/PersonalBlog' : '',
-    assetPrefix: process.env.NODE_ENV === 'production' ? '/PersonalBlog' : '',
-    // 确保静态资源路径正确
-    env: {
-        NEXT_PUBLIC_BASE_PATH: process.env.NODE_ENV === 'production' ? '/PersonalBlog' : '',
-    },
+    // GitHub Pages 部署配置
+    ...(process.env.GITHUB_PAGES === '1' && {
+        output: 'export',
+        distDir: 'dist',
+        trailingSlash: true,
+        skipTrailingSlashRedirect: true,
+        images: {
+            unoptimized: true
+        },
+        basePath: '/PersonalBlog',
+        assetPrefix: '/PersonalBlog',
+        env: {
+            NEXT_PUBLIC_BASE_PATH: '/PersonalBlog',
+        },
+    }),
+    // 本地开发配置
+    ...((process.env.CF_PAGES !== '1' && process.env.GITHUB_PAGES !== '1') && {
+        images: {
+            unoptimized: true
+        },
+    }),
 }
 
 module.exports = nextConfig 

@@ -1,0 +1,7 @@
+# Cloudflare Pages 配置文件
+name = "personal-blog"
+compatibility_date = "2026-01-18"
+
+# Pages 项目配置 - 指向 Next.js 静态导出目录
+pages_build_output_dir = "out"
+

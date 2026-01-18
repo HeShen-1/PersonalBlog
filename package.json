@@ -7,8 +7,10 @@
         "build": "next build",
         "start": "next start",
         "lint": "next lint",
-        "export": "next build",
-        "deploy": "npm run export && touch dist/.nojekyll"
+        "build:github": "GITHUB_PAGES=1 next build",
+        "deploy:github": "npm run build:github",
+        "build:cloudflare": "cross-env CF_PAGES=1 next build",
+        "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy out --project-name=personal-blog"
     },
     "dependencies": {
         "@iconify/react": "^6.0.0",
@@ -42,6 +44,7 @@
         "@typescript-eslint/eslint-plugin": "^6.21.0",
         "@typescript-eslint/parser": "^6.21.0",
         "autoprefixer": "^10.0.1",
+        "cross-env": "^10.1.0",
         "eslint": "^8",
         "eslint-config-next": "14.0.4",
         "postcss": "^8",
