@@ -2,7 +2,7 @@
 # 用于 Cloudflare Pages 部署配置
 
 # 项目名称
-name = "personal-blog"
+name = "river911"
 
 # Pages 构建输出目录（必需）
 pages_build_output_dir = "out"
