@@ -4,11 +4,10 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
-        "build": "next build",
+        "build": "cross-env CF_PAGES=1 next build",
         "start": "next start",
         "lint": "next lint",
-        "build:github": "GITHUB_PAGES=1 next build",
-        "deploy:github": "npm run build:github",
+        "build:github": "cross-env GITHUB_PAGES=1 next build",
         "build:cloudflare": "cross-env CF_PAGES=1 next build",
         "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy out --project-name=personal-blog"
     },
