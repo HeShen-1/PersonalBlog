@@ -9,7 +9,8 @@
         "lint": "next lint",
         "build:github": "cross-env GITHUB_PAGES=1 next build",
         "build:cloudflare": "cross-env CF_PAGES=1 next build",
-        "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy out --project-name=personal-blog"
+        "deploy:cloudflare": "npm run build:cloudflare && npx wrangler pages deploy out --project-name=personal-blog",
+        "deploy": "npx wrangler pages deploy out --project-name=personal-blog"
     },
     "dependencies": {
         "@iconify/react": "^6.0.0",

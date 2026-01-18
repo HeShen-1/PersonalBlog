@@ -1,7 +1,10 @@
 # Cloudflare Pages 配置文件
-name = "personal-blog"
-compatibility_date = "2026-01-18"
+# 注意：Cloudflare Pages 主要通过 Dashboard 或 CLI 参数配置
+# 此文件仅用于本地开发和 CLI 部署参考
 
-# Pages 项目配置 - 指向 Next.js 静态导出目录
-pages_build_output_dir = "out"
+# 项目名称
+name = "personal-blog"
+
+# 兼容日期
+compatibility_date = "2026-01-18"
 

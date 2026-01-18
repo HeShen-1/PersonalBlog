@@ -10,7 +10,7 @@
 4. 连接你的 Git 仓库（GitHub/GitLab）
 5. 配置构建设置：
    - **Framework preset**: Next.js
-   - **Build command**: `CF_PAGES=1 npm run build`
+   - **Build command**: `npm run build:cloudflare`
    - **Build output directory**: `out`
    - **Root directory**: `/`（如果项目在根目录）
    - **Environment variables**: 
@@ -29,11 +29,24 @@ npm install -g wrangler
 wrangler login
 
 # 构建项目
-CF_PAGES=1 npm run build
+npm run build:cloudflare
 
-# 部署到 Cloudflare Pages
+# 部署到 Cloudflare Pages（注意：使用 pages deploy 而不是 deploy）
 npx wrangler pages deploy out --project-name=personal-blog
+
+# 或者使用快捷命令（包含构建和部署）
+npm run deploy:cloudflare
 ```
+
+### 方式三：在 Cloudflare Pages Dashboard 中配置自动部署
+
+如果你已经通过 Dashboard 连接了 Git 仓库，需要修改部署命令：
+
+1. 进入你的 Pages 项目设置
+2. 找到 **Build & deployments** 设置
+3. 修改 **Build command** 为：`npm run build:cloudflare`
+4. 确认 **Build output directory** 为：`out`
+5. **不要**在 Dashboard 中设置 Deploy command（这会导致错误）
 
 ## 环境变量配置
 
@@ -60,6 +73,26 @@ npx wrangler pages deploy out --project-name=personal-blog
 3. **路径配置**: Cloudflare Pages 部署时不需要 `basePath`，所有路径都是根路径
 
 ## 故障排除
+
+### 错误：Workers-specific command in a Pages project
+
+**错误信息**：
+```
+✘ [ERROR] It looks like you've run a Workers-specific command in a Pages project.
+For Pages, please run `wrangler pages deploy` instead.
+```
+
+**原因**：在 Cloudflare Pages Dashboard 的部署设置中配置了错误的 Deploy command
+
+**解决方案**：
+1. 进入 Cloudflare Pages 项目设置
+2. 找到 **Build & deployments** → **Build configurations**
+3. **删除或清空** Deploy command 字段（留空即可）
+4. 只保留 Build command: `npm run build:cloudflare`
+5. 确认 Build output directory: `out`
+6. 重新部署
+
+**注意**：Cloudflare Pages 不需要单独的 Deploy command，构建完成后会自动部署 `out` 目录的内容。
 
 ### 构建失败
 - 检查 Node.js 版本是否正确（22.16.0）
