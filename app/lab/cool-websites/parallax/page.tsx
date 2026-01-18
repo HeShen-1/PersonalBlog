@@ -31,7 +31,7 @@ export default function ParallaxPage() {
     return (
         <div ref={containerRef} className="relative w-full min-h-[300vh] bg-black overflow-x-hidden">
             {/* 返回按钮 */}
-            <div className="fixed top-8 left-8 z-50">
+            <div className="fixed top-20 left-8 z-50">
                 <Link href="/lab/cool-websites">
                     <motion.button
                         initial={{ opacity: 0, x: -20 }}

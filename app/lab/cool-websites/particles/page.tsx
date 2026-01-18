@@ -19,6 +19,8 @@ export default function ParticlesPage() {
 
         const container = containerRef.current // 保存 ref 到局部变量
 
+        console.log('初始化 Three.js 场景...')
+
         // 创建场景
         const scene = new THREE.Scene()
         scene.background = new THREE.Color(0x160016)
@@ -33,9 +35,12 @@ export default function ParticlesPage() {
         camera.position.set(0, 4, 21)
 
         // 创建渲染器
-        const renderer = new THREE.WebGLRenderer()
+        const renderer = new THREE.WebGLRenderer({ antialias: true })
         renderer.setSize(window.innerWidth, window.innerHeight)
+        renderer.setPixelRatio(window.devicePixelRatio)
         container.appendChild(renderer.domElement)
+        
+        console.log('渲染器已添加到容器')
 
         // 创建控制器
         const controls = new OrbitControls(camera, renderer.domElement)
@@ -90,77 +95,83 @@ export default function ParticlesPage() {
         g.setAttribute('sizes', new THREE.Float32BufferAttribute(sizes, 1))
         g.setAttribute('shift', new THREE.Float32BufferAttribute(shift, 4))
 
-        // 创建点材质
-        const m = new THREE.PointsMaterial({
-            size: 0.125,
+        // 使用 ShaderMaterial 创建自定义着色器
+        const m = new THREE.ShaderMaterial({
+            uniforms: {
+                time: gu.time
+            },
+            vertexShader: `
+                uniform float time;
+                attribute float sizes;
+                attribute vec4 shift;
+                varying vec3 vColor;
+                
+                void main() {
+                    vec3 pos = position;
+                    
+                    // 计算颜色
+                    float d = length(abs(pos) / vec3(40.0, 10.0, 40.0));
+                    d = clamp(d, 0.0, 1.0);
+                    vColor = mix(vec3(227.0, 155.0, 0.0), vec3(100.0, 50.0, 255.0), d) / 255.0;
+                    
+                    // 计算动画位置
+                    float t = time;
+                    float moveT = mod(shift.x + shift.z * t, 6.28318530718);
+                    float moveS = mod(shift.y + shift.z * t, 6.28318530718);
+                    pos += vec3(cos(moveS) * sin(moveT), cos(moveT), sin(moveS) * sin(moveT)) * shift.w;
+                    
+                    // 变换到屏幕空间
+                    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                    gl_Position = projectionMatrix * mvPosition;
+                    
+                    // 设置点的大小
+                    gl_PointSize = 0.125 * sizes * (300.0 / -mvPosition.z);
+                }
+            `,
+            fragmentShader: `
+                varying vec3 vColor;
+                
+                void main() {
+                    // 计算点的圆形形状
+                    float d = length(gl_PointCoord - vec2(0.5));
+                    float alpha = smoothstep(0.5, 0.1, d);
+                    
+                    // 输出颜色
+                    gl_FragColor = vec4(vColor, alpha);
+                }
+            `,
             transparent: true,
             depthTest: false,
-            blending: THREE.AdditiveBlending,
-            // @ts-expect-error: 扩展THREE.PointsMaterial实现自定义shader
-            onBeforeCompile: (shader: any) => {
-                // 为shader添加time uniform，便于动画
-                shader.uniforms.time = gu.time
-                shader.vertexShader = `
-                    uniform float time;
-                    attribute float sizes;
-                    attribute vec4 shift;
-                    varying vec3 vColor;
-                    ${shader.vertexShader}
-                `
-                    .replace(
-                        `gl_PointSize = size;`,
-                        `gl_PointSize = size * sizes;`
-                    )
-                    .replace(
-                        `#include <color_vertex>`,
-                        `#include <color_vertex>
-                        float d = length(abs(position)/vec3(40.,10.,40));
-                        d=clamp(d,0.,1.);
-                        vColor = mix(vec3(227.,155.,0.),vec3(100.,50.,255.),d)/255.;`
-                    )
-                    .replace(
-                        `#include <begin_vertex>`,
-                        `#include <begin_vertex>
-                        float t = time;
-                        float moveT = mod(shift.x + shift.z * t,PI2);
-                        float moveS = mod(shift.y + shift.z * t,PI2);
-                        transformed += vec3(cos(moveS) * sin(moveT),cos(moveT),sin(moveS)*sin(moveT)) * shift.w;
-                        `
-                    )
-
-                shader.fragmentShader = `
-                    varying vec3 vColor;
-                    ${shader.fragmentShader}
-                `
-                    .replace(
-                        `#include <clipping_planes_fragment>`,
-                        `#include <clipping_planes_fragment>
-                        float d = length(gl_PointCoord.xy - 0.5);
-                        `
-                    )
-                    .replace(
-                        `vec4 diffuseColor = vec4( diffuse, opacity );`,
-                        `vec4 diffuseColor = vec4( vColor, smoothstep(0.5, 0.1, d));`
-                    )
-            }
+            blending: THREE.AdditiveBlending
         })
+        
+        console.log('ShaderMaterial 创建成功')
 
         // 创建点云
         const p = new THREE.Points(g, m)
         p.rotation.order = 'ZYX'
         p.rotation.z = 0.2
         scene.add(p)
+        
+        console.log('点云已创建，粒子数量:', pts.length)
 
         // 时钟
         const clock = new THREE.Clock()
 
         // 渲染循环 - 使用 setAnimationLoop
+        let frameCount = 0
         renderer.setAnimationLoop(() => {
             controls.update()
             const t = clock.getElapsedTime() * 0.5
             gu.time.value = t * Math.PI
             p.rotation.y = t * 0.05
             renderer.render(scene, camera)
+            
+            // 只在前几帧打印日志
+            if (frameCount < 3) {
+                console.log('渲染帧:', frameCount, '时间:', t)
+                frameCount++
+            }
         })
 
         // 窗口大小调整
@@ -189,9 +200,12 @@ export default function ParticlesPage() {
 
     return (
         <div className="relative w-full h-screen overflow-hidden bg-black">
+            {/* Three.js 容器 - 放在最底层 */}
+            <div ref={containerRef} className="absolute inset-0 w-full h-full" />
+
             {/* 返回按钮 */}
-            <div className="absolute top-8 left-8 z-20">
-                <Link href="/lab/cool-websites">
+            <div className="absolute top-20 left-8 z-20 pointer-events-none">
+                <Link href="/lab/cool-websites" className="pointer-events-auto">
                     <motion.button
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -204,11 +218,11 @@ export default function ParticlesPage() {
             </div>
 
             {/* 标题 */}
-            <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20">
+            <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20 pointer-events-none">
                 <motion.h1
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-3xl font-bold text-white text-center"
+                    className="text-3xl font-bold text-white text-center drop-shadow-lg"
                 >
                     粒子星空
                 </motion.h1>
@@ -216,14 +230,11 @@ export default function ParticlesPage() {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="text-gray-400 text-center mt-2"
+                    className="text-gray-400 text-center mt-2 drop-shadow-lg"
                 >
                     拖动旋转，滚轮缩放
                 </motion.p>
             </div>
-
-            {/* Three.js 容器 */}
-            <div ref={containerRef} className="w-full h-full" />
         </div>
     )
 }

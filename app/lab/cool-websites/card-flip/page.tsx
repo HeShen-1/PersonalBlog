@@ -19,7 +19,9 @@ export default function CardFlipPage() {
             title: '前端开发',
             front: 'Frontend',
             back: 'HTML, CSS, JavaScript, React, Vue',
-            color: 'from-blue-500 to-cyan-500'
+            frontColor: 'from-blue-500 to-cyan-500',
+            backColor: 'from-cyan-600 to-blue-700',
+            glowColor: 'shadow-blue-500/50'
         },
         {
             id: 2,
@@ -27,7 +29,9 @@ export default function CardFlipPage() {
             title: 'UI 设计',
             front: 'Design',
             back: 'Figma, Sketch, Adobe XD, Photoshop',
-            color: 'from-purple-500 to-pink-500'
+            frontColor: 'from-purple-500 to-pink-500',
+            backColor: 'from-pink-600 to-purple-700',
+            glowColor: 'shadow-purple-500/50'
         },
         {
             id: 3,
@@ -35,7 +39,9 @@ export default function CardFlipPage() {
             title: '性能优化',
             front: 'Performance',
             back: 'Webpack, Vite, Lazy Loading, CDN',
-            color: 'from-yellow-500 to-orange-500'
+            frontColor: 'from-yellow-500 to-orange-500',
+            backColor: 'from-orange-600 to-yellow-700',
+            glowColor: 'shadow-orange-500/50'
         },
         {
             id: 4,
@@ -43,7 +49,9 @@ export default function CardFlipPage() {
             title: '全栈开发',
             front: 'Full Stack',
             back: 'Node.js, Express, MongoDB, MySQL',
-            color: 'from-green-500 to-emerald-500'
+            frontColor: 'from-green-500 to-emerald-500',
+            backColor: 'from-emerald-600 to-green-700',
+            glowColor: 'shadow-green-500/50'
         },
         {
             id: 5,
@@ -51,7 +59,9 @@ export default function CardFlipPage() {
             title: '用户体验',
             front: 'UX',
             back: 'User Research, Wireframe, Prototype',
-            color: 'from-red-500 to-rose-500'
+            frontColor: 'from-red-500 to-rose-500',
+            backColor: 'from-rose-600 to-red-700',
+            glowColor: 'shadow-red-500/50'
         },
         {
             id: 6,
@@ -59,7 +69,9 @@ export default function CardFlipPage() {
             title: '最佳实践',
             front: 'Best Practice',
             back: 'Clean Code, Testing, Documentation',
-            color: 'from-indigo-500 to-purple-500'
+            frontColor: 'from-indigo-500 to-purple-500',
+            backColor: 'from-purple-600 to-indigo-700',
+            glowColor: 'shadow-indigo-500/50'
         }
     ]
 
@@ -78,7 +90,7 @@ export default function CardFlipPage() {
             </div>
 
             {/* 返回按钮 */}
-            <div className="absolute top-8 left-8 z-20">
+            <div className="absolute top-20 left-8 z-20">
                 <Link href="/lab/cool-websites">
                     <motion.button
                         initial={{ opacity: 0, x: -20 }}
@@ -117,40 +129,87 @@ export default function CardFlipPage() {
                             className="perspective-1000"
                             style={{ perspective: '1000px' }}
                         >
-                            <div
-                                className="relative w-full h-64 cursor-pointer transition-transform duration-700 preserve-3d"
+                            <motion.div
+                                className="relative w-full h-64 cursor-pointer preserve-3d"
                                 style={{
                                     transformStyle: 'preserve-3d',
-                                    transform: flipped.includes(card.id) ? 'rotateY(180deg)' : 'rotateY(0deg)'
                                 }}
+                                animate={{
+                                    rotateY: flipped.includes(card.id) ? 180 : 0
+                                }}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: [0.4, 0.0, 0.2, 1]
+                                }}
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
                                 onClick={() => toggleFlip(card.id)}
                             >
                                 {/* 正面 */}
                                 <div
-                                    className="absolute inset-0 w-full h-full backface-hidden rounded-2xl overflow-hidden"
+                                    className={`absolute inset-0 w-full h-full backface-hidden rounded-2xl overflow-hidden shadow-2xl ${card.glowColor}`}
                                     style={{ backfaceVisibility: 'hidden' }}
                                 >
-                                    <div className={`w-full h-full bg-gradient-to-br ${card.color} p-8 flex flex-col items-center justify-center`}>
-                                        <card.icon className="w-16 h-16 text-white mb-4" />
-                                        <h3 className="text-2xl font-bold text-white mb-2">{card.front}</h3>
-                                        <p className="text-white/80">{card.title}</p>
+                                    <div className={`w-full h-full bg-gradient-to-br ${card.frontColor} p-8 flex flex-col items-center justify-center relative`}>
+                                        {/* 装饰性光效 */}
+                                        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
+                                        <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+                                        
+                                        <motion.div
+                                            initial={{ scale: 0 }}
+                                            animate={{ scale: 1 }}
+                                            transition={{ delay: index * 0.1 + 0.2, type: 'spring' }}
+                                        >
+                                            <card.icon className="w-16 h-16 text-white mb-4 drop-shadow-lg" />
+                                        </motion.div>
+                                        <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">{card.front}</h3>
+                                        <p className="text-white/90 font-medium">{card.title}</p>
+                                        
+                                        {/* 点击提示 */}
+                                        <div className="absolute bottom-4 text-white/60 text-sm">
+                                            点击翻转 →
+                                        </div>
                                     </div>
                                 </div>
 
                                 {/* 背面 */}
                                 <div
-                                    className="absolute inset-0 w-full h-full backface-hidden rounded-2xl overflow-hidden"
+                                    className={`absolute inset-0 w-full h-full backface-hidden rounded-2xl overflow-hidden shadow-2xl ${card.glowColor}`}
                                     style={{
                                         backfaceVisibility: 'hidden',
                                         transform: 'rotateY(180deg)'
                                     }}
                                 >
-                                    <div className="w-full h-full bg-gray-800 border-2 border-gray-700 p-8 flex flex-col items-center justify-center">
-                                        <h3 className="text-xl font-bold text-white mb-4">{card.title}</h3>
-                                        <p className="text-gray-300 text-center">{card.back}</p>
+                                    <div className={`w-full h-full bg-gradient-to-br ${card.backColor} p-8 flex flex-col items-center justify-center relative`}>
+                                        {/* 装饰性光效 */}
+                                        <div className="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
+                                        <div className="absolute bottom-0 right-0 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+                                        
+                                        {/* 装饰性图案 */}
+                                        <div className="absolute inset-0 opacity-10">
+                                            <div className="absolute top-4 right-4">
+                                                <card.icon className="w-32 h-32 text-white" />
+                                            </div>
+                                        </div>
+                                        
+                                        <div className="relative z-10">
+                                            <div className="w-12 h-1 bg-white/50 rounded-full mb-6 mx-auto" />
+                                            <h3 className="text-2xl font-bold text-white mb-6 text-center drop-shadow-lg">
+                                                {card.title}
+                                            </h3>
+                                            <p className="text-white/90 text-center leading-relaxed font-medium">
+                                                {card.back}
+                                            </p>
+                                            <div className="w-12 h-1 bg-white/50 rounded-full mt-6 mx-auto" />
+                                        </div>
+                                        
+                                        {/* 点击提示 */}
+                                        <div className="absolute bottom-4 text-white/60 text-sm">
+                                            ← 点击返回
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     ))}
                 </div>

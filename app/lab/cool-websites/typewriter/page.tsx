@@ -54,7 +54,7 @@ export default function TypewriterPage() {
     return (
         <div className="relative w-full min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 overflow-hidden">
             {/* 返回按钮 */}
-            <div className="absolute top-8 left-8 z-20">
+            <div className="absolute top-20 left-8 z-20">
                 <Link href="/lab/cool-websites">
                     <motion.button
                         initial={{ opacity: 0, x: -20 }}
