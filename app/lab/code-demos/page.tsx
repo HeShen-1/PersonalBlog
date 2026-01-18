@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Code, Play, BookOpen, GitBranch, ArrowLeft } from 'lucide-react'
+import { Code, Play, BookOpen, ArrowLeft } from 'lucide-react'
 import PageWrapper from '../../components/PageWrapper'
 import Link from 'next/link'
 

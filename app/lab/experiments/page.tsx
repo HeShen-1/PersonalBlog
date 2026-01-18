@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FlaskConical, Zap, TrendingUp, Clock, ArrowLeft } from 'lucide-react'
+import { FlaskConical, Clock, ArrowLeft } from 'lucide-react'
 import PageWrapper from '../../components/PageWrapper'
 import Link from 'next/link'
 

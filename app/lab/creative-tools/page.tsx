@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Sparkles, Wand2, Download, Share2, ArrowLeft } from 'lucide-react'
+import { Sparkles, Wand2, ArrowLeft } from 'lucide-react'
 import PageWrapper from '../../components/PageWrapper'
 import Link from 'next/link'
 

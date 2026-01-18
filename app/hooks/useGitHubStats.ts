@@ -215,6 +215,7 @@ export const useMultipleGitHubStats = (repoUrls: string[]) => {
         }
 
         fetchAllStats()
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [repoUrls.join(',')]) // 使用 join 来避免数组引用变化导致的重复请求
 
     return { statsMap, isLoading }

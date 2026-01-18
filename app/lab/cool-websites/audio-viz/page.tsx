@@ -78,13 +78,14 @@ export default function AudioVisualizerPage() {
         const ctx = canvas.getContext('2d')
         if (!ctx) return
 
-        const bufferLength = analyserRef.current.frequencyBinCount
+        const analyser = analyserRef.current
+        const bufferLength = analyser.frequencyBinCount
         const dataArray = new Uint8Array(bufferLength)
 
         const draw = () => {
             animationRef.current = requestAnimationFrame(draw)
 
-            analyserRef.current!.getByteFrequencyData(dataArray)
+            analyser.getByteFrequencyData(dataArray)
 
             ctx.fillStyle = 'rgb(0, 0, 0)'
             ctx.fillRect(0, 0, canvas.width, canvas.height)
@@ -94,14 +95,17 @@ export default function AudioVisualizerPage() {
             let x = 0
 
             for (let i = 0; i < bufferLength; i++) {
-                barHeight = (dataArray[i] / 255) * canvas.height
+                const dataValue = dataArray[i]
+                if (dataValue !== undefined) {
+                    barHeight = (dataValue / 255) * canvas.height
 
-                const r = barHeight + 25 * (i / bufferLength)
-                const g = 250 * (i / bufferLength)
-                const b = 50
+                    const r = barHeight + 25 * (i / bufferLength)
+                    const g = 250 * (i / bufferLength)
+                    const b = 50
 
-                ctx.fillStyle = `rgb(${r},${g},${b})`
-                ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight)
+                    ctx.fillStyle = `rgb(${r},${g},${b})`
+                    ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight)
+                }
 
                 x += barWidth + 1
             }

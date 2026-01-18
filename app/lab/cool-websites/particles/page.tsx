@@ -17,6 +17,8 @@ export default function ParticlesPage() {
     useEffect(() => {
         if (!containerRef.current) return
 
+        const container = containerRef.current // 保存 ref 到局部变量
+
         // 创建场景
         const scene = new THREE.Scene()
         scene.background = new THREE.Color(0x160016)
@@ -33,7 +35,7 @@ export default function ParticlesPage() {
         // 创建渲染器
         const renderer = new THREE.WebGLRenderer()
         renderer.setSize(window.innerWidth, window.innerHeight)
-        containerRef.current.appendChild(renderer.domElement)
+        container.appendChild(renderer.domElement)
 
         // 创建控制器
         const controls = new OrbitControls(camera, renderer.domElement)
@@ -174,8 +176,8 @@ export default function ParticlesPage() {
             window.removeEventListener('resize', handleResize)
             renderer.setAnimationLoop(null)
             
-            if (containerRef.current && renderer.domElement) {
-                containerRef.current.removeChild(renderer.domElement)
+            if (container && renderer.domElement) {
+                container.removeChild(renderer.domElement)
             }
             
             renderer.dispose()

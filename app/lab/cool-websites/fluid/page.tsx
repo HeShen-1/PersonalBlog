@@ -83,7 +83,7 @@ export default function FluidPage() {
 
         let mouseX = canvas.width / 2
         let mouseY = canvas.height / 2
-        let mouseRadius = 100
+        const mouseRadius = 100
 
         const handleMouseMove = (e: MouseEvent) => {
             mouseX = e.clientX

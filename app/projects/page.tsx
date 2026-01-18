@@ -22,11 +22,6 @@ export default function ProjectsPage() {
     
     // 获取 GitHub 统计信息（返回的是映射表）
     const { statsMap, isLoading: statsLoading } = useMultipleGitHubStats(repoUrls)
-    
-    // 调试日志
-    console.log('repoUrls:', repoUrls)
-    console.log('statsMap:', statsMap)
-    console.log('statsLoading:', statsLoading)
 
     // 扩展项目数据，添加更多详细信息
     const projects = useMemo(() => 

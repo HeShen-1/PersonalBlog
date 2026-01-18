@@ -25,6 +25,8 @@ export default function TypewriterPage() {
 
     useEffect(() => {
         const fullText = texts[currentTextIndex]
+        if (!fullText) return // 如果 fullText 为 undefined，直接返回
+        
         const typingSpeed = isDeleting ? 50 : 150
         const pauseTime = 2000
 
@@ -46,6 +48,7 @@ export default function TypewriterPage() {
         }, typingSpeed)
 
         return () => clearTimeout(timer)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentText, isDeleting, currentTextIndex])
 
     return (
