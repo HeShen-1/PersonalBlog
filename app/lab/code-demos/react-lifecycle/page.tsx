@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, Info } from 'lucide-react'
 import Link from 'next/link'
@@ -16,16 +16,14 @@ export default function ReactLifecyclePage() {
     const [logs, setLogs] = useState<{ time: string; phase: string; description: string }[]>([])
     // 组件是否挂载
     const [isMounted, setIsMounted] = useState(false)
-    // 计数器（用于触发更新）
-    const [count, setCount] = useState(0)
     // 是否显示详细信息
     const [showDetails, setShowDetails] = useState(false)
 
-    // 添加日志
-    const addLog = (phase: string, description: string) => {
-        const time = new Date().toLocaleTimeString()
+    // 添加日志（使用 useCallback 避免在 DemoComponent 中引起依赖问题）
+    const addLog = useCallback((phase: string, description: string) => {
+        const time = new Date().toLocaleTimeString('zh-CN', { hour12: false })
         setLogs(prev => [...prev, { time, phase, description }])
-    }
+    }, [])
 
     // 清除日志
     const clearLogs = () => {
@@ -36,17 +34,11 @@ export default function ReactLifecyclePage() {
     const mountComponent = () => {
         clearLogs()
         setIsMounted(true)
-        setCount(0)
     }
 
     // 卸载组件
     const unmountComponent = () => {
         setIsMounted(false)
-    }
-
-    // 更新组件
-    const updateComponent = () => {
-        setCount(prev => prev + 1)
     }
 
     // Class 组件生命周期阶段
@@ -116,29 +108,35 @@ export default function ReactLifecyclePage() {
     const DemoComponent = () => {
         const [localCount, setLocalCount] = useState(0)
 
+        // 挂载阶段：只在组件首次挂载时执行
         useEffect(() => {
+            // 记录渲染日志
+            addLog('Render', '组件渲染')
+            // 记录挂载日志
             addLog('Mount', mode === 'hooks' ? 'useEffect(() => {}, []) 执行' : 'componentDidMount() 执行')
             
+            // 返回清理函数，在组件卸载时执行
             return () => {
                 addLog('Unmount', mode === 'hooks' ? 'useEffect cleanup 执行' : 'componentWillUnmount() 执行')
             }
+            // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [])
 
+        // 更新阶段：依赖项变化时执行（排除首次渲染）
         useEffect(() => {
             if (localCount > 0) {
-                addLog('Update', mode === 'hooks' ? 'useEffect(() => {}, [count]) 执行' : 'componentDidUpdate() 执行')
+                addLog('Render', '组件重新渲染')
+                addLog('Update', mode === 'hooks' ? 'useEffect(() => {}, [dep]) 执行' : 'componentDidUpdate() 执行')
             }
+            // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [localCount])
-
-        useEffect(() => {
-            addLog('Render', mode === 'hooks' ? '组件渲染' : 'render() 执行')
-        })
 
         return (
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
                 className="bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl p-8 border-2 border-blue-500"
             >
                 <h3 className="text-2xl font-bold text-white mb-4">
@@ -207,9 +205,16 @@ export default function ReactLifecyclePage() {
                             animate={{ opacity: 1, y: 0 }}
                             className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700"
                         >
-                            <label className="block text-sm font-medium text-gray-300 mb-3">
-                                选择模式
-                            </label>
+                            <div className="flex items-center justify-between mb-3">
+                                <label className="block text-sm font-medium text-gray-300">
+                                    选择模式
+                                </label>
+                                {isMounted && (
+                                    <span className="text-xs text-yellow-400">
+                                        组件挂载后无法切换模式
+                                    </span>
+                                )}
+                            </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <button
                                     onClick={() => {
@@ -217,11 +222,12 @@ export default function ReactLifecyclePage() {
                                         setIsMounted(false)
                                         clearLogs()
                                     }}
+                                    disabled={isMounted}
                                     className={`p-4 rounded-xl border-2 transition-all ${
                                         mode === 'hooks'
                                             ? 'border-blue-500 bg-blue-500/20'
                                             : 'border-gray-700 bg-gray-800/50 hover:border-gray-600'
-                                    }`}
+                                    } ${isMounted ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
                                     <div className="text-white font-semibold mb-1">
                                         Hooks
@@ -236,11 +242,12 @@ export default function ReactLifecyclePage() {
                                         setIsMounted(false)
                                         clearLogs()
                                     }}
+                                    disabled={isMounted}
                                     className={`p-4 rounded-xl border-2 transition-all ${
                                         mode === 'class'
                                             ? 'border-blue-500 bg-blue-500/20'
                                             : 'border-gray-700 bg-gray-800/50 hover:border-gray-600'
-                                    }`}
+                                    } ${isMounted ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
                                     <div className="text-white font-semibold mb-1">
                                         Class
@@ -293,20 +300,23 @@ export default function ReactLifecyclePage() {
                             transition={{ delay: 0.2 }}
                             className="min-h-[300px]"
                         >
-                            <AnimatePresence>
-                                {isMounted && <DemoComponent key="demo" />}
+                            <AnimatePresence mode="wait">
+                                {isMounted ? (
+                                    <DemoComponent key={`demo-${mode}`} />
+                                ) : (
+                                    <motion.div
+                                        key="placeholder"
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        className="bg-gray-800/30 rounded-2xl p-8 border-2 border-dashed border-gray-700 text-center"
+                                    >
+                                        <p className="text-gray-500 text-lg">
+                                            点击&ldquo;挂载组件&rdquo;开始演示
+                                        </p>
+                                    </motion.div>
+                                )}
                             </AnimatePresence>
-                            {!isMounted && (
-                                <motion.div
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    className="bg-gray-800/30 rounded-2xl p-8 border-2 border-dashed border-gray-700 text-center"
-                                >
-                                    <p className="text-gray-500 text-lg">
-                                        点击"挂载组件"开始演示
-                                    </p>
-                                </motion.div>
-                            )}
                         </motion.div>
                     </div>
 
@@ -433,6 +443,7 @@ export default function ReactLifecyclePage() {
                                                 <span className="text-gray-300">{log.description}</span>
                                             </motion.div>
                                         ))}
+                                        <div ref={(el) => { if (el) el.scrollIntoView({ behavior: 'smooth' }) }} />
                                     </div>
                                 )}
                             </div>

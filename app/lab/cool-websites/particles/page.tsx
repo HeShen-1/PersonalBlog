@@ -19,8 +19,6 @@ export default function ParticlesPage() {
 
         const container = containerRef.current // 保存 ref 到局部变量
 
-        console.log('初始化 Three.js 场景...')
-
         // 创建场景
         const scene = new THREE.Scene()
         scene.background = new THREE.Color(0x160016)
@@ -39,8 +37,6 @@ export default function ParticlesPage() {
         renderer.setSize(window.innerWidth, window.innerHeight)
         renderer.setPixelRatio(window.devicePixelRatio)
         container.appendChild(renderer.domElement)
-        
-        console.log('渲染器已添加到容器')
 
         // 创建控制器
         const controls = new OrbitControls(camera, renderer.domElement)
@@ -144,34 +140,23 @@ export default function ParticlesPage() {
             depthTest: false,
             blending: THREE.AdditiveBlending
         })
-        
-        console.log('ShaderMaterial 创建成功')
 
         // 创建点云
         const p = new THREE.Points(g, m)
         p.rotation.order = 'ZYX'
         p.rotation.z = 0.2
         scene.add(p)
-        
-        console.log('点云已创建，粒子数量:', pts.length)
 
         // 时钟
         const clock = new THREE.Clock()
 
         // 渲染循环 - 使用 setAnimationLoop
-        let frameCount = 0
         renderer.setAnimationLoop(() => {
             controls.update()
             const t = clock.getElapsedTime() * 0.5
             gu.time.value = t * Math.PI
             p.rotation.y = t * 0.05
             renderer.render(scene, camera)
-            
-            // 只在前几帧打印日志
-            if (frameCount < 3) {
-                console.log('渲染帧:', frameCount, '时间:', t)
-                frameCount++
-            }
         })
 
         // 窗口大小调整

@@ -22,10 +22,16 @@ export default function SortingPage() {
     const [isSorting, setIsSorting] = useState(false)
     // 是否暂停
     const [isPaused, setIsPaused] = useState(false)
+    // 排序是否完成
+    const [isCompleted, setIsCompleted] = useState(false)
     // 排序速度（ms）
     const [speed, setSpeed] = useState(50)
     // 选中的算法
-    const [algorithm, setAlgorithm] = useState<'bubble' | 'quick' | 'merge' | 'insertion'>('bubble')
+    const [algorithm, setAlgorithm] = useState<'bubble' | 'quick' | 'merge' | 'insertion' | 'selection' | 'heap' | 'radix' | 'shell'>('bubble')
+    // 数组大小输入值
+    const [arraySizeInput, setArraySizeInput] = useState('50')
+    // 速度输入值
+    const [speedInput, setSpeedInput] = useState('50')
     
     const pauseRef = useRef(false)
     const sortingRef = useRef(false)
@@ -40,6 +46,7 @@ export default function SortingPage() {
         setSorted([])
         setIsSorting(false)
         setIsPaused(false)
+        setIsCompleted(false)
         pauseRef.current = false
         sortingRef.current = false
     }
@@ -47,6 +54,7 @@ export default function SortingPage() {
     // 初始化数组
     useEffect(() => {
         generateArray()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [arraySize])
 
     // 延迟函数
@@ -89,6 +97,7 @@ export default function SortingPage() {
         setSorted(prev => [...prev, 0])
         setComparing([])
         setIsSorting(false)
+        setIsCompleted(true)
         sortingRef.current = false
     }
 
@@ -143,6 +152,7 @@ export default function SortingPage() {
         setSorted(Array.from({ length: arr.length }, (_, i) => i))
         setComparing([])
         setIsSorting(false)
+        setIsCompleted(true)
         sortingRef.current = false
     }
 
@@ -212,6 +222,7 @@ export default function SortingPage() {
         setSorted(Array.from({ length: arr.length }, (_, i) => i))
         setComparing([])
         setIsSorting(false)
+        setIsCompleted(true)
         sortingRef.current = false
     }
 
@@ -253,6 +264,232 @@ export default function SortingPage() {
         setSorted(Array.from({ length: arr.length }, (_, i) => i))
         setComparing([])
         setIsSorting(false)
+        setIsCompleted(true)
+        sortingRef.current = false
+    }
+
+    // 选择排序
+    const selectionSort = async () => {
+        const arr = [...array]
+        const n = arr.length
+        
+        for (let i = 0; i < n - 1; i++) {
+            if (!sortingRef.current) return
+            
+            let minIdx = i
+            
+            for (let j = i + 1; j < n; j++) {
+                if (!sortingRef.current) return
+                
+                setComparing([minIdx, j])
+                await sleep(speed)
+                
+                const minVal = arr[minIdx]
+                const currentVal = arr[j]
+                
+                if (minVal !== undefined && currentVal !== undefined && currentVal < minVal) {
+                    minIdx = j
+                }
+            }
+            
+            if (minIdx !== i) {
+                const temp = arr[i]
+                const minVal = arr[minIdx]
+                if (temp !== undefined && minVal !== undefined) {
+                    [arr[i], arr[minIdx]] = [minVal, temp]
+                    setArray([...arr])
+                }
+            }
+            
+            setSorted(prev => [...prev, i])
+        }
+        
+        setSorted(prev => [...prev, n - 1])
+        setComparing([])
+        setIsSorting(false)
+        setIsCompleted(true)
+        sortingRef.current = false
+    }
+
+    // 堆排序
+    const heapSort = async () => {
+        const arr = [...array]
+        const n = arr.length
+        
+        // 堆化函数
+        const heapify = async (size: number, rootIdx: number) => {
+            let largest = rootIdx
+            const left = 2 * rootIdx + 1
+            const right = 2 * rootIdx + 2
+            
+            if (left < size) {
+                const leftVal = arr[left]
+                const largestVal = arr[largest]
+                if (leftVal !== undefined && largestVal !== undefined && leftVal > largestVal) {
+                    largest = left
+                }
+            }
+            
+            if (right < size) {
+                const rightVal = arr[right]
+                const largestVal = arr[largest]
+                if (rightVal !== undefined && largestVal !== undefined && rightVal > largestVal) {
+                    largest = right
+                }
+            }
+            
+            if (largest !== rootIdx) {
+                if (!sortingRef.current) return
+                
+                setComparing([rootIdx, largest])
+                await sleep(speed)
+                
+                const temp = arr[rootIdx]
+                const largestVal = arr[largest]
+                if (temp !== undefined && largestVal !== undefined) {
+                    [arr[rootIdx], arr[largest]] = [largestVal, temp]
+                    setArray([...arr])
+                }
+                
+                await heapify(size, largest)
+            }
+        }
+        
+        // 构建最大堆
+        for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+            if (!sortingRef.current) return
+            await heapify(n, i)
+        }
+        
+        // 逐个提取元素
+        for (let i = n - 1; i > 0; i--) {
+            if (!sortingRef.current) return
+            
+            setComparing([0, i])
+            await sleep(speed)
+            
+            const temp = arr[0]
+            const lastVal = arr[i]
+            if (temp !== undefined && lastVal !== undefined) {
+                [arr[0], arr[i]] = [lastVal, temp]
+                setArray([...arr])
+            }
+            
+            setSorted(prev => [...prev, i])
+            await heapify(i, 0)
+        }
+        
+        setSorted(prev => [...prev, 0])
+        setComparing([])
+        setIsSorting(false)
+        setIsCompleted(true)
+        sortingRef.current = false
+    }
+
+    // 基数排序
+    const radixSort = async () => {
+        const arr = [...array]
+        const n = arr.length
+        
+        // 获取最大值
+        const max = Math.max(...arr)
+        
+        // 按位排序
+        for (let exp = 1; Math.floor(max / exp) > 0; exp *= 10) {
+            if (!sortingRef.current) return
+            
+            const output = new Array(n).fill(0)
+            const count = new Array(10).fill(0)
+            
+            // 统计每个桶的元素个数
+            for (let i = 0; i < n; i++) {
+                const val = arr[i]
+                if (val !== undefined) {
+                    const digit = Math.floor(val / exp) % 10
+                    count[digit]++
+                }
+            }
+            
+            // 累加计数
+            for (let i = 1; i < 10; i++) {
+                count[i] += count[i - 1]
+            }
+            
+            // 构建输出数组
+            for (let i = n - 1; i >= 0; i--) {
+                if (!sortingRef.current) return
+                
+                const val = arr[i]
+                if (val !== undefined) {
+                    const digit = Math.floor(val / exp) % 10
+                    const pos = count[digit] - 1
+                    output[pos] = val
+                    count[digit]--
+                    
+                    setComparing([i])
+                    await sleep(speed)
+                }
+            }
+            
+            // 复制回原数组
+            for (let i = 0; i < n; i++) {
+                arr[i] = output[i]
+                setArray([...arr])
+                await sleep(speed / 2)
+            }
+        }
+        
+        setSorted(Array.from({ length: arr.length }, (_, i) => i))
+        setComparing([])
+        setIsSorting(false)
+        setIsCompleted(true)
+        sortingRef.current = false
+    }
+
+    // 希尔排序
+    const shellSort = async () => {
+        const arr = [...array]
+        const n = arr.length
+        
+        // 初始间隔为数组长度的一半，每次减半
+        for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
+            if (!sortingRef.current) return
+            
+            // 对每个间隔进行插入排序
+            for (let i = gap; i < n; i++) {
+                if (!sortingRef.current) return
+                
+                const temp = arr[i]
+                if (temp === undefined) continue
+                
+                let j = i
+                
+                setComparing([j])
+                await sleep(speed)
+                
+                while (j >= gap) {
+                    const gapVal = arr[j - gap]
+                    if (gapVal === undefined || gapVal <= temp) break
+                    
+                    if (!sortingRef.current) return
+                    
+                    setComparing([j, j - gap])
+                    await sleep(speed)
+                    
+                    arr[j] = gapVal
+                    setArray([...arr])
+                    j -= gap
+                }
+                
+                arr[j] = temp
+                setArray([...arr])
+            }
+        }
+        
+        setSorted(Array.from({ length: arr.length }, (_, i) => i))
+        setComparing([])
+        setIsSorting(false)
+        setIsCompleted(true)
         sortingRef.current = false
     }
 
@@ -283,6 +520,18 @@ export default function SortingPage() {
             case 'insertion':
                 insertionSort()
                 break
+            case 'selection':
+                selectionSort()
+                break
+            case 'heap':
+                heapSort()
+                break
+            case 'radix':
+                radixSort()
+                break
+            case 'shell':
+                shellSort()
+                break
         }
     }
 
@@ -292,6 +541,7 @@ export default function SortingPage() {
         pauseRef.current = false
         setIsSorting(false)
         setIsPaused(false)
+        setIsCompleted(true)
         setComparing([])
     }
 
@@ -320,6 +570,30 @@ export default function SortingPage() {
             time: 'O(n²)',
             space: 'O(1)',
             description: '构建有序序列，将未排序元素插入到已排序序列中'
+        },
+        selection: {
+            name: '选择排序',
+            time: 'O(n²)',
+            space: 'O(1)',
+            description: '每次选择未排序部分的最小元素放到已排序部分末尾'
+        },
+        heap: {
+            name: '堆排序',
+            time: 'O(n log n)',
+            space: 'O(1)',
+            description: '构建最大堆，逐个提取堆顶元素完成排序'
+        },
+        radix: {
+            name: '基数排序',
+            time: 'O(d·n)',
+            space: 'O(n+k)',
+            description: '按位数进行排序，从低位到高位依次排序'
+        },
+        shell: {
+            name: '希尔排序',
+            time: 'O(n log n)',
+            space: 'O(1)',
+            description: '改进的插入排序，通过间隔序列进行多次插入排序'
         }
     }
 
@@ -382,11 +656,11 @@ export default function SortingPage() {
                                             : 'border-gray-700 bg-gray-800/50 hover:border-gray-600'
                                     } ${isSorting ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
-                                    <div className="text-white font-semibold mb-1">
+                                    <div className="text-white font-semibold mb-1 text-sm">
                                         {algorithmInfo[algo].name}
                                     </div>
                                     <div className="text-xs text-gray-400">
-                                        时间: {algorithmInfo[algo].time}
+                                        {algorithmInfo[algo].time}
                                     </div>
                                 </button>
                             ))}
@@ -400,7 +674,8 @@ export default function SortingPage() {
                     <div className="flex flex-wrap gap-3 mb-6">
                         <button
                             onClick={startSort}
-                            className="flex items-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-colors"
+                            disabled={isCompleted}
+                            className="flex items-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isSorting ? (
                                 isPaused ? (
@@ -447,15 +722,40 @@ export default function SortingPage() {
                             <label className="block text-sm font-medium text-gray-300 mb-2">
                                 数组大小: {arraySize}
                             </label>
-                            <input
-                                type="range"
-                                min="10"
-                                max="100"
-                                value={arraySize}
-                                onChange={(e) => !isSorting && setArraySize(Number(e.target.value))}
-                                disabled={isSorting}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-green-500"
-                            />
+                            <div className="flex gap-3 items-center">
+                                <input
+                                    type="range"
+                                    min="10"
+                                    max="200"
+                                    value={arraySize}
+                                    onChange={(e) => {
+                                        if (!isSorting && !isCompleted) {
+                                            const value = Number(e.target.value)
+                                            setArraySize(value)
+                                            setArraySizeInput(String(value))
+                                        }
+                                    }}
+                                    disabled={isSorting || isCompleted}
+                                    className="flex-1 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-green-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                                />
+                                <input
+                                    type="number"
+                                    min="10"
+                                    max="200"
+                                    value={arraySizeInput}
+                                    onChange={(e) => {
+                                        if (!isSorting && !isCompleted) {
+                                            setArraySizeInput(e.target.value)
+                                            const value = Number(e.target.value)
+                                            if (value >= 10 && value <= 200) {
+                                                setArraySize(value)
+                                            }
+                                        }
+                                    }}
+                                    disabled={isSorting || isCompleted}
+                                    className="w-20 px-3 py-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-green-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                                />
+                            </div>
                         </div>
 
                         {/* 排序速度 */}
@@ -464,14 +764,40 @@ export default function SortingPage() {
                                 <Zap className="w-4 h-4" />
                                 速度: {speed}ms
                             </label>
-                            <input
-                                type="range"
-                                min="1"
-                                max="200"
-                                value={speed}
-                                onChange={(e) => setSpeed(Number(e.target.value))}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-green-500"
-                            />
+                            <div className="flex gap-3 items-center">
+                                <input
+                                    type="range"
+                                    min="1"
+                                    max="200"
+                                    value={speed}
+                                    onChange={(e) => {
+                                        if (!isSorting && !isCompleted) {
+                                            const value = Number(e.target.value)
+                                            setSpeed(value)
+                                            setSpeedInput(String(value))
+                                        }
+                                    }}
+                                    disabled={isSorting || isCompleted}
+                                    className="flex-1 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-green-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                                />
+                                <input
+                                    type="number"
+                                    min="1"
+                                    max="200"
+                                    value={speedInput}
+                                    onChange={(e) => {
+                                        if (!isSorting && !isCompleted) {
+                                            setSpeedInput(e.target.value)
+                                            const value = Number(e.target.value)
+                                            if (value >= 1 && value <= 200) {
+                                                setSpeed(value)
+                                            }
+                                        }
+                                    }}
+                                    disabled={isSorting || isCompleted}
+                                    className="w-20 px-3 py-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-green-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                                />
+                            </div>
                         </div>
                     </div>
                 </motion.div>
@@ -485,7 +811,7 @@ export default function SortingPage() {
                     transition={{ delay: 0.2 }}
                     className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700"
                 >
-                    <div className="flex items-end justify-center gap-1 h-96">
+                    <div className="flex items-end justify-center h-96" style={{ gap: arraySize > 150 ? '0px' : '1px' }}>
                         {array.map((value, idx) => (
                             <div
                                 key={idx}
@@ -497,7 +823,7 @@ export default function SortingPage() {
                                         : comparing.includes(idx)
                                         ? '#ef4444'
                                         : '#3b82f6',
-                                    minWidth: '2px'
+                                    minWidth: '1px'
                                 }}
                             />
                         ))}

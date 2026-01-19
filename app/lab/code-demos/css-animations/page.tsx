@@ -12,8 +12,6 @@ import Link from 'next/link'
 export default function CSSAnimationsPage() {
     // 选中的动画
     const [selectedAnimation, setSelectedAnimation] = useState<string>('bounce')
-    // 是否显示代码
-    const [showCode, setShowCode] = useState(false)
     // 是否正在播放
     const [isPlaying, setIsPlaying] = useState(true)
 
@@ -266,8 +264,8 @@ export default function CSSAnimationsPage() {
         }
     ]
 
-    // 获取当前选中的动画
-    const currentAnimation = animations.find(a => a.id === selectedAnimation) || animations[0]
+    // 获取当前选中的动画，如果未找到则使用第一个动画
+    const currentAnimation = animations.find(a => a.id === selectedAnimation) || animations[0]!
 
     // 重新播放动画
     const replayAnimation = () => {

@@ -198,6 +198,7 @@ export default function CodeDemosPage() {
             
             return matchesSearch && matchesCategory && matchesDifficulty
         })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchQuery, selectedCategory, selectedDifficulty])
 
     const difficultyColors: Record<string, string> = {
