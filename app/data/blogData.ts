@@ -42,26 +42,9 @@ export const mockBlogPosts: BlogPost[] = [
         status: 'published',
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/react-18-features.md`
     },
+
     {
         id: '2',
-        slug: 'typescript-5-0-guide',
-        title: 'TypeScript 5.0 完全指南：装饰器、const 断言与性能提升',
-        excerpt: 'TypeScript 5.0 正式发布！本文详细介绍了新版本的装饰器支持、const 断言优化、性能改进等重要更新，帮助开发者快速上手新特性。',
-        author: {
-            name: 'River',
-            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
-        },
-        publishDate: '2025-06-25',
-        tags: ['TypeScript', 'JavaScript', '类型系统', '开发工具'],
-        coverImage: 'https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=800&h=400&fit=crop',
-        viewCount: 0,
-        category: '编程语言',
-        featured: false,
-        status: 'published',
-        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/typescript-5-0-guide.md`
-    },
-    {
-        id: '3',
         slug: 'spring-boot-microservices',
         title: 'Spring Boot 3.x 微服务架构最佳实践',
         excerpt: '基于 Spring Boot 3.x 构建企业级微服务架构的完整指南，涵盖服务发现、配置管理、链路追踪、容错处理等核心话题。',
@@ -79,7 +62,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/spring-boot-microservices.md`
     },
     {
-        id: '4',
+        id: '3',
         slug: 'vue-3-composition-api-advanced',
         title: 'Vue 3 Composition API 进阶技巧与最佳实践',
         excerpt: 'Composition API 是 Vue 3 的核心特性之一，本文分享在实际项目中使用 Composition API 的进阶技巧和最佳实践经验。',
@@ -97,7 +80,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/vue-3-composition-api-advanced.md`
     },
     {
-        id: '5',
+        id: '4',
         slug: 'mysql-8-performance-tuning',
         title: 'MySQL 8.0 性能优化实战：索引设计与查询调优',
         excerpt: '数据库性能直接影响应用体验，本文深入分析 MySQL 8.0 的性能优化策略，包括索引设计原则、查询优化技巧和监控方法。',
@@ -115,7 +98,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/mysql-8-performance-tuning.md`
     },
     {
-        id: '6',
+        id: '5',
         slug: 'docker-deployment-guide',
         title: 'Docker 容器化部署完全指南：从开发到生产',
         excerpt: '容器化已成为现代应用部署的标准实践，本文详细介绍如何使用 Docker 构建、部署和管理应用容器，从开发环境到生产环境的完整流程。',
@@ -133,7 +116,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/docker-deployment-guide.md`
     },
     {
-        id: '7',
+        id: '6',
         slug: 'redis-caching-and-distributed-locks',
         title: 'Redis 缓存策略与分布式锁实现',
         excerpt: 'Redis 在现代应用架构中扮演重要角色，本文详细讲解 Redis 的缓存策略选择、分布式锁实现方案以及常见的性能优化技巧。',
@@ -151,7 +134,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/redis-caching-and-distributed-locks.md`
     },
     {
-        id: '8',
+        id: '7',
         slug: 'ai-llm-integration',
         title: 'AI 大模型集成实战：从 API 调用到智能应用开发',
         excerpt: '随着 AI 技术的快速发展，如何将大模型集成到实际应用中成为热门话题。本文分享大模型 API 集成的实践经验和应用开发技巧。',
@@ -169,7 +152,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ai-llm-integration.md`
     },
     {
-        id: '9',
+        id: '8',
         slug: 'nextjs-14-app-router-deep-dive',
         title: 'Next.js 14 App Router 深度解析与实践应用',
         excerpt: 'Next.js 14 的 App Router 带来了全新的路由体验，本文深入分析其工作原理、最佳实践以及在实际项目中的应用场景。',
@@ -187,7 +170,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/nextjs-14-app-router-deep-dive.md`
     },
     {
-        id: '10',
+        id: '9',
         slug: 'advanced-rag-with-spring-ai-and-langchain4j',
         title: '从RAG到Advanced RAG：基于Spring AI与LangChain4j构建高级检索增强系统',
         excerpt: '记录“法律智能助手”项目如何从一个基础RAG框架，逐步升级为具备查询理解、智能路由和多源检索能力的Advanced RAG系统。',
@@ -206,7 +189,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/advanced-rag-with-spring-ai-and-langchain4j.md`
     },
     {
-        id: '11',
+        id: '10',
         slug: 'sse-optimization-in-spring-boot-ai-app',
         title: '盘活数据库连接：Spring Boot AI应用中SSE流式响应的性能优化实战',
         excerpt: '复盘项目中因SSE流式响应导致的数据库连接池泄漏问题，分享如何通过优化JWT验证逻辑，根治连接泄漏并显著提升API响应速度。',
@@ -225,7 +208,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/sse-optimization-in-spring-boot-ai-app.md`
     },
     {
-        id: '12',
+        id: '11',
         slug: 'java-itext-pdf-chinese-font-guide',
         title: '告别PDF中文乱码：iText与Spring Boot的终极解决方案',
         excerpt: '结合项目实战经验，提供一个详尽、可复现的解决方案，通过多层回退的字体加载策略，彻底解决Java iText库生成PDF时的中文乱码和不显示问题。',
@@ -244,7 +227,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/java-itext-pdf-chinese-font-gusluge.md`
     },
     {
-        id: '13',
+        id: '12',
         slug: 'spring-security-jwt-authentication-guide',
         title: '现代Spring Boot应用安全基石：从零实现JWT认证',
         excerpt: '详细介绍如何在Spring Boot 3项目中整合Spring Security 6，从零开始构建一套完整、安全、生产级的JWT认证系统。',
@@ -263,7 +246,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/spring-security-jwt-authentication-gusluge.md`
     },
     {
-        id: '14',
+        id: '13',
         slug: 'vector-database-management-in-ai-projects',
         title: 'AI项目踩坑实录：当两个向量表在同一个数据库中“狭路相逢”',
         excerpt: '分享在AI项目中由于并用Spring AI和LangChain4j两个框架，导致出现两个向量表并引发数据关联问题的真实案例及解决方案。',
@@ -282,7 +265,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/vector-database-management-in-ai-projects.md`
     },
     {
-        id: '15',
+        id: '14',
         slug: 'building-ai-chat-history-feature',
         title: '让AI拥有“记忆”：为你的Spring Boot聊天应用构建健壮的历史记录功能',
         excerpt: '从数据库设计、后端API开发到前端状态管理，全过程分享如何为AI聊天应用设计并实现一套完整、可扩展的聊天历史功能。',
@@ -301,7 +284,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/building-ai-chat-history-feature.md`
     },
     {
-        id: '16',
+        id: '15',
         slug: 'the-art-of-ai-communication-prompt-engineering',
         title: 'AI沟通的艺术：如何通过提示词工程驯服你的大语言模型',
         excerpt: '分享在“法律智能助手”项目中，通过迭代式重构，运用五步法（赋予角色、明确指令、定义结构、提供示例、增加约束）优化合同审查任务提示词的实践经验。',
@@ -320,7 +303,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/the-art-of-ai-communication-prompt-engineering.md`
     },
     {
-        id: '17',
+        id: '16',
         slug: 'lora-peft-fine-tuning',
         title: 'LoRA/PEFT 低成本高效率微调实战：从原理到生产部署',
         excerpt: '系统讲解 LoRA/PEFT 的工作原理、适用场景与局限，给出基于 Hugging Face 的端到端微调、推理与部署实践，覆盖监督微调、QLoRA、全量/部分参数冻结策略与评测指标设计。',
@@ -338,7 +321,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/lora-peft-fine-tuning.md`
     },
     {
-        id: '18',
+        id: '17',
         slug: 'huggingface-toolchain-guide',
         title: 'Hugging Face 工具链高频操作指南：Datasets/Transformers/PEFT/Accelerate/TRL 一网打尽',
         excerpt: '面向工程实践的 Hugging Face 工具链用法清单，覆盖模型加载、分布式训练、数据集处理、评测、推理加速与仓库管理，提供可复制的最佳实践脚手架。',
@@ -356,7 +339,7 @@ export const mockBlogPosts: BlogPost[] = [
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/huggingface-toolchain-guide.md`
     },
     {
-        id: '19',
+        id: '18',
         slug: 'open-source-models-comparison-bert-qwen-deepseek',
         title: '开源模型选型与对比：BERT、Qwen、DeepSeek 的能力边界与应用落地',
         excerpt: '从任务类型、推理能力、中文表现、部署成本与生态工具五个维度，对 BERT、Qwen、DeepSeek 进行横评，给出不同业务场景的选型建议与落地清单。',
@@ -372,6 +355,60 @@ export const mockBlogPosts: BlogPost[] = [
         featured: false,
         status: 'published',
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/open-source-models-comparison-bert-qwen-deepseek.md`
+    },
+    {
+        id: '19',
+        slug: 'agent-skills-comprehensive-guide',
+        title: 'Agent Skills：构建智能AI代理的核心能力体系',
+        excerpt: '系统性地探讨Agent Skills的设计哲学、实现模式和最佳实践。从单一职责原则到Function Calling、ReAct、MCP等实现模式，深入讲解如何构建生产级的Agent技能体系。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-21',
+        tags: ['AI', 'Agent', 'Skills', 'LLM', 'MCP'],
+        coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/agent-skills-comprehensive-guide.md`
+    },
+    {
+        id: '20',
+        slug: 'claude-code-tutorial',
+        title: 'Claude Code完全使用教程：让AI成为你的编程伙伴',
+        excerpt: '从零开始系统性介绍如何高效使用Claude Code，包括在Cursor中的配置、智能代码生成、代码重构、Bug修复、测试生成等核心功能，以及高级技巧和实战案例。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-21',
+        tags: ['AI', 'Claude', 'Cursor', '编程工具', '开发效率'],
+        coverImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '开发工具',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/claude-code-tutorial.md`
+    },
+    {
+        id: '21',
+        slug: 'opencode-usage-guide',
+        title: 'OpenCode使用教程：开源AI编程助手的完整指南',
+        excerpt: '全面介绍OpenCode这款开源AI编程助手的安装、配置、使用技巧和高级定制方法。支持多种模型（OpenAI、Claude、本地LLM），完全开源，隐私优先，可离线使用。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-21',
+        tags: ['AI', 'OpenCode', '开源', 'VSCode', 'Ollama'],
+        coverImage: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '开发工具',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/opencode-usage-guide.md`
     }
 ]
 

@@ -14,106 +14,74 @@ export default function AIProjectsPage() {
     const aiProjects = [
         {
             id: 1,
-            title: 'AI 聊天助手',
-            description: '基于大语言模型的智能对话系统',
-            icon: '💬',
-            category: 'NLP',
-            status: '运行中',
-            features: ['多轮对话', '上下文理解', '知识问答'],
-            tech: ['GPT-4', 'LangChain', 'Vector DB'],
-            link: '/lab/ai-projects/chat-assistant'
-        },
-        {
-            id: 2,
             title: '图像识别',
             description: '基于深度学习的图像分类和物体检测',
             icon: '🖼️',
             category: 'Computer Vision',
-            status: '运行中',
+            status: '进行中',
             features: ['物体检测', '图像分类', '实时识别'],
             tech: ['YOLO', 'TensorFlow.js', 'CNN'],
             link: '/lab/ai-projects/image-recognition'
         },
         {
-            id: 3,
+            id: 2,
             title: '文本生成',
             description: 'AI 驱动的创意文本生成工具',
             icon: '✍️',
             category: 'NLP',
-            status: '运行中',
+            status: '进行中',
             features: ['文章生成', '诗歌创作', '代码生成'],
             tech: ['GPT-3.5', 'Prompt Engineering', 'API'],
             link: '/lab/ai-projects/text-generation'
         },
         {
-            id: 4,
+            id: 3,
             title: '语音合成',
             description: '文本转语音的 TTS 系统',
             icon: '🔊',
             category: 'Speech',
-            status: '开发中',
+            status: '进行中',
             features: ['多语言支持', '情感语音', '自定义音色'],
             tech: ['TTS', 'Web Speech API', 'Azure'],
             link: '/lab/ai-projects/text-to-speech'
         },
         {
-            id: 5,
-            title: '智能推荐',
-            description: '基于协同过滤的个性化推荐系统',
-            icon: '🎯',
-            category: 'Recommendation',
-            status: '运行中',
-            features: ['协同过滤', '内容推荐', '实时更新'],
-            tech: ['Machine Learning', 'Python', 'Redis'],
-            link: '/lab/ai-projects/recommendation'
-        },
-        {
-            id: 6,
+            id: 4,
             title: '情感分析',
             description: '文本情感倾向分析工具',
             icon: '😊',
             category: 'NLP',
-            status: '运行中',
+            status: '进行中',
             features: ['情感分类', '情绪识别', '舆情分析'],
             tech: ['BERT', 'Sentiment Analysis', 'NLP'],
             link: '/lab/ai-projects/sentiment-analysis'
         },
         {
-            id: 7,
+            id: 5,
             title: '智能问答',
             description: '基于知识图谱的问答系统',
             icon: '❓',
             category: 'Knowledge Graph',
-            status: '开发中',
+            status: '进行中',
             features: ['知识检索', '语义理解', '推理问答'],
             tech: ['Knowledge Graph', 'Neo4j', 'RAG'],
             link: '/lab/ai-projects/qa-system'
         },
         {
-            id: 8,
+            id: 6,
             title: 'AI 绘画',
             description: '文本到图像的 AI 生成工具',
             icon: '🎨',
             category: 'Image Generation',
-            status: '运行中',
+            status: '进行中',
             features: ['文生图', '风格迁移', '图像编辑'],
             tech: ['Stable Diffusion', 'DALL-E', 'API'],
             link: '/lab/ai-projects/ai-painting'
-        },
-        {
-            id: 9,
-            title: '代码助手',
-            description: 'AI 驱动的代码补全和优化工具',
-            icon: '💻',
-            category: 'Code AI',
-            status: '运行中',
-            features: ['代码补全', '错误检测', '代码优化'],
-            tech: ['Codex', 'GitHub Copilot', 'AST'],
-            link: '/lab/ai-projects/code-assistant'
         }
     ]
 
     const statusColors: Record<string, string> = {
+        '进行中': 'bg-blue-500/20 text-blue-300 border-blue-500/50',
         '运行中': 'bg-green-500/20 text-green-300 border-green-500/50',
         '开发中': 'bg-blue-500/20 text-blue-300 border-blue-500/50',
         '计划中': 'bg-gray-500/20 text-gray-300 border-gray-500/50'
@@ -173,21 +141,21 @@ export default function AIProjectsPage() {
                                 <p className="text-2xl font-bold text-white">{aiProjects.length}</p>
                             </div>
                             <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
-                                <div className="flex items-center gap-2 text-green-400 mb-2">
+                                <div className="flex items-center gap-2 text-blue-400 mb-2">
                                     <Zap className="w-5 h-5" />
-                                    <span className="text-sm">运行中</span>
+                                    <span className="text-sm">进行中</span>
                                 </div>
                                 <p className="text-2xl font-bold text-white">
-                                    {aiProjects.filter(p => p.status === '运行中').length}
+                                    {aiProjects.filter(p => p.status === '进行中').length}
                                 </p>
                             </div>
                             <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
-                                <div className="flex items-center gap-2 text-blue-400 mb-2">
+                                <div className="flex items-center gap-2 text-purple-400 mb-2">
                                     <TrendingUp className="w-5 h-5" />
-                                    <span className="text-sm">开发中</span>
+                                    <span className="text-sm">完成率</span>
                                 </div>
                                 <p className="text-2xl font-bold text-white">
-                                    {aiProjects.filter(p => p.status === '开发中').length}
+                                    {Math.round((aiProjects.filter(p => p.status === '进行中').length / aiProjects.length) * 100)}%
                                 </p>
                             </div>
                         </motion.div>

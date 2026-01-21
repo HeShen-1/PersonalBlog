@@ -19,7 +19,9 @@ export default function CreativeToolsPage() {
             icon: '🎨',
             category: '设计',
             features: ['取色器', '调色板', '渐变生成'],
-            link: '/lab/creative-tools/color-picker'
+            link: '/lab/creative-tools/color-picker',
+            bgGradient: 'from-pink-500/20 to-rose-500/20',
+            hoverBorder: 'hover:border-pink-500'
         },
         {
             id: 2,
@@ -28,7 +30,9 @@ export default function CreativeToolsPage() {
             icon: '📋',
             category: '开发',
             features: ['格式化', '压缩', '验证'],
-            link: '/lab/creative-tools/json-formatter'
+            link: '/lab/creative-tools/json-formatter',
+            bgGradient: 'from-emerald-500/20 to-teal-500/20',
+            hoverBorder: 'hover:border-emerald-500'
         },
         {
             id: 3,
@@ -37,69 +41,62 @@ export default function CreativeToolsPage() {
             icon: '🖼️',
             category: '图像',
             features: ['批量压缩', '格式转换', '尺寸调整'],
-            link: '/lab/creative-tools/image-compressor'
+            link: '/lab/creative-tools/image-compressor',
+            bgGradient: 'from-blue-500/20 to-cyan-500/20',
+            hoverBorder: 'hover:border-blue-500'
         },
         {
             id: 4,
-            title: 'Markdown 编辑器',
-            description: '实时预览的Markdown编辑器',
-            icon: '📝',
-            category: '写作',
-            features: ['实时预览', '语法高亮', '导出HTML'],
-            link: '/lab/creative-tools/markdown-editor'
-        },
-        {
-            id: 5,
             title: '二维码生成器',
             description: '快速生成自定义二维码',
             icon: '📱',
             category: '工具',
             features: ['自定义样式', '添加Logo', '批量生成'],
-            link: '/lab/creative-tools/qrcode-generator'
+            link: '/lab/creative-tools/qrcode-generator',
+            bgGradient: 'from-purple-500/20 to-indigo-500/20',
+            hoverBorder: 'hover:border-purple-500'
         },
         {
-            id: 6,
+            id: 5,
             title: 'CSS 渐变生成器',
             description: '可视化CSS渐变代码生成',
             icon: '🌈',
             category: '设计',
             features: ['线性渐变', '径向渐变', '代码复制'],
-            link: '/lab/creative-tools/gradient-generator'
+            link: '/lab/creative-tools/gradient-generator',
+            bgGradient: 'from-orange-500/20 to-amber-500/20',
+            hoverBorder: 'hover:border-orange-500'
         },
         {
-            id: 7,
-            title: '文本差异对比',
-            description: '对比两段文本的差异',
-            icon: '🔍',
-            category: '开发',
-            features: ['高亮差异', '并排对比', '导出报告'],
-            link: '/lab/creative-tools/text-diff'
-        },
-        {
-            id: 8,
+            id: 6,
             title: '时间戳转换',
             description: '时间戳与日期时间互转工具',
             icon: '⏰',
             category: '工具',
             features: ['多时区', '批量转换', '格式自定义'],
-            link: '/lab/creative-tools/timestamp-converter'
+            link: '/lab/creative-tools/timestamp-converter',
+            bgGradient: 'from-violet-500/20 to-fuchsia-500/20',
+            hoverBorder: 'hover:border-violet-500'
         },
         {
-            id: 9,
+            id: 7,
             title: 'Base64 编解码',
             description: '文本和图片的Base64编解码',
             icon: '🔐',
             category: '开发',
             features: ['文本编码', '图片编码', '批量处理'],
-            link: '/lab/creative-tools/base64'
+            link: '/lab/creative-tools/base64',
+            bgGradient: 'from-lime-500/20 to-green-500/20',
+            hoverBorder: 'hover:border-lime-500'
         }
     ]
 
     return (
         <PageWrapper>
-            <div className="navbar-safe-area min-h-screen">
+            <div className="navbar-safe-area min-h-screen relative overflow-hidden">
+
                 {/* 返回按钮 */}
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
                     <Link href="/lab">
                         <motion.button
                             initial={{ opacity: 0, x: -20 }}
@@ -113,7 +110,7 @@ export default function CreativeToolsPage() {
                 </div>
 
                 {/* 页面标题 */}
-                <div className="relative overflow-hidden py-16">
+                <div className="relative py-16">
                     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -137,7 +134,7 @@ export default function CreativeToolsPage() {
                 </div>
 
                 {/* 工具列表 */}
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {tools.map((tool, index) => (
                             <motion.div
@@ -148,9 +145,9 @@ export default function CreativeToolsPage() {
                                 className="group"
                             >
                                 <Link href={tool.link}>
-                                    <div className="relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-700 hover:border-yellow-500 transition-all duration-300 hover:transform hover:scale-105">
+                                    <div className={`relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-700 ${tool.hoverBorder} transition-all duration-300 hover:transform hover:scale-105`}>
                                         {/* 工具图标 */}
-                                        <div className="relative h-32 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 flex items-center justify-center">
+                                        <div className={`relative h-32 bg-gradient-to-br ${tool.bgGradient} flex items-center justify-center`}>
                                             <span className="text-6xl">{tool.icon}</span>
                                             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                                 <Wand2 className="w-12 h-12 text-white" />
