@@ -1,8 +1,8 @@
-# React 18 新特性深度解析
+# React 18/19 新特性深度解析
 
 ## 前言
 
-React 18 是 React 团队多年研发的重要版本，带来了许多令人激动的新特性。本文将深入探讨 React 18 的核心特性，帮助开发者更好地理解和应用这些新功能。
+React 18 是 React 团队多年研发的重要版本，带来了许多令人激动的新特性。2024年，React 19 正式发布，带来了革命性的改进，包括全新的 React Compiler 和 use hook。本文将深入探讨 React 18 和 19 的核心特性，帮助开发者更好地理解和应用这些新功能。
 
 ## 并发渲染（Concurrent Rendering）
 
@@ -158,6 +158,192 @@ function SearchPage({ query }) {
 }
 ```
 
+## React 19 重大更新 (2024年发布)
+
+### 1. use() Hook - 真正的异步渲染
+
+```jsx
+import { use } from 'react';
+
+function Comments({ commentsPromise }) {
+  // 直接在组件中 await，无需 useEffect + 状态
+  const comments = use(commentsPromise);
+  
+  return (
+    <ul>
+      {comments.map(comment => (
+        <li key={comment.id}>{comment.text}</li>
+      ))}
+    </ul>
+  );
+}
+
+// 使用 Suspense 集成
+function Page() {
+  const commentsPromise = fetch('/api/comments').then(r => r.json());
+  
+  return (
+    <Suspense fallback={<Loading />}>
+      <Comments commentsPromise={commentsPromise} />
+    </Suspense>
+  );
+}
+```
+
+### 2. React Compiler - 自动优化
+
+React Compiler 自动处理 memoization，无需手动使用 `useMemo`、`useCallback`：
+
+```jsx
+// React 19: 编译器自动优化
+function ProductPage({ productId }) {
+  // 不再需要 useMemo!
+  const relatedProducts = getRelatedProducts(productId);
+  
+  // 不再需要 useCallback!
+  const handleAddToCart = () => {
+    addToCart(productId);
+  };
+  
+  return (
+    <div>
+      <ProductList products={relatedProducts} />
+      <button onClick={handleAddToCart}>Add to Cart</button>
+    </div>
+  );
+}
+
+// 仍然支持手动优化 (兼容)
+function ExpensiveComponent({ data }) {
+  const memoizedData = useMemo(() => processData(data), [data]);
+  const memoizedCallback = useCallback(() => handleAction(data), [data]);
+}
+```
+
+### 3. Actions 和 useFormStatus
+
+```jsx
+import { useFormStatus } from 'react-dom';
+
+// 获取表单提交状态
+function SubmitButton() {
+  const { pending, data, method, action } = useFormStatus();
+  
+  return (
+    <button type="submit" disabled={pending}>
+      {pending ? '提交中...' : '提交'}
+    </button>
+  );
+}
+
+// 表单中使用
+<form action={async formData => {
+  'use server';
+  await processFormData(formData);
+}}>
+  <input name="email" />
+  <SubmitButton />
+</form>
+```
+
+### 4. useOptimistic - 乐观更新
+
+```jsx
+import { useOptimistic } from 'react';
+
+function ChangeName({ currentName, onUpdateName }) {
+  const [optimisticName, setOptimisticName] = useOptimistic(
+    currentName,
+    (state, newName) => `My name is ${newName}`
+  );
+
+  const submitAction = async formData => {
+    const newName = formData.get('name');
+    setOptimisticName(newName); // 立即更新UI
+    const updatedName = await updateName(newName);
+    onUpdateName(updatedName);
+  };
+
+  return (
+    <form action={submitAction}>
+      <p>Your name is: {optimisticName}</p>
+      <input type="text" name="name" />
+    </form>
+  );
+}
+```
+
+### 5. 新的 Ref API
+
+```jsx
+// useRef 不再需要初始值
+import { useRef } from 'react';
+
+function VideoPlayer() {
+  // 不再需要 null 初始值
+  const videoRef = useRef(); // 类型为 HTMLVideoElement | undefined
+  
+  function handlePlay() {
+    videoRef.current?.play();
+  }
+  
+  return <video ref={videoRef} src="video.mp4" />;
+}
+
+// 回调 ref 更简洁
+<div ref={node => {
+  // 清理函数可选
+  if (node) {
+    node.style.opacity = '0.5';
+    return () => { /* cleanup */ };
+  }
+}} />
+```
+
+### 6. Asset Loading
+
+```jsx
+import { use, preload, preinit } from 'react';
+
+// 预加载资源
+function ImageGallery({ src }) {
+  preload(src, { as: 'image' });
+  return <img src={src} alt="" />;
+}
+
+// 预初始化脚本
+function Analytics() {
+  preinit('https://analytics.js', { as: 'script' });
+  return null;
+}
+```
+
+### 7. 更好的错误处理
+
+```jsx
+// 新的 error boundary API
+class ErrorBoundary extends React.Component {
+  state = { error: null };
+  
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  
+  componentDidUpdate(prevProps) {
+    if (this.state.error && prevProps.children !== this.props.children) {
+      this.setState({ error: null }); // 重置错误
+    }
+  }
+  
+  render() {
+    if (this.state.error) {
+      return <this.props.fallback error={this.state.error} />;
+    }
+    return this.props.children;
+  }
+}
+```
+
 ## 升级建议
 
 ### 升级步骤
@@ -189,18 +375,29 @@ root.render(<App />);
 
 ## 总结
 
-React 18 带来的新特性让我们能够构建更快、更流畅的用户界面：
+React 18 和 19 带来的新特性让我们能够构建更快、更流畅的用户界面：
+
+### React 18 特性
 
 - ✅ **并发渲染**：更好的用户体验
 - ✅ **自动批处理**：更少的重新渲染
 - ✅ **改进的 Suspense**：更好的加载状态处理
 - ✅ **新的 Hooks**：更强大的工具集
 
-这些特性共同使 React 应用变得更加高效和用户友好。建议开发者尽早升级到 React 18，享受这些改进带来的好处。
+### React 19 特性
+
+- ✅ **use() Hook**：真正的异步组件渲染
+- ✅ **React Compiler**：自动优化，无需手动 memoization
+- ✅ **Actions**：简化的表单处理
+- ✅ **useOptimistic**：乐观更新模式
+- ✅ **useFormStatus**：表单状态管理
+
+这些特性共同使 React 应用变得更加高效和用户友好。建议开发者尽早升级到 React 19，享受这些改进带来的好处。
 
 ## 参考资源
 
 - [React 18 官方文档](https://react.dev/blog/2022/03/29/react-v18)
+- [React 19 官方文档](https://react.dev/blog/2024/12/05/react-19)
 - [React 并发特性](https://react.dev/reference/react)
 - [升级指南](https://react.dev/blog/2022/03/08/react-18-upgrade-guide)
 

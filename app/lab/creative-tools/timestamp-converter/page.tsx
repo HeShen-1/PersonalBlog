@@ -70,6 +70,7 @@ export default function TimestampConverterPage() {
     // 初始化
     useEffect(() => {
         updateTimestamp(Date.now())
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     // 常用时间格式

@@ -54,7 +54,7 @@ export default function LabPage() {
             description: '探索新技术的实验性项目',
             icon: FlaskConical,
             color: 'from-red-500 to-rose-500',
-            items: 6, // 项目数量
+            items: 0, // 项目数量
             link: '/lab/experiments'
         },
         {
@@ -63,7 +63,7 @@ export default function LabPage() {
             description: '人工智能相关的创新应用',
             icon: Cpu,
             color: 'from-indigo-500 to-purple-500',
-            items: 9, // AI项目数量
+            items: 6, // AI项目数量
             link: '/lab/ai-projects'
         }
     ]

@@ -1,8 +1,8 @@
-# Redis 缓存策略与分布式锁实现
+# Redis 7.x 缓存策略与分布式锁实现
 
 ## 引言
 
-Redis 是一个高性能的内存键值数据库，在现代 Web 架构中扮演着至关重要的角色。它通常被用作缓存、消息队列、会话存储和分布式锁。本文将深入探讨 Redis 的核心应用场景：缓存策略和分布式锁的实现方案，并分析其优缺点和最佳实践。
+Redis 是一个高性能的内存键值数据库，在现代 Web 架构中扮演着至关重要的角色。Redis 7.x 版本带来了许多重要的新特性，包括 Hash 字段过期、BFLOAT16/FLOAT16 数据类型等 AI 相关优化。本文将深入探讨 Redis 7.x 的核心应用场景：缓存策略和分布式锁的实现方案，并分析其优缺点和最佳实践。
 
 ## 缓存策略
 
@@ -109,13 +109,74 @@ async function releaseLock(lockKey: string, requestId: string): Promise<boolean>
 
 对于 Java 应用，强烈推荐使用 Redisson 客户端。它提供了功能完善且经过生产验证的分布式锁实现，内置了锁续期（看门狗）机制，避免了锁因业务执行时间过长而过期的问题。
 
+### Redis 7.4 新特性
+
+Redis 7.4 引入了多项重要更新：
+
+#### 1. Hash 字段过期支持
+
+```typescript
+import Redis from 'ioredis';
+const redis = new Redis();
+
+// 设置 Hash 字段的过期时间
+await redis.hset('user:1001', { name: 'River', age: '25' });
+await redis.hexpire('user:1001', 3600, 'FIELDS', 'age'); // 1小时后age字段过期
+
+// 查看字段剩余 TTL
+const ttl = await redis.h ttl('user:1001', 'age');
+```
+
+#### 2. AI 工作负载优化 - BFLOAT16/FLOAT16
+
+```typescript
+// 存储向量嵌入时使用更高效的格式
+await redis.set('embedding:1', Buffer.from(vector), 'BFLOAT16');
+await redis.set('embedding:2', Buffer.from(vector), 'FLOAT16');
+
+// 优势：
+// - 内存使用减少50%
+// - 降低AI应用的延迟
+// - 向量搜索性能提升
+```
+
+#### 3. 时序数据插入过滤
+
+```typescript
+// 配置时序数据插入过滤器，忽略微小变化
+await redis.ts.add('sensor:temperature', '*', 25.5, {
+  RETENTION: 86400000, // 保留24小时
+  ENCODING: 'COMPRESSED',
+  DUPLICATE_POLICY: 'FILTER' // 过滤微小变化
+});
+```
+
+#### 4. 简化的二级索引
+
+```typescript
+// 使用新的 TAG 索引类型
+await redis.ft.create('idx:users', {
+  ON: 'HASH',
+  PREFIX: 'user:',
+  SCHEMA: {
+    name: 'TEXT',
+    status: 'TAG' // TAG 索引更高效
+  }
+});
+```
+
 ## 总结
 
--   **缓存**：
-    -   优先选择 **Cache-Aside** 模式，并采用 **删除缓存** 的策略保证数据一致性。
-    -   必须处理 **缓存穿透、击穿、雪崩** 这三大问题。
--   **分布式锁**：
-    -   基于 `SETNX` 和 **Lua 脚本** 是实现分布式锁的基础。
-    -   使用成熟的客户端库（如 **Redisson**）是更安全、更可靠的选择。
+- **缓存**：
+    - 优先选择 **Cache-Aside** 模式，并采用 **删除缓存** 的策略保证数据一致性。
+    - 必须处理 **缓存穿透、击穿、雪崩** 这三大问题。
+- **分布式锁**：
+    - 基于 `SETNX` 和 **Lua 脚本** 是实现分布式锁的基础。
+    - 使用成熟的客户端库（如 **Redisson**）是更安全、更可靠的选择。
+- **Redis 7.4 升级建议**：
+    - ✅ 利用 Hash 字段过期实现更精细的缓存控制
+    - ✅ 使用 BFLOAT16/FLOAT16 优化 AI 向量存储
+    - ✅ 配置时序数据过滤减少存储开销
+    - ✅ 采用 TAG 索引提升查询性能
 
 合理地利用 Redis 的缓存和分布式锁功能，可以极大地提升系统的性能和稳定性，是构建大规模分布式应用的必备技能。

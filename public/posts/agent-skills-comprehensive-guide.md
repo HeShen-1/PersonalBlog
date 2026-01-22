@@ -1,8 +1,8 @@
-# Agent Skills：构建智能AI代理的核心能力体系
+# Agent Skills：构建智能AI代理的核心能力体系 (2025版)
 
 ## 前言
 
-在AI Agent开发的浪潮中，我们常常被各种炫酷的Demo所吸引：能自动编写代码的Agent、能规划旅行的Agent、能分析数据的Agent……但当我们真正着手构建一个生产级的Agent时，却发现远比想象中复杂。一个真正有用的Agent，不仅需要强大的大语言模型作为"大脑"，更需要一套完整的"技能体系"（Skills）作为"手脚"。本文将系统性地探讨Agent Skills的设计哲学、实现模式和最佳实践。
+在AI Agent开发的浪潮中，我们常常被各种炫酷的Demo所吸引：能自动编写代码的Agent、能规划旅行的Agent、能分析数据的Agent……但当我们真正着手构建一个生产级的Agent时，却发现远比想象中复杂。一个真正有用的Agent，不仅需要强大的大语言模型作为"大脑"，更需要一套完整的"技能体系"（Skills）作为"手脚"。2025年，LangGraph 1.0 正式发布，MCP协议成为标准，Agent框架有了重大演进。本文将系统性地探讨Agent Skills的设计哲学、实现模式和最佳实践。
 
 ## 什么是Agent Skills？
 
@@ -122,19 +122,12 @@ class FileDeleteSkill(BaseSkill):
 
 ## Agent Skills的实现模式
 
-### 模式1：Function Calling（函数调用）
+### 模式1：Function Calling（函数调用） - 2025进化版
 
-这是OpenAI、Anthropic等主流LLM提供商推荐的标准模式。
+这是OpenAI、Anthropic等主流LLM提供商推荐的标准模式。2025年有了重大更新：
 
-**工作流程：**
-1. 将Skills定义为JSON Schema格式的函数描述
-2. LLM根据用户意图，决定调用哪个函数及参数
-3. 系统执行函数并将结果返回给LLM
-4. LLM基于结果生成最终回复
-
-**示例：OpenAI Function Calling**
 ```python
-# 1. 定义Skill的JSON Schema
+# 1. 定义Skill的JSON Schema (OpenAI GPT-5.2格式)
 tools = [
     {
         "type": "function",
@@ -157,121 +150,183 @@ tools = [
                 "required": ["location"]
             }
         }
+    },
+    # GPT-5内置工具
+    {
+        "type": "web_search"
+    },
+    {
+        "type": "code_interpreter"
     }
 ]
 
-# 2. 调用LLM
-response = client.chat.completions.create(
-    model="gpt-4",
-    messages=[{"role": "user", "content": "北京今天天气怎么样？"}],
+# 2. 调用LLM (支持o系列推理模型)
+response = await openai.chat.completions.create(
+    model="o3",  # 推理专用模型，会先"思考"再行动
+    messages=[{"role": "user", "content": "北京今天天气怎么样？分析一下是否适合户外运动"}],
     tools=tools,
     tool_choice="auto"
 )
 
-# 3. 检查是否需要调用函数
-if response.choices[0].message.tool_calls:
-    tool_call = response.choices[0].message.tool_calls[0]
-    function_name = tool_call.function.name
-    function_args = json.loads(tool_call.function.arguments)
-    
-    # 4. 执行实际的Skill
-    if function_name == "get_current_weather":
-        result = get_current_weather(**function_args)
+# o3 会自主决定使用哪些工具、思考多长时间
+```
+
+### 模式2：ReAct（Reasoning + Acting） - 2025增强版
+
+ReAct模式在2025年有了重大演进，特别是Plan-and-Execute模式：
+
+```python
+# Plan-and-Execute 模式 (2025标准)
+class PlanAndExecuteAgent:
+    async def execute(self, task: str):
+        # 1. 规划器制定计划
+        plan = await self.planner_agent.plan(task)
         
-    # 5. 将结果返回给LLM生成最终回复
-    final_response = client.chat.completions.create(
-        model="gpt-4",
-        messages=[
-            {"role": "user", "content": "北京今天天气怎么样？"},
-            response.choices[0].message,
-            {"role": "tool", "tool_call_id": tool_call.id, "content": str(result)}
-        ]
-    )
+        # 2. 执行器按步骤执行
+        results = []
+        for step in plan.steps:
+            result = await self.executor_agent.execute(step)
+            results.append(result)
+            
+            # 3. 评估器检查
+            if not self.evaluator_agent.evaluate(result):
+                # 重新规划或调整
+                plan = await self.planner_agent.adjust(plan, result)
+        
+        return results
+
+# 相比传统ReAct的优势：
+# - 更好的成本效率
+# - 更低的延迟
+# - 更可靠的执行
 ```
 
-### 模式2：ReAct（Reasoning + Acting）
+## 2025年Agent框架演进
 
-ReAct模式让Agent通过"思考-行动-观察"的循环来解决问题。
+### LangGraph 1.0 生产级实践
 
-**工作流程：**
-```
-用户问题 → [Thought: 我需要先查询数据库] 
-         → [Action: query_database(sql="SELECT * FROM users")] 
-         → [Observation: 返回了100条用户记录]
-         → [Thought: 现在我需要统计活跃用户]
-         → [Action: python_repl(code="len([u for u in users if u['active']])")]
-         → [Observation: 活跃用户有75个]
-         → [Answer: 数据库中有100个用户，其中75个是活跃用户]
-```
-
-**实现示例（使用LangChain）：**
 ```python
-from langchain.agents import create_react_agent, AgentExecutor
-from langchain.tools import Tool
-from langchain_openai import ChatOpenAI
+from langgraph.graph import StateGraph, END
+from typing import TypedDict, List
 
-# 定义Skills为Tools
-tools = [
-    Tool(
-        name="DatabaseQuery",
-        func=lambda query: execute_sql(query),
-        description="执行SQL查询，输入为SQL语句，返回查询结果"
-    ),
-    Tool(
-        name="PythonREPL",
-        func=lambda code: exec_python(code),
-        description="执行Python代码，用于数据处理和计算"
-    )
-]
+# 状态定义
+class AgentState(TypedDict):
+    messages: List[str]
+    task: str
+    result: str
+    errors: List[str]
 
-# 创建ReAct Agent
-llm = ChatOpenAI(model="gpt-4")
-agent = create_react_agent(llm, tools, prompt_template)
-agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
+# 节点函数
+def planner(state: AgentState) -> AgentState:
+    task = state["task"]
+    plan = llm.generate(f"为{task}制定计划")
+    return {"messages": [...state["messages"], f"计划: {plan}"]}
 
-# 执行
-result = agent_executor.invoke({"input": "数据库中有多少活跃用户？"})
+def executor(state: AgentState) -> AgentState:
+    # 执行计划
+    return {"result": "执行结果"}
+
+def evaluator(state: AgentState) -> AgentState:
+    # 评估结果
+    if state["result"] meets_requirements:
+        return {"messages": [...state["messages"], "评估: 通过"]}
+    return {"messages": [...state["messages"], "评估: 需要重试"]}
+
+# 构建图
+workflow = StateGraph(AgentState)
+workflow.add_node("planner", planner)
+workflow.add_node("executor", executor)
+workflow.add_node("evaluator", evaluator)
+
+workflow.set_entry_point("planner")
+workflow.add_edge("planner", "executor")
+workflow.add_edge("executor", "evaluator")
+workflow.add_conditional_edges(
+    "evaluator",
+    lambda state: "end" if is_success(state) else "executor"
+)
+
+app = workflow.compile()
 ```
 
-### 模式3：MCP（Model Context Protocol）
+### MCP (Model Context Protocol) 标准
 
-MCP是Anthropic提出的新标准，用于标准化Agent与外部工具的交互。
+MCP 已成为2025年AI Agent工具调用的标准协议：
 
-**核心概念：**
-- **Resources**：Agent可以读取的数据源（文件、数据库、API）
-- **Tools**：Agent可以调用的功能
-- **Prompts**：预定义的提示词模板
-
-**MCP Server示例：**
 ```python
-from mcp.server import Server, Tool
-from mcp.types import TextContent
+from mcp.server import Server
+from mcp.server.stdio import stdio_server
+from mcp.types import Tool, TextContent
 
-# 创建MCP Server
-server = Server("my-agent-skills")
+server = Server("agent-skills")
 
-# 注册Tool（Skill）
-@server.tool()
-async def search_database(query: str) -> TextContent:
-    """在数据库中搜索信息"""
-    results = await db.search(query)
-    return TextContent(
-        type="text",
-        text=json.dumps(results, ensure_ascii=False)
-    )
+@server.list_tools()
+async def list_tools() -> List[Tool]:
+    return [
+        Tool(
+            name="search_database",
+            description="在数据库中搜索信息",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "搜索查询"}
+                },
+                "required": ["query"]
+            }
+        ),
+        Tool(
+            name="call_api",
+            description="调用外部API",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "url": {"type": "string"},
+                    "method": {"type": "string", "enum": ["GET", "POST"]}
+                },
+                "required": ["url"]
+            }
+        )
+    ]
 
-@server.tool()
-async def send_notification(message: str, recipient: str) -> TextContent:
-    """发送通知消息"""
-    success = await notification_service.send(message, recipient)
-    return TextContent(
-        type="text",
-        text=f"通知{'发送成功' if success else '发送失败'}"
-    )
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> List[TextContent]:
+    if name == "search_database":
+        results = await db.search(arguments["query"])
+        return [TextContent(type="text", content=str(results))]
+    # ...
+```
 
-# 启动Server
-if __name__ == "__main__":
-    server.run()
+### 多Agent编排模式 (2025)
+
+```python
+# 计划-执行模式 (Plan-and-Execute)
+async def plan_and_execute(task: str):
+    # 1. 规划器生成计划
+    plan = await planner_agent.execute(f"为'{task}'制定详细计划")
+    
+    # 2. 执行器按步骤执行
+    results = []
+    for step in plan.steps:
+        result = await executor_agent.execute(step)
+        results.append(result)
+        
+        # 3. 评估器检查结果
+        if not evaluator_agent.evaluate(result):
+            # 重新规划或调整
+            plan = await planner_agent.adjust(plan, result)
+    
+    return results
+
+# 层级化Agent架构
+class SupervisorAgent:
+    async def route_task(self, task: str) -> Agent:
+        # 根据任务类型路由到专业Agent
+        if "代码" in task:
+            return coding_agent
+        elif "分析" in task:
+            return analysis_agent
+        elif "搜索" in task:
+            return research_agent
 ```
 
 ## 构建生产级Skills的最佳实践
@@ -559,13 +614,37 @@ class DocumentAnalysisAgent:
 
 ## 结论
 
-Agent Skills是连接AI"大脑"与现实世界的桥梁。一个设计良好的Skills体系应该具备：
+Agent Skills是连接AI"大脑"与现实世界的桥梁。2025年，随着LangGraph 1.0的发布和MCP协议的标准化，Agent开发进入了生产化阶段。一个设计良好的Skills体系应该具备：
 
 1. **清晰的职责边界**：每个Skill专注于一个特定任务
 2. **标准化的接口**：明确的输入输出契约，便于LLM理解和调用
 3. **健壮的错误处理**：优雅地处理异常情况，提供有意义的错误信息
 4. **完善的安全机制**：权限控制、审计日志、操作确认
 5. **可观测性**：监控、日志、性能指标
+6. **2025年新标准**：使用LangGraph实现状态持久化，遵循MCP协议进行工具交互
 
-随着MCP等标准化协议的推广，Agent Skills的开发将变得更加规范和高效。但无论技术如何演进，核心原则始终不变：**让Agent能够安全、可靠、高效地与世界交互**。这是构建真正有用的AI Agent的基石。
+### 2025年Agent技术栈推荐
+
+| 组件 | 推荐选择 | 备注 |
+|------|---------|------|
+| **Agent框架** | LangGraph 1.0 | 生产级状态管理 |
+| **工具协议** | MCP | 标准化工具交互 |
+| **推理模型** | OpenAI o3 | 自主思考和行动 |
+| **对话模型** | Claude 4.5 / GPT-5 | 长上下文、多模态 |
+| **开源模型** | DeepSeek-R1 | 推理能力强 |
+
+随着MCP等标准化协议的推广，Agent Skills的开发将变得更加规范和高效。LangGraph 1.0提供了生产级的状态管理和工作流控制能力，让复杂Agent系统的构建变得可行。
+
+但无论技术如何演进，核心原则始终不变：**让Agent能够安全、可靠、高效地与世界交互**。这是构建真正有用的AI Agent的基石。
+
+## 参考资源
+
+- [LangGraph 1.0 官方文档](https://python.langchain.com/docs/langgraph)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [OpenAI o3 发布](https://openai.com/index/introducing-o3-and-o4-mini/)
+- [GPT-5.2 文档](https://platform.openai.com/docs/models/gpt-5.2)
+- [Claude Computer Use](https://www.anthropic.com/news/3-5-models-and-computer-use)
+- [DeepSeek-R1 GitHub](https://github.com/deepseek-ai/DeepSeek-R1)
+- [OpenAI Agents SDK](https://github.com/openai/openai-agents-python)
+- [AutoGen v0.4](https://microsoft.github.io/autogen/)
 

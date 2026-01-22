@@ -409,6 +409,294 @@ export const mockBlogPosts: BlogPost[] = [
         featured: false,
         status: 'published',
         markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/opencode-usage-guide.md`
+    },
+    {
+        id: '22',
+        slug: 'ai-agent-memory-architecture',
+        title: 'AI Agent 内存体系设计：从短期记忆到长期知识的完整架构',
+        excerpt: '深入探讨 AI Agent 内存体系的设计原理、实现模式和最佳实践，涵盖从对话级别的短期记忆到跨会话的长期知识存储的完整技术栈。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Agent', 'Memory', '架构设计', 'LLM'],
+        coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ai-agent-memory-architecture.md`
+    },
+    {
+        id: '23',
+        slug: 'ai-agent-security-best-practices',
+        title: 'AI Agent 安全最佳实践：构建可靠的智能体系统',
+        excerpt: 'AI Agent 正在从实验性工具走向生产应用，深入探讨 AI Agent 安全的核心威胁模型、OWASP 安全指南，以及构建安全 Agent 系统的最佳实践。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Agent', 'Security', '安全', 'Best Practices'],
+        coverImage: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ai-agent-security-best-practices.md`
+    },
+    {
+        id: '24',
+        slug: 'ai-app-cicd-pipelines',
+        title: 'AI 应用 CI/CD 流水线最佳实践',
+        excerpt: '将 AI/LLM 应用纳入现代软件工程流程是确保产品质量和开发效率的关键。详细介绍如何构建完整的 AI 应用 CI/CD 流水线，包括 RAG 管道测试、LLM 集成测试、提示词部署工作流、模型版本管理以及生产环境监控。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'CI/CD', 'DevOps', 'LLM', '测试'],
+        coverImage: 'https://images.unsplash.com/photo-1605745341112-85968b19335a?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '运维部署',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ai-app-cicd-pipelines.md`
+    },
+    {
+        id: '25',
+        slug: 'ai-code-review-tool-ecosystem',
+        title: 'AI 代码审查工具生态全景：智能化代码质量保障',
+        excerpt: 'AI 代码审查工具正在革新代码审查流程，通过自动化分析、上下文理解和智能建议，让代码审查更高效、更全面。全面介绍当前主流的 AI 代码审查工具，包括它们的功能特点、集成方式和最佳实践。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Code Review', '代码质量', '开发工具', 'GitHub'],
+        coverImage: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '开发工具',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ai-code-review-tool-ecosystem.md`
+    },
+    {
+        id: '26',
+        slug: 'autogpt-evolution-analysis',
+        title: 'AutoGPT 演进分析：从开源实验到 AI Agent 范式',
+        excerpt: 'AutoGPT 的出现标志着 AI Agent 研究的一个重要里程碑。深入分析 AutoGPT 的技术演进历程、核心架构变化、关键创新点，以及它对整个 AI Agent 生态系统的影响。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'AutoGPT', 'Agent', 'GPT-4', '开源'],
+        coverImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/autogpt-evolution-analysis.md`
+    },
+    {
+        id: '27',
+        slug: 'chinese-llms-ecosystem',
+        title: '中国大语言模型生态全景：主流模型对比与选型指南',
+        excerpt: '中国大语言模型产业在近年来经历了爆发式增长，从阿里巴巴的通义千问到百度的文心一言，从智谱 GLM 到 DeepSeek。全面梳理中国主流大语言模型的产品线、技术特点、定价策略和适用场景。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'LLM', 'Qwen', 'DeepSeek', '模型选型'],
+        coverImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/chinese-llms-ecosystem.md`
+    },
+    {
+        id: '28',
+        slug: 'function-calling-evolution',
+        title: 'Function Calling 进化论：从工具调用到智能代理的完整演进',
+        excerpt: 'Function Calling（函数调用/工具使用）是现代 AI Agent 的核心能力之一。深入解析 function calling 的技术演进、主流框架的实现差异，以及如何构建生产级的工具调用系统。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Function Calling', 'Agent', 'OpenAI', 'Tools'],
+        coverImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/function-calling-evolution.md`
+    },
+    {
+        id: '29',
+        slug: 'graphrag-complete-guide',
+        title: 'GraphRAG 全解析：从局部到全局的知识推理革命',
+        excerpt: '微软研究院发布的 GraphRAG 通过构建知识图谱，将分散的文档连接成有结构的信息网络，实现了从"局部检索"到"全局理解"的质的飞跃。深入剖析GraphRAG的架构设计、核心算法、最佳实践。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'GraphRAG', 'RAG', '知识图谱', 'Microsoft'],
+        coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/graphrag-complete-guide.md`
+    },
+    {
+        id: '30',
+        slug: 'kubernetes-ai-workload-scheduling',
+        title: 'Kubernetes AI 工作负载调度：大规模模型服务架构实践',
+        excerpt: '深入探讨 Kubernetes 上的 AI 工作负载调度策略，包括 GPU 资源管理、模型服务部署、批处理任务调度以及成本优化等核心主题。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['Kubernetes', 'AI', 'GPU', '调度', 'DevOps'],
+        coverImage: 'https://images.unsplash.com/photo-1605745341112-85968b19335a?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '运维部署',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/kubernetes-ai-workload-scheduling.md`
+    },
+    {
+        id: '31',
+        slug: 'llm-fine-tuning-cost-analysis',
+        title: 'LLM 微调成本分析：全参数微调、LoRA 与 QLoRA 对比指南',
+        excerpt: '从 GPU 内存需求、训练时间、云服务成本、性能对比等多个维度，深入分析全参数微调、LoRA 和 QLoRA 三种主流方法的成本效益，帮助你在不同场景下做出最优选择。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'LLM', 'Fine-tuning', 'LoRA', 'QLoRA'],
+        coverImage: 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/llm-fine-tuning-cost-analysis.md`
+    },
+    {
+        id: '32',
+        slug: 'llm-token-optimization',
+        title: 'AI Token 优化实战：成本控制与性能提升的完整指南',
+        excerpt: '从 Token 计数与定价模型、上下文压缩技术、缓存策略、Prompt 优化、请求批处理等多个维度，系统性地讲解如何将 AI 应用的成本降低 70-90%，同时保持甚至提升响应质量。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Token', '成本优化', 'LLM', '性能优化'],
+        coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/llm-token-optimization.md`
+    },
+    {
+        id: '33',
+        slug: 'mcp-protocol-deep-dive',
+        title: 'MCP 深度实战：AI Agent 工具交互的标准化革命',
+        excerpt: 'Anthropic 推出的 Model Context Protocol (MCP) 是一个开放标准，旨在统一 AI 应用与外部工具、数据源的交互方式。从协议设计、SDK 使用、生产部署等多个维度，深入解析 MCP 的核心技术。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'MCP', 'Protocol', 'Anthropic', 'Agent'],
+        coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/mcp-protocol-deep-dive.md`
+    },
+    {
+        id: '34',
+        slug: 'multimodal-rag-guide',
+        title: '多模态 RAG 技术全景：从文本到图像的检索增强生成',
+        excerpt: '多模态 RAG 通过融合不同模态的检索和理解能力，为 AI 系统提供了更全面的知识访问能力。深入探讨多模态 RAG 的技术架构、核心算法、实现方案和最佳实践。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'RAG', 'Multimodal', '多模态', 'Vision'],
+        coverImage: 'https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/multimodal-rag-guide.md`
+    },
+    {
+        id: '35',
+        slug: 'prompt-ab-testing-methodology',
+        title: '提示词 A/B 测试方法论：系统化优化 LLM 应用质量',
+        excerpt: '系统化的 A/B 测试方法可以将提示词优化从艺术转变为科学，通过数据驱动的方式持续提升应用质量。详细介绍提示词测试框架、实验设计方法、评估指标体系、统计显著性检验，以及生产环境监控的最佳实践。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Prompt', 'A/B Testing', 'LLM', '测试'],
+        coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/prompt-ab-testing-methodology.md`
+    },
+    {
+        id: '36',
+        slug: 'ragas-deep-practice',
+        title: 'RAGAS 深度实践：构建企业级 RAG 评估体系',
+        excerpt: 'RAGAS 是当前最流行、最专业的 RAG 评估框架，它提供了一系列标准化指标，帮助开发者从忠实度、答案相关性、上下文精度、上下文召回率等多个维度评估 RAG 系统。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'RAGAS', 'RAG', '评估', 'Testing'],
+        coverImage: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '人工智能',
+        featured: false,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/ragas-deep-practice.md`
+    },
+    {
+        id: '37',
+        slug: 'vector-db-deep-comparison',
+        title: '向量数据库深度对比：生产环境选型指南（2025）',
+        excerpt: '从架构特性、性能基准、成本分析、混合搜索能力等维度，对主流向量数据库进行深度对比，并提供基于不同场景的选型建议。',
+        author: {
+            name: 'River',
+            avatar: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/image/ico/R.png`
+        },
+        publishDate: '2025-01-22',
+        tags: ['AI', 'Vector Database', 'Pinecone', 'Weaviate', 'Milvus'],
+        coverImage: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&h=400&fit=crop',
+        viewCount: 0,
+        category: '数据库',
+        featured: true,
+        status: 'published',
+        markdownFile: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/posts/vector-db-deep-comparison.md`
     }
 ]
 

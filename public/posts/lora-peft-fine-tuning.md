@@ -1,15 +1,70 @@
-# LoRA/PEFT 低成本高效率微调实战：从原理到生产部署
+# LoRA/PEFT 低成本高效率微调实战：从原理到生产部署 (2025版)
 
 ## 背景与目标
 
-在资源受限或追求快速迭代的场景中，参数高效微调（PEFT）可以显著降低显存与计算成本。本文聚焦 LoRA/QLoRA 的工程化落地，给出从数据准备、训练脚手架、评测到推理部署的一整套实践方案。
+在资源受限或追求快速迭代的场景中，参数高效微调（PEFT）可以显著降低显存与计算成本。本文更新于2025年1月，聚焦 **LoRA/QLoRA/LoRA+** 的工程化落地，给出从数据准备、训练脚手架、评测到推理部署的一整套实践方案，包含 **Transformers v5**、**Unsloth**、**GRPO** 等最新技术。
 
-## 核心原理速览
+## 核心原理速览 (2025更新)
 
-- **LoRA（Low-Rank Adaptation）**：在预训练权重冻结的前提下，仅为特定线性层（如 `q_proj/k_proj/v_proj/o_proj`）插入低秩矩阵 A、B（秩 `r` 很小）。训练时只更新 A、B；推理时进行合并或在线注入。
-- **QLoRA**：在 LoRA 的基础上，将基础模型量化为 4-bit（`NF4`）以进一步降低显存占用，同时仍在 LoRA 适配器上进行训练更新。
-- **优点**：显著降低显存、训练成本；快速适配多域；可多适配器并存。
-- **局限**：对大幅度能力迁移（跨语种、跨任务）效果不及全量微调；需要正确选择插入层与秩。
+- **LoRA（Low-Rank Adaptation）**：在预训练权重冻结的前提下，仅为特定线性层（如 `q_proj/k_proj/v_proj/o_proj`）插入低秩矩阵 A、B（秩 `r` 很小）。
+- **QLoRA**：在 LoRA 的基础上，将基础模型量化为 4-bit（`NF4`）以进一步降低显存占用。
+- **LoRA+**：优化后的 LoRA 变体，为不同层设置不同的学习率，收敛更快。
+- **LoRA conversion (2025)**：可将非 LoRA 适配器转换为 LoRA 格式，便于迁移和合并。
+
+## 2025年新增技术
+
+### Unsloth 集成（2-5x 更快训练）
+
+```python
+from unsloth import FastLanguageModel
+
+# 4-bit 加载 + 自动优化
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="Qwen/Qwen2.5-7B-Instruct",
+    max_seq_length=4096,
+    load_in_4bit=True,
+    dtype=None
+)
+
+# 添加 LoRA（自动打包，避免 token 浪费）
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=16,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+    lora_alpha=16,
+    use_gradient_checkpointing="unsloth"  # 显存优化
+)
+
+# 训练（3x 更快）
+from unsloth.trainer import UnslothTrainingArguments
+
+trainer = UnslothTrainingArguments(
+    model=model,
+    train_dataset=dataset,
+    args={
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "warmup_steps": 10,
+        "num_train_epochs": 3,
+        "learning_rate": 2e-4,
+    }
+)
+```
+
+### 动态秩分配（AdaLoRA）
+
+```python
+from peft import AdaLoraConfig
+
+adalora_cfg = AdaLoraConfig(
+    target_r=8,           # 最终目标秩
+    init_r=16,            # 初始化秩（高秩便于探索）
+    tinit=0,              # 初始步数（不调整）
+    tfinal=100,           # 最终步数（开始收敛）
+    deltaT=10,            # 调整间隔
+    total_step=1000       # 总训练步数
+)
+```
 
 ## 环境准备
 

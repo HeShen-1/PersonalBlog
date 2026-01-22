@@ -57,9 +57,9 @@ export default function ColorPickerPage() {
 
         const max = Math.max(r, g, b)
         const min = Math.min(r, g, b)
-        let h = 0,
-            s = 0,
-            l = (max + min) / 2
+        let h = 0
+        let s = 0
+        const l = (max + min) / 2
 
         if (max !== min) {
             const d = max - min
@@ -204,7 +204,7 @@ export default function ColorPickerPage() {
             try {
                 setCustomColors(JSON.parse(saved))
             } catch (e) {
-                console.error('加载自定义颜色失败:', e)
+                // 加载自定义颜色失败，使用默认颜色
             }
         }
     }, [])
@@ -219,6 +219,7 @@ export default function ColorPickerPage() {
     // 初始化时生成调色板
     useEffect(() => {
         generatePalette(paletteBaseColor, false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [paletteBaseColor])
 
     const rgb = hexToRgb(currentColor)

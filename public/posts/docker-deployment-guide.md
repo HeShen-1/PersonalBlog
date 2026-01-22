@@ -15,54 +15,52 @@ Docker 已经成为现代软件开发的基石，它通过容器化技术解决�
 
 ## 开发环境容器化
 
-### 编写 `Dockerfile`
+### 编写 `Dockerfile` (2025最佳实践)
 
-让我们为一个简单的 Node.js Express 应用编写 `Dockerfile`。
-
-**`app.js`**:
-```javascript
-const express = require('express');
-const app = express();
-const PORT = 3000;
-
-app.get('/', (req, res) => {
-  res.send('Hello, Docker!');
-});
-
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
-```
-
-**`Dockerfile`**:
 ```dockerfile
-# 1. 选择基础镜像
-FROM node:18-alpine
+# syntax=docker/dockerfile:1
 
-# 2. 设置工作目录
-WORKDIR /usr/src/app
+# 1. 使用最小化基础镜像
+FROM alpine:3.19 AS base
 
-# 3. 复制 package.json 和 package-lock.json
+# 2. 构建阶段
+FROM node:22-alpine AS build
+WORKDIR /app
+
+# 利用 BuildKit 的依赖感知构建
 COPY package*.json ./
+RUN npm ci --only=production
 
-# 4. 安装依赖
-RUN npm install
-
-# 5. 复制应用源代码
 COPY . .
+RUN npm run build
 
-# 6. 暴露端口
+# 3. 生产阶段 - 最小化
+FROM node:22-alpine
+WORKDIR /app
+
+# 从构建阶段复制
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/node_modules ./node_modules
+
+# 4. 非 root 用户运行
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nodejs -u 1001 -G nodejs
+USER nodejs
+
 EXPOSE 3000
 
-# 7. 定义容器启动命令
-CMD [ "node", "app.js" ]
+CMD ["node", "dist/index.js"]
 ```
 
 ### 构建与运行
 
 1.  **构建镜像**：
     ```bash
-    docker build -t my-node-app:1.0 .
+    # 启用 BuildKit 构建
+    DOCKER_BUILDKIT=1 docker build -t my-node-app:1.0 .
+    
+    # 或者使用新语法
+    docker build --platform linux/amd64,linux/arm64 -t my-node-app:1.0 .
     ```
 2.  **运行容器**：
     ```bash
@@ -73,6 +71,16 @@ CMD [ "node", "app.js" ]
     -   `--name`：为容器指定一个名称
 
 现在，访问 `http://localhost:3000` 就可以看到 "Hello, Docker!"。
+
+### Docker Engine v29 新特性
+
+```bash
+# 加载多平台镜像
+docker image load --platform linux/amd64,linux/arm64 -i multi-arch-image.tar
+
+# 查看容器健康状态
+docker ps --format "{{.ID}}\t{{.Names}}\t{{.Status}}"
+```
 
 ## 使用 Docker Compose 管理多容器应用
 
@@ -123,37 +131,65 @@ docker-compose up -d
 
 ## 生产环境部署
 
-### 镜像优化
+### 镜像优化 (2025版)
 
-为了生产环境，我们需要对镜像进行优化，减小体积并增强安全性。
+生产环境镜像优化策略：
 
--   **多阶段构建 (Multi-stage builds)**：
-    ```dockerfile
-    # --- 构建阶段 ---
-    FROM node:18 as builder
-    WORKDIR /usr/src/app
-    COPY package*.json ./
-    RUN npm install
-    COPY . .
-    RUN npm run build
+```dockerfile
+# 1. 多阶段构建
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY . .
+RUN npm run build
 
-    # --- 生产阶段 ---
-    FROM node:18-alpine
-    WORKDIR /usr/src/app
-    COPY package*.json ./
-    RUN npm install --production
-    COPY --from=builder /usr/src/app/dist ./dist
-    EXPOSE 3000
-    CMD [ "node", "dist/app.js" ]
-    ```
-    这样，最终的生产镜像只包含运行时的必要文件，体积大大减小。
--   **使用非 root 用户**：
-    ```dockerfile
-    # ...
-    RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-    USER appuser
-    # ...
-    ```
+# 2. 使用最小化运行时
+FROM node:22-alpine-slim
+WORKDIR /app
+
+# 3. 只复制必要文件
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+
+# 4. 非 root 用户
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+USER appuser
+
+EXPOSE 3000
+CMD ["node", "dist/app.js"]
+```
+
+### cgroup v2 迁移 (2025重要)
+
+> ⚠️ cgroup v1 将在 2029年5月前废弃，请尽快迁移到 cgroup v2
+
+```bash
+# 检查当前 cgroup 版本
+cat /proc/cgroupinfo
+
+# 启用 cgroup v2 (需要内核支持)
+# 在 systemd 启动参数中添加: systemd.unified_cgroup_hierarchy=1
+```
+
+### nftables 后端 (实验性)
+
+```json
+// daemon.json
+{
+  "firewall-backend": "nftables"
+}
+```
+
+### 安全最佳实践 (2025)
+
+```json
+{
+  "icc": false,
+  "no-new-privileges": true,
+  "seccomp-profile": "/etc/docker/seccomp-profile.json",
+  "userns-remap": "default",
+  "live-restore": true
+}
+```
 
 ### 推送镜像到 Registry
 
@@ -179,15 +215,49 @@ docker-compose up -d
 2.  在 `docker-compose.yml` 中，将 `build: .` 改为 `image: your-dockerhub-username/my-node-app:1.0`。
 3.  运行 `docker-compose up -d`。
 
-## 最佳实践总结
+## 最佳实践总结 (2025版)
 
+-   ✅ **使用 Docker Engine v29**：启用 containerd 镜像存储
+-   ✅ **迁移到 cgroup v2**：2029年前完成迁移
 -   ✅ **保持镜像精简**：使用 `.dockerignore` 文件排除不必要的文件，采用多阶段构建。
 -   ✅ **使用官方基础镜像**：官方镜像经过安全扫描和优化。
 -   ✅ **明确版本标签**：避免使用 `latest` 标签，使用明确的版本号。
 -   ✅ **一个容器一个进程**：保持容器的单一职责。
 -   ✅ **数据持久化**：使用卷 (Volumes) 来持久化数据库等有状态服务的数据。
 -   ✅ **管理敏感数据**：使用 Docker Secrets 或环境变量来管理密码、API 密钥等。
+-   ✅ **启用安全配置**：userns-remap、seccomp、AppArmor
+-   ✅ **使用 BuildKit**：启用依赖感知构建和更好的缓存
+
+## Docker 替代方案：Podman
+
+对于需要 daemonless 架构的场景，可以考虑 Podman：
+
+```bash
+# Podman 命令与 Docker 兼容
+podman build -t myapp:1.0 .
+podman run -d -p 3000:3000 myapp:1.0
+
+# Podman 优势
+# - 无需 daemon，更安全
+# - 原生支持 rootless
+# - 与 Kubernetes 兼容
+```
 
 ## 结论
 
-Docker 提供了一套完整的工具链，极大地简化了从开发到生产的应用交付流程。通过掌握 `Dockerfile`、`docker-compose` 和生产环境的最佳实践，你可以构建出可移植、可扩展且易于维护的容器化应用。
+Docker 提供了一套完整的工具链，极大地简化了从开发到生产的应用交付流程。Docker Engine v29 的发布带来了重要更新，建议：
+
+1. **升级到 v29**：享受 containerd 镜像存储等新特性
+2. **规划 cgroup v2 迁移**：确保未来兼容性
+3. **加强安全配置**：启用 rootless 模式和使用安全策略
+4. **采用 BuildKit**：提升构建效率
+
+通过掌握 `Dockerfile`、`docker-compose` 和生产环境的最佳实践，你可以构建出可移植、可扩展且易于维护的容器化应用。
+
+## 参考资源
+
+- [Docker Engine v29 Release Notes](https://docs.docker.com/engine/release-notes/29/)
+- [BuildKit Documentation](https://docs.docker.com/build/buildkit/)
+- [Docker Security](https://docs.docker.com/engine/security/)
+- [Compose Specification](https://docs.docker.com/compose/compose-file/compose-file-spec/)
+- [Podman Documentation](https://docs.podman.io/)

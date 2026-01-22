@@ -568,6 +568,7 @@ export default function Base64Page() {
                                         {/* 图片预览区域 */}
                                         <div className="bg-gray-900/50 rounded-lg p-4 min-h-[300px] flex items-center justify-center border border-gray-700">
                                             {imagePreview ? (
+                                                // eslint-disable-next-line @next/next/no-img-element
                                                 <img src={imagePreview} alt="Preview" className="max-w-full max-h-[300px] rounded-lg shadow-lg" />
                                             ) : (
                                                 <p className="text-gray-400">图片预览将显示在这里...</p>

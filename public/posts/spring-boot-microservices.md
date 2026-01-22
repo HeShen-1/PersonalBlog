@@ -2,7 +2,7 @@
 
 ## 引言
 
-Spring Boot 3.x 是 Spring 生态系统的重大升级，带来了对 Java 17+ 的支持、原生镜像、改进的可观测性等特性。本文将介绍如何使用 Spring Boot 3.x 构建企业级微服务架构。
+Spring Boot 3.x 是 Spring 生态系统的重大升级，带来了对 Java 17+ 的支持、原生镜像、改进的可观测性等特性。2024年发布的 Spring Boot 3.3 进一步增强了 CDS 支持、可观测性和 Docker Compose 集成。本文将介绍如何使用 Spring Boot 3.x 构建企业级微服务架构。
 
 ## 技术栈选型
 
@@ -19,10 +19,102 @@ Spring Boot 3.x 是 Spring 生态系统的重大升级，带来了对 Java 17+ �
 
 | 组件 | 版本 | 用途 |
 |------|------|------|
-| JDK | 17+ | 运行环境 |
+| JDK | 21 | 运行环境 (推荐) |
 | MySQL | 8.0+ | 数据存储 |
-| Redis | 7.0+ | 缓存 |
-| Docker | 20.x+ | 容器化 |
+| Redis | 7.x | 缓存 |
+| Docker | 24.x+ | 容器化 |
+
+## Spring Boot 3.3 新特性
+
+### 1. CDS (Class Data Sharing) 支持
+
+```yaml
+# application.yml
+spring:
+  aot:
+    enabled: true  # 启用 AOT 编译
+
+# 启动时启用 CDS
+java -XX:+SharedClassCache -jar app.jar
+```
+
+**优势：**
+- 加快应用启动速度
+- 减少内存占用
+- 多个 JVM 实例共享类数据
+
+### 2. 增强的可观测性
+
+```java
+import io.micrometer.core.annotation.Timed;
+import io.micrometer.core.instrument.MeterRegistry;
+
+@Service
+public class UserService {
+    
+    @Timed(value = "user.service.getUser", description = "Time taken to get user")
+    public User getUser(Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+    
+    // 自定义指标
+    private void recordCustomMetric(MeterRegistry registry) {
+        registry.counter("custom.operation", "status", "success")
+                .increment();
+    }
+}
+```
+
+### 3. Docker Compose 增强
+
+```yaml
+# docker-compose.yml
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    volumes:
+      - ./config:/app/config
+      - app-data:/data
+
+volumes:
+  app-data:
+```
+
+### 4. SBOM (Software Bill of Materials) 支持
+
+```xml
+<!-- 自动生成 SBOM -->
+<plugin>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-maven-plugin</artifactId>
+    <configuration>
+        <executable>true</executable>
+        <embeddedSbom>${project.build.finalName}</embeddedSbom>
+    </configuration>
+</plugin>
+```
+
+### 5. 虚拟线程优化
+
+```java
+@RestController
+@RequestMapping("/api")
+public class AsyncController {
+    
+    @GetMapping("/stream")
+    public SseEmitter stream() {
+        // 虚拟线程处理 SSE
+        return CompletableFuture.supplyAsync(() -> {
+            // 在虚拟线程中执行
+            return processStream();
+        }, Executors.newVirtualThreadPerTaskExecutor());
+    }
+}
+```
 
 ## 项目结构设计
 
@@ -230,6 +322,14 @@ public class OrderService {
 ## 总结
 
 Spring Boot 3.x 为构建微服务提供了强大的支持。通过合理的架构设计和技术选型，我们可以构建出高可用、可扩展的微服务系统。
+
+### Spring Boot 3.3 升级要点
+
+- ✅ **启用 CDS**：配置 AOT 编译以提升启动速度
+- ✅ **增强可观测性**：使用 Micrometer 注解和自定义指标
+- ✅ **完善 Docker Compose**：优化容器化部署配置
+- ✅ **生成 SBOM**：提升供应链安全性
+- ✅ **使用虚拟线程**：优化高并发场景性能
 
 关键要点：
 

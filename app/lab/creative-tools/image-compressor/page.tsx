@@ -388,6 +388,7 @@ export default function ImageCompressorPage() {
                                 >
                                     <h3 className="text-xl font-semibold text-white mb-4">原始图片</h3>
                                     <div className="bg-gray-900/50 rounded-lg overflow-hidden">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img src={originalImage} alt="Original" className="w-full h-auto" />
                                     </div>
                                 </motion.div>
@@ -402,6 +403,7 @@ export default function ImageCompressorPage() {
                                     <h3 className="text-xl font-semibold text-white mb-4">压缩后图片</h3>
                                     <div className="bg-gray-900/50 rounded-lg overflow-hidden">
                                         {compressedImage && (
+                                            // eslint-disable-next-line @next/next/no-img-element
                                             <img src={compressedImage} alt="Compressed" className="w-full h-auto" />
                                         )}
                                     </div>

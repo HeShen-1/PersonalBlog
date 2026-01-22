@@ -54,10 +54,10 @@ CREATE TABLE chat_message (
 
 我们在`UnifiedChatController`中添加了三个核心API端点来管理聊天历史。
 
-| Method   | URL                               | 描述                             |
-| :------- | :-------------------------------- | :------------------------------- |
-| `GET`    | `/api/v1/chat/sessions`           | 获取当前认证用户的全部会话列表   |
-| `GET`    | `/api/v1/chat/sessions/{sessionId}` | 获取指定会话的所有消息         |
+| Method   | URL                                 | 描述              |
+| :------- | :---------------------------------- | :-------------- |
+| `GET`    | `/api/v1/chat/sessions`             | 获取当前认证用户的全部会话列表 |
+| `GET`    | `/api/v1/chat/sessions/{sessionId}` | 获取指定会话的所有消息     |
 | `DELETE` | `/api/v1/chat/sessions/{sessionId}` | 删除一个指定的会话及其所有消息 |
 
 ### 3. 服务层逻辑
@@ -98,7 +98,7 @@ public SseEmitter chatStream(ChatRequest request, Authentication authentication)
     // ... 返回SseEmitter ...
 }
 ```
-
+---
 ## 前端实现：让“记忆”活起来
 
 前端的核心是构建一个响应式的UI，并使用状态管理工具来高效地处理数据流。

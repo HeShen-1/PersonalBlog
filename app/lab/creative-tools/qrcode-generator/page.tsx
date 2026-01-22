@@ -56,7 +56,7 @@ export default function QRCodeGeneratorPage() {
                 errorCorrectionLevel: errorCorrectionLevel,
             })
         } catch (err) {
-            console.error('二维码生成失败:', err)
+            // 二维码生成失败
             setError('二维码生成失败，请检查输入内容')
         } finally {
             setIsGenerating(false)
@@ -78,6 +78,7 @@ export default function QRCodeGeneratorPage() {
     // 当参数变化时重新生成二维码
     useEffect(() => {
         generateQRCode()
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [text, size, fgColor, bgColor, errorCorrectionLevel])
 
     return (
