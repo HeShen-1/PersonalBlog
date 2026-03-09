@@ -9,6 +9,8 @@ dist/
 .next/
 out/
 
+# doc
+docs/
 # Runtime data
 pids
 *.pid

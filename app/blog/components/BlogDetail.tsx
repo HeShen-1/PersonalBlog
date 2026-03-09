@@ -6,14 +6,23 @@ import { ArrowLeft, Calendar, Tag, User, Eye, Heart } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
+import dynamic from 'next/dynamic'
 import 'highlight.js/styles/github-dark.css'
 import Image from 'next/image'
 import { BlogPost } from '@/app/types/blog'
 import { loadMarkdownFile, extractTableOfContents, TocItem, createSlugger, normalizeMarkdown, normalizeHeadingText } from '@/app/utils/markdown'
 import TableOfContents from './TableOfContents'
-import MermaidBlock from './MermaidBlock'
 import { useViewCount, useLike } from '@/app/hooks/useBlogStats'
 import { logger } from '@/app/utils/logger'
+
+const MermaidBlock = dynamic(() => import('./MermaidBlock'), {
+    ssr: false,
+    loading: () => (
+        <div className="bg-gray-900 rounded-lg p-4 sm:p-6 border border-gray-700 text-sm text-gray-400">
+            Mermaid 图表加载中...
+        </div>
+    )
+})
 
 interface BlogDetailProps {
     blog: BlogPost
@@ -84,6 +93,7 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
     const [markdownContent, setMarkdownContent] = useState<string>('')
     const [toc, setToc] = useState<TocItem[]>([])
     const [loading, setLoading] = useState(true)
+    const [isTocCollapsed, setIsTocCollapsed] = useState(false)
     const contentRef = useRef<HTMLDivElement>(null)
     // 在组件挂载时创建 slugger，并在整个生命周期中保持不变
     const sluggerRef = useRef<ReturnType<typeof createSlugger>>(createSlugger())
@@ -161,21 +171,31 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
     // }, [markdownContent, loading])
 
     return (
-        <div className="max-w-7xl mx-auto">
-            <div className="flex gap-6 lg:gap-8 justify-center">
+        <div className="relative w-full">
+            {toc.length > 0 && (<>
                 {/* 左侧目录导航 - 仅在大屏幕显示 */}
-                {toc.length > 0 && (
-                    <aside className="hidden lg:block w-64 flex-shrink-0 sticky top-24 h-fit">
-                        <TableOfContents toc={toc} />
-                    </aside>
-                )}
+                <aside className={`hidden lg:block absolute inset-y-0 z-10 transition-all duration-300 ease-out ${isTocCollapsed
+                    ? 'lg:-left-10 lg:w-12 xl:-left-16 xl:w-12 2xl:-left-24 2xl:w-12'
+                    : 'lg:-left-16 lg:w-36 xl:-left-24 xl:w-44 2xl:-left-32 2xl:w-52'
+                    }`}>
+                    <div className="sticky top-24">
+                        <TableOfContents
+                            toc={toc}
+                            collapsed={isTocCollapsed}
+                            onToggleCollapse={() => setIsTocCollapsed(current => !current)}
+                        />
+                    </div>
+                </aside>
+            </>
+            )}
 
                 {/* 中间文章内容区域 */}
+            <div className="min-w-0">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="flex-1 max-w-4xl bg-gray-800/50 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 border border-gray-700"
+                    className="w-full max-w-4xl mx-auto bg-gray-800/50 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 border border-gray-700"
                 >
                 {/* 返回按钮 */}
                 <button
@@ -489,7 +509,7 @@ export default function BlogDetail({ blog, onBack }: BlogDetailProps) {
                         </button>
                     </div>
                 </div>
-            </motion.div>
+                </motion.div>
             </div>
         </div>
     )

@@ -35,7 +35,7 @@ export const PROJECT_STATUS_CONFIG: Record<string, ProjectStatus> = {
         label: '已完成',
         color: 'text-purple-400',
         bgColor: 'bg-purple-500/20',
-        description: '开发已完成的项目'
+        description: '开发已经完成的项目'
     },
     archived: {
         id: 'archived',
@@ -59,8 +59,6 @@ export const PROJECT_STATUS_CONFIG: Record<string, ProjectStatus> = {
         description: '正在规划中的项目'
     }
 }
-
-
 
 /**
  * 技能建议列表
@@ -90,7 +88,7 @@ export const getBackgroundImages = (basePath: string): BackgroundImage[] => [
     { name: `${basePath}/image/bg/sea_compressed.png`, label: '海景' },
     { name: `${basePath}/image/bg/lights.png`, label: '极光2' },
     { name: `${basePath}/image/bg/Aoyama Hara not old.png`, label: '雪原' },
-    { name: `${basePath}/image/bg/ZengJiaYan.png`, label: '重庆曾家岩' }
+    { name: `${basePath}/image/bg/ZengJiaYan.png`, label: '曾家岩' }
 ]
 
 /**
@@ -105,22 +103,22 @@ export const BLUR_LEVELS: BlurLevel[] = [
 ]
 
 /**
- * GitHub用户名配置
+ * GitHub 用户名配置
  */
 export const GITHUB_USERNAME = 'HeShen-1'
 
 /**
  * 获取社交链接配置
- * 包含GitHub、邮箱、赞赏码等链接
+ * 包含 GitHub、邮箱、赞赏码等链接
  */
 export const getSocialLinks = (
     setShowEmailCard: (show: boolean) => void,
     setShowPraiseCode: (show: boolean) => void
 ): SocialLink[] => [
-        { icon: Github, href: `https://github.com/${GITHUB_USERNAME}`, label: 'GitHub', type: 'link' },
-        { icon: Mail, onClick: () => setShowEmailCard(true), label: 'Email', type: 'button' },
-        { icon: Gift, onClick: () => setShowPraiseCode(true), label: '赞赏码', type: 'button' }
-    ]
+    { icon: Github, href: `https://github.com/${GITHUB_USERNAME}`, label: 'GitHub', type: 'link' },
+    { icon: Mail, onClick: () => setShowEmailCard(true), label: 'Email', type: 'button' },
+    { icon: Gift, onClick: () => setShowPraiseCode(true), label: '赞赏码', type: 'button' }
+]
 
 /**
  * 个人站点配置
@@ -137,7 +135,7 @@ export const SITE_CONFIGS: SiteConfig[] = [
     {
         title: '实验室',
         subtitle: '收集有趣的作品',
-        icon: '🔬',
+        icon: '🔩',
         color: 'bg-pink-500/20',
         href: '/lab'
     }
@@ -149,45 +147,69 @@ export const SITE_CONFIGS: SiteConfig[] = [
  */
 export const PROJECT_CONFIGS: ProjectConfig[] = [
     {
-        title: '栅格地图编辑器',
-        subtitle: '基于栅格地图的寻路算法可视化仿真平台',
-        icon: '🗺️',
-        color: 'bg-blue-500/20',
-        href: 'https://github.com/HeShen-1/GridMapEditor',
-        status: 'active' // 活跃开发中
-    },
-    {
-        title: 'AI工具',
-        subtitle: '基于Streamlit和Langchain构建的AI工具',
-        icon: '🤖',
-        color: 'bg-pink-500/20',
-        href: 'https://github.com/HeShen-1/LangChain',
-        demoUrl: 'https://xiweibing-bot.streamlit.app/',
-        status: 'maintained' // 维护中
-    },
-    {
         title: '智能法律助手',
         subtitle: '基于 Spring AI + RAG + Agent 的法律合规智能审查系统。',
         icon: '⚖️',
         color: 'bg-green-500/20',
         href: 'https://github.com/HeShen-1/AI-Powered-LegalComplianceAssistant',
-        status: 'active' // 活跃开发中
+        status: 'active'
+    },
+    {
+        title: '多模态文档问答',
+        subtitle: '支持文档上传、检索增强与引用回答的多模态 DocQA 系统。',
+        icon: '📄',
+        color: 'bg-blue-500/20',
+        href: 'https://github.com/HeShen-1/multimodal-docqa',
+        status: 'active'
+    },
+    {
+        title: 'ClawChat',
+        subtitle: '基于 OpenClaw 的多渠道 AI Agent 基础设施，支持多模型接入与长期记忆。',
+        icon: '🦀',
+        color: 'bg-fuchsia-500/20',
+        href: 'https://github.com/HeShen-1/ClawChat',
+        status: 'active'
+    },
+    {
+        title: 'Qwen3 TTS Web 应用',
+        subtitle: '集成语音上传、转写校对与音色克隆生成的 Qwen3-TTS Web 应用。',
+        icon: '🎙️',
+        color: 'bg-cyan-500/20',
+        href: 'https://github.com/HeShen-1/Qwen3-TTS-Web-Application',
+        status: 'active'
+    },
+    {
+        title: '栅格地图编辑器',
+        subtitle: '基于栅格地图的寻路算法可视化仿真平台',
+        icon: '🗺️',
+        color: 'bg-blue-500/20',
+        href: 'https://github.com/HeShen-1/GridMapEditor',
+        status: 'active'
+    },
+    {
+        title: 'AI工具',
+        subtitle: '基于 Streamlit 和 LangChain 构建的 AI 工具集合。',
+        icon: '🤖',
+        color: 'bg-pink-500/20',
+        href: 'https://github.com/HeShen-1/LangChain',
+        demoUrl: 'https://xiweibing-bot.streamlit.app/',
+        status: 'maintained'
     },
     {
         title: '多智能体科研助手',
-        subtitle: '基于CrewAI的多智能体系统，用于自动化生成结构化研究报告。',
+        subtitle: '基于 CrewAI 的多智能体系统，用于自动化生成结构化研究报告。',
         icon: '🔬',
         color: 'bg-purple-500/20',
         href: 'https://github.com/HeShen-1/Multi-agent-scientific-research-assistant',
-        status: 'maintained' // 维护中
+        status: 'maintained'
     },
     {
         title: '矿井水颜色检测',
-        subtitle: '基于计算机视觉的矿井水质量颜色检测系统',
-        icon: '💧',
+        subtitle: '基于计算机视觉的矿井水质颜色检测系统。',
+        icon: '🧪',
         color: 'bg-cyan-500/20',
         href: 'https://github.com/HeShen-1/ColorDetectionOfMineWater',
-        status: 'completed' // 已完成
+        status: 'completed'
     }
 ]
 
@@ -220,6 +242,6 @@ export const MONTH_NAMES = [
 ]
 
 /**
- * 星期几缩写常量
+ * 星期缩写常量
  */
-export const WEEK_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] 
+export const WEEK_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
