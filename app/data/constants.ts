@@ -196,6 +196,15 @@ export const PROJECT_CONFIGS: ProjectConfig[] = [
         status: 'maintained'
     },
     {
+        title: 'The Tech Ledger',
+        subtitle: '技术账本 — 记录与追踪技术学习、工具链与实践的知识管理平台。',
+        icon: '📒',
+        color: 'bg-emerald-500/20',
+        href: 'https://github.com/HeShen-1/The-Tech-Ledger',
+        demoUrl: 'https://the-tech-ledger.vercel.app/',
+        status: 'active'
+    },
+    {
         title: '多智能体科研助手',
         subtitle: '基于 CrewAI 的多智能体系统，用于自动化生成结构化研究报告。',
         icon: '🔬',
