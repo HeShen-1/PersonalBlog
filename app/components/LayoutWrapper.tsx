@@ -1,9 +1,6 @@
 'use client'
 
-import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
 import Navbar from './Navbar'
-import AIChat from './home/modals/AIChat'
 import { useTheme } from './ThemeProvider'
 import { useBackground } from './BackgroundProvider'
 
@@ -13,10 +10,9 @@ interface LayoutWrapperProps {
 
 /**
  * 布局包装组件
- * 提供全局导航栏和AI聊天功能
+ * 提供全局导航栏与背景切换入口
  */
 export default function LayoutWrapper({ children }: LayoutWrapperProps) {
-    const [showAIChat, setShowAIChat] = useState(false)
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
     const { theme } = useTheme()
     const { setShowBgSelector } = useBackground()
@@ -31,22 +27,12 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
             {/* 全局导航栏 */}
             <Navbar
                 basePath={basePath}
-                onAIToggle={() => setShowAIChat(true)}
                 // 在浅色模式下显示图片切换按钮
                 showImageToggle={theme === 'light'}
                 onImageToggle={handleImageToggle}
             />
 
             {children}
-
-            {/* 全局AI聊天组件 */}
-            <AnimatePresence>
-                {showAIChat && (
-                    <AIChat
-                        onClose={() => setShowAIChat(false)}
-                    />
-                )}
-            </AnimatePresence>
         </>
     )
-} 
+}

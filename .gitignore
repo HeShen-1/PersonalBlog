@@ -9,6 +9,13 @@ dist/
 .next/
 out/
 
+# TypeScript
+*.tsbuildinfo
+
+# 本地工具/缓存
+.omc/
+logs/
+
 # doc
 docs/
 # Runtime data

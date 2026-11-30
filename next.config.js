@@ -1,37 +1,19 @@
 /** @type {import('next').NextConfig} */
+// 本项目只部署到 Cloudflare Pages 静态托管(https://river911.pages.dev)。
+// 因此永远走静态导出,不再按环境变量分支——本地构建产物 == 线上产物。
 const nextConfig = {
-    // 根据部署平台选择不同的配置
-    // Cloudflare Pages 部署时使用静态导出
-    ...(process.env.CF_PAGES === '1' && {
-        output: 'export',
-        distDir: 'out',
-        trailingSlash: true,
-        skipTrailingSlashRedirect: true,
-        images: {
-            unoptimized: true
-        },
-    }),
-    // GitHub Pages 部署配置
-    ...(process.env.GITHUB_PAGES === '1' && {
-        output: 'export',
-        distDir: 'dist',
-        trailingSlash: true,
-        skipTrailingSlashRedirect: true,
-        images: {
-            unoptimized: true
-        },
-        basePath: '/PersonalBlog',
-        assetPrefix: '/PersonalBlog',
-        env: {
-            NEXT_PUBLIC_BASE_PATH: '/PersonalBlog',
-        },
-    }),
-    // 本地开发配置
-    ...((process.env.CF_PAGES !== '1' && process.env.GITHUB_PAGES !== '1') && {
-        images: {
-            unoptimized: true
-        },
-    }),
+    output: 'export',
+    distDir: 'out',
+    trailingSlash: true,
+    skipTrailingSlashRedirect: true,
+    images: {
+        // 静态导出没有图片优化服务,所有图片在构建期或源码里处理
+        unoptimized: true,
+    },
+    eslint: {
+        // 构建时不跑 lint(CI 里单独跑 npm run lint)
+        ignoreDuringBuilds: true,
+    },
 }
 
-module.exports = nextConfig 
+module.exports = nextConfig

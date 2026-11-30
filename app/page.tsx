@@ -23,7 +23,6 @@ import {
 
 // 组件导入
 import ProfileCard from './components/home/ProfileCard'
-import SkillsSection from './components/home/SkillsSection'
 import SkillsDisplay from './components/home/SkillsDisplay'
 import TimelineSection from './components/home/TimelineSection'
 import GitHubContributions from './components/home/GitHubContributions'
@@ -72,7 +71,7 @@ export default function Home() {
 
     return (
         <PageWrapper>
-            {/* 时间和日历组件 - 右上角浮动定位 */}
+            {/* 时间挂件 - 右上角浮动 */}
             <TimeCalendarWidget />
 
             {/* 主要内容区域 */}
@@ -88,9 +87,6 @@ export default function Home() {
                     <ProfileCard
                         profileData={profile.profileData}
                     />
-
-                    {/* 技能标签区域 */}
-                    <SkillsSection skills={profile.profileData.skills} />
 
                     {/* 时间线区域 */}
                     <TimelineSection
