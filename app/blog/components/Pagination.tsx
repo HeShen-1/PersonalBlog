@@ -88,9 +88,9 @@ export default function Pagination({
         >
             {/* 左侧：显示范围信息 */}
             <div className="text-sm text-gray-600 dark:text-gray-400">
-                显示 <span className="font-medium text-blue-400">{startItem}</span> 到{' '}
-                <span className="font-medium text-blue-400">{endItem}</span> 条，
-                共 <span className="font-medium text-blue-400">{total}</span> 条记录
+                显示 <span className="font-medium text-emerald-300">{startItem}</span> 到{' '}
+                <span className="font-medium text-emerald-300">{endItem}</span> 条，
+                共 <span className="font-medium text-emerald-300">{total}</span> 条记录
             </div>
 
             {/* 右侧：分页控件 */}
@@ -124,7 +124,7 @@ export default function Pagination({
                                     whileTap={{ scale: 0.9 }}
                                     onClick={() => onPageChange(page as number)}
                                     className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${currentPage === page
-                                        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/25'
+                                        ? 'bg-emerald-400 text-black shadow-lg shadow-emerald-400/25'
                                         : 'text-gray-700 dark:text-gray-300 bg-white/10 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-black/30 border border-white/20'
                                         }`}
                                 >
@@ -176,7 +176,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange }: Omit
                 disabled={currentPage === 1}
                 className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${currentPage === 1
                     ? 'text-gray-400 cursor-not-allowed'
-                    : 'text-white bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30'
+                    : 'text-white bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30'
                     }`}
             >
                 <ChevronLeft size={16} />
@@ -194,7 +194,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange }: Omit
                 disabled={currentPage === totalPages}
                 className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${currentPage === totalPages
                     ? 'text-gray-400 cursor-not-allowed'
-                    : 'text-white bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30'
+                    : 'text-white bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/30'
                     }`}
             >
                 <span>下一页</span>

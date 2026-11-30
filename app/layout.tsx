@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description: '欢迎来到River的个人主页，这里分享技术文章、项目经验和生活感悟',
     keywords: '个人博客,技术分享,编程,生活,全栈开发者',
     authors: [{ name: 'River' }],
+    manifest: '/manifest.json',
     icons: {
         icon: [
             { url: `${basePath}/image/ico/favicon.ico`, sizes: 'any' },

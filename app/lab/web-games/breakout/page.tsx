@@ -354,7 +354,7 @@ export default function BreakoutGame() {
             <div className="navbar-safe-area min-h-screen">
                 {/* 返回按钮 */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-                    <Link href="/lab/web-games">
+                    <Link href="/lab/web-games" prefetch={false}>
                         <motion.button
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}

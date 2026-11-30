@@ -25,7 +25,7 @@ interface BackgroundProviderProps {
  */
 export function BackgroundProvider({ children, basePath = '' }: BackgroundProviderProps) {
     const [mounted, setMounted] = useState(false)
-    const [currentBg, setCurrentBgState] = useState(`${basePath}/image/bg/Aoyama Hara not old.png`)
+    const [currentBg, setCurrentBgState] = useState(`${basePath}/image/bg/aoyama-hara-not-old.webp`)
     const [backgroundBlur, setBackgroundBlurState] = useState(0)
     const [showBgSelector, setShowBgSelector] = useState(false)
 
@@ -37,7 +37,7 @@ export function BackgroundProvider({ children, basePath = '' }: BackgroundProvid
             const savedBg = localStorage.getItem('background-image')
             const savedBlur = localStorage.getItem('background-blur')
 
-            if (savedBg) {
+            if (savedBg && savedBg.endsWith('.webp')) {
                 setCurrentBgState(savedBg)
             }
 
@@ -109,7 +109,7 @@ export function useBackgroundSafe() {
     // 如果没有Provider，返回默认值
     if (context === undefined) {
         return {
-            currentBg: '/image/bg/Aoyama Hara not old.png',
+            currentBg: '/image/bg/aoyama-hara-not-old.webp',
             setCurrentBg: () => { },
             backgroundBlur: 0,
             setBackgroundBlur: () => { },

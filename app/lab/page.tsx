@@ -27,7 +27,7 @@ export default function LabPage() {
             description: '视觉效果出众的网页作品',
             icon: Globe,
             color: 'from-blue-500 to-cyan-500',
-            items: 9, // 网页数量
+            items: 7, // 网页数量
             link: '/lab/cool-websites'
         },
         {
@@ -45,7 +45,7 @@ export default function LabPage() {
             description: '提高效率的实用工具',
             icon: Sparkles,
             color: 'from-yellow-500 to-orange-500',
-            items: 9, // 工具数量
+            items: 7, // 工具数量
             link: '/lab/creative-tools'
         },
         {
@@ -63,7 +63,7 @@ export default function LabPage() {
             description: '人工智能相关的创新应用',
             icon: Cpu,
             color: 'from-indigo-500 to-purple-500',
-            items: 6, // AI项目数量
+            items: 0, // AI项目数量(筹备中)
             link: '/lab/ai-projects'
         }
     ]
@@ -104,7 +104,7 @@ export default function LabPage() {
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 className="group"
                             >
-                                <Link href={section.link}>
+                                <Link href={section.link} prefetch={false}>
                                     <div className="relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105 cursor-pointer">
                                         {/* 背景渐变效果 */}
                                         <div className={`absolute inset-0 bg-gradient-to-br ${section.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`} />

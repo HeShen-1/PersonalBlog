@@ -231,7 +231,7 @@ export const getDefaultProfile = (basePath: string) => ({
     location: 'China',
     bio: '月下人独立。来去去，不见归鸿影。',
     skills: ['DL', 'blue', '全栈', 'linux', '音乐'],
-    avatar: `${basePath}/image/pic.png`
+    avatar: `${basePath}/image/pic-256.webp`
 })
 
 /**

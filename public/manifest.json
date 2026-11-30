@@ -1,26 +1,21 @@
 {
-    "name": "我的个人博客",
-    "short_name": "个人博客",
-    "description": "技术分享与生活感悟",
+    "name": "River | 世事漫随流水",
+    "short_name": "River",
+    "description": "技术笔记与原创文章",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#3b82f6",
+    "background_color": "#0a0a0a",
+    "theme_color": "#0a0a0a",
     "icons": [
         {
-            "src": "/favicon-16x16.png",
-            "sizes": "16x16",
+            "src": "/image/ico/R.png",
+            "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/favicon-32x32.png",
-            "sizes": "32x32",
-            "type": "image/png"
-        },
-        {
-            "src": "/apple-touch-icon.png",
-            "sizes": "180x180",
-            "type": "image/png"
+            "src": "/image/ico/logo-128.webp",
+            "sizes": "128x128",
+            "type": "image/webp"
         }
     ]
 }

@@ -775,7 +775,7 @@ export default function WebGamesPage() {
             <div className="navbar-safe-area min-h-screen">
                 {/* 返回按钮 */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-                    <Link href="/lab">
+                    <Link href="/lab" prefetch={false}>
                         <motion.button
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -822,7 +822,7 @@ export default function WebGamesPage() {
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 className="group"
                             >
-                                <Link href={game.link}>
+                                <Link href={game.link} prefetch={false}>
                                     <div className="relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-[1.02]">
                                         {/* 游戏预览 */}
                                         <div className="relative h-48 overflow-hidden">

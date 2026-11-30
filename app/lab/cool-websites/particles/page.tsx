@@ -190,7 +190,7 @@ export default function ParticlesPage() {
 
             {/* 返回按钮 */}
             <div className="absolute top-20 left-8 z-20 pointer-events-none">
-                <Link href="/lab/cool-websites" className="pointer-events-auto">
+                <Link href="/lab/cool-websites" className="pointer-events-auto" prefetch={false}>
                     <motion.button
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}

@@ -54,7 +54,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                                 <Link href="/" prefetch={false} className="flex items-center space-x-3">
                                     <div className="w-10 h-10 bg-zinc-600/20 rounded-xl overflow-hidden shadow-lg">
                                         <Image
-                                            src={`${basePath}/image/svg/logo.svg`}
+                                            src={`${basePath}/image/ico/logo-128.webp`}
                                             alt="River Logo"
                                             width={40}
                                             height={40}

@@ -601,7 +601,7 @@ export default function SortingPage() {
         <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
             {/* 返回按钮 */}
             <div className="absolute top-24 left-8 z-20">
-                <Link href="/lab/code-demos">
+                <Link href="/lab/code-demos" prefetch={false}>
                     <motion.button
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}

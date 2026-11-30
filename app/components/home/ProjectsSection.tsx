@@ -98,7 +98,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                     <Link
                         href="/projects"
                         className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-300 group"
-                    >
+                     prefetch={false}>
                         <span className="text-white font-medium">查看更多项目</span>
                         <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
                     </Link>
