@@ -70,7 +70,8 @@ async function main() {
         }
 
         if (data.date !== undefined) {
-            const iso = String(data.date)
+            // js-yaml 会把 `date: 2026-06-22` 解析成 Date,这里先归一化
+            const iso = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date)
             if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || Number.isNaN(Date.parse(iso))) {
                 errors.push(`${file}: date 必须是 YYYY-MM-DD,现在是 "${iso}"`)
             }

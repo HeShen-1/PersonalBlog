@@ -16,6 +16,13 @@ out/
 .omc/
 logs/
 
+# 生成物:构建期生成的 RSS 与背景图原图(原图只留本地)
+public/rss.xml
+assets/originals/
+
+# Obsidian 本地状态(写作时由 Obsidian 生成)
+content/posts/.obsidian/
+
 # doc
 docs/
 # Runtime data

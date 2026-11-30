@@ -8,6 +8,29 @@ module.exports = {
     darkMode: 'class',
     theme: {
         extend: {
+            fontFamily: {
+                // 中文优先的系统字体栈:不依赖任何外部字体 CDN,零网络请求、无 FOUT
+                sans: [
+                    'ui-sans-serif',
+                    'system-ui',
+                    '-apple-system',
+                    'BlinkMacSystemFont',
+                    '"Segoe UI"',
+                    '"PingFang SC"',
+                    '"Hiragino Sans GB"',
+                    '"Microsoft YaHei"',
+                    '"Noto Sans SC"',
+                    'sans-serif',
+                ],
+                mono: [
+                    'ui-monospace',
+                    'SFMono-Regular',
+                    'Menlo',
+                    'Consolas',
+                    '"Liberation Mono"',
+                    'monospace',
+                ],
+            },
             colors: {
                 primary: {
                     50: '#eff6ff',

@@ -4,6 +4,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
+        "prebuild": "node scripts/build-feeds.mjs",
         "build": "next build",
         "start": "npx serve out",
         "lint": "next lint",
@@ -11,6 +12,7 @@
         "verify": "npm run typecheck && node scripts/verify-content.mjs",
         "content:covers": "node scripts/generate-covers.mjs",
         "content:github": "node scripts/fetch-contributions.mjs",
+        "content:migrate": "node scripts/migrate-posts.mjs",
         "assets:backgrounds": "node scripts/optimize-backgrounds.mjs",
         "deploy": "npm run verify && next build && npx wrangler pages deploy out --project-name=river911"
     },
@@ -29,11 +31,16 @@
         "react-markdown": "^10.1.0",
         "rehype-highlight": "^7.0.2",
         "rehype-raw": "^7.0.0",
+        "rehype-stringify": "^10.0.1",
         "remark": "^15.0.1",
         "remark-gfm": "^4.0.1",
         "remark-html": "^16.0.1",
+        "remark-parse": "^11.0.0",
+        "remark-rehype": "^11.1.2",
         "tailwind-scrollbar": "^3.1.0",
-        "three": "^0.182.0"
+        "three": "^0.182.0",
+        "unified": "^11.0.5",
+        "unist-util-visit": "^5.2.0"
     },
     "devDependencies": {
         "@types/node": "^20",
@@ -43,6 +50,7 @@
         "eslint": "^8",
         "eslint-config-next": "14.0.4",
         "postcss": "^8",
+        "sharp": "^0.35.6",
         "tailwindcss": "^3.3.0",
         "typescript": "^5"
     }

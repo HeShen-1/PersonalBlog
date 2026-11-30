@@ -81,14 +81,14 @@ export const SKILL_SUGGESTIONS = [
  * 包含图片路径和显示标签
  */
 export const getBackgroundImages = (basePath: string): BackgroundImage[] => [
-    { name: `${basePath}/image/bg/dusk.jpg`, label: '黄昏' },
-    { name: `${basePath}/image/bg/night.png`, label: '夜景' },
-    { name: `${basePath}/image/bg/aurora.png`, label: '极光1' },
-    { name: `${basePath}/image/bg/afterglow.png`, label: '余晖' },
-    { name: `${basePath}/image/bg/sea_compressed.png`, label: '海景' },
-    { name: `${basePath}/image/bg/lights.png`, label: '极光2' },
-    { name: `${basePath}/image/bg/Aoyama Hara not old.png`, label: '雪原' },
-    { name: `${basePath}/image/bg/ZengJiaYan.png`, label: '曾家岩' }
+    { name: `${basePath}/image/bg/dusk.webp`, label: '黄昏' },
+    { name: `${basePath}/image/bg/night.webp`, label: '夜景' },
+    { name: `${basePath}/image/bg/aurora.webp`, label: '极光1' },
+    { name: `${basePath}/image/bg/afterglow.webp`, label: '余晖' },
+    { name: `${basePath}/image/bg/seacompressed.webp`, label: '海景' },
+    { name: `${basePath}/image/bg/lights.webp`, label: '极光2' },
+    { name: `${basePath}/image/bg/aoyama-hara-not-old.webp`, label: '雪原' },
+    { name: `${basePath}/image/bg/zengjiayan.webp`, label: '曾家岩' }
 ]
 
 /**

@@ -192,12 +192,11 @@ export default function Home() {
                     {/* GitHub贡献图 */}
                     <GitHubContributions
                         contributions={github.contributions}
-                        isLoading={github.isLoadingContributions}
-                        error={github.contributionsError}
                         username={github.githubUsername}
                         totalContributions={github.totalContributions}
                         currentYear={github.contributionsYear}
-                        onRefresh={github.refreshContributions}
+                        availableYears={github.availableYears}
+                        updatedAt={github.updatedAt}
                         onYearChange={github.updateContributionsYear}
                     />
 
