@@ -1,21 +1,15 @@
 'use client'
 
-import { useState } from 'react'
 import TimeDisplay from './TimeDisplay'
 
 /**
- * 时间挂件容器(右上角浮动)
- * 农历日历已移除,只保留时间/日期显示。
+ * 时间挂件容器(右上角浮动)。
+ * 只保留时钟,不再有卡片外框与折叠状态。
  */
 export default function TimeCalendarWidget() {
-    const [isExpanded, setIsExpanded] = useState(true)
-
     return (
-        <div className="fixed top-24 right-6 z-40">
-            <TimeDisplay
-                isExpanded={isExpanded}
-                onToggle={() => setIsExpanded(!isExpanded)}
-            />
+        <div className="fixed right-4 top-[4.75rem] z-40 sm:right-6 sm:top-24">
+            <TimeDisplay />
         </div>
     )
 }

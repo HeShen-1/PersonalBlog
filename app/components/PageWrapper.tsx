@@ -3,8 +3,10 @@
 import { useTheme } from './ThemeProvider'
 import { useBackground } from './BackgroundProvider'
 import { getBackgroundImages, BLUR_LEVELS } from '../data/constants'
-import BackgroundSelector from './home/BackgroundSelector'
-import { AnimatePresence } from 'framer-motion'
+import dynamic from 'next/dynamic'
+
+// 背景选择器只在点开时才需要,framer-motion 不该因为它进入每页首屏包
+const BackgroundSelector = dynamic(() => import('./home/BackgroundSelector'), { ssr: false })
 
 interface PageWrapperProps {
     children: React.ReactNode
@@ -60,16 +62,14 @@ export default function PageWrapper({
 
             {/* 背景选择器 - 浅色模式下显示 */}
             {theme === 'light' && showBgSelector && (
-                <AnimatePresence>
-                    <BackgroundSelector
-                        backgroundImages={backgroundImages}
-                        currentBg={currentBg}
-                        setCurrentBg={setCurrentBg}
-                        backgroundBlur={backgroundBlur}
-                        setBackgroundBlur={setBackgroundBlur}
-                        onClose={() => setShowBgSelector(false)}
-                    />
-                </AnimatePresence>
+                <BackgroundSelector
+                    backgroundImages={backgroundImages}
+                    currentBg={currentBg}
+                    setCurrentBg={setCurrentBg}
+                    backgroundBlur={backgroundBlur}
+                    setBackgroundBlur={setBackgroundBlur}
+                    onClose={() => setShowBgSelector(false)}
+                />
             )}
 
             {/* 页面内容 */}

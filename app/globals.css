@@ -804,3 +804,29 @@ html {
         animation: none !important;
     }
 }
+
+@keyframes enter-slide-down {
+    from {
+        transform: translate3d(0, -100%, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.enter-slide-down {
+    animation: enter-slide-down 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* 导航栏按钮:先给一个可用版本,玻璃系统落地后由 .glass-* 统一接管 */
+.glass-nav-btn {
+    background: rgba(255, 255, 255, 0.10);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border-color: rgba(255, 255, 255, 0.20);
+}
+
+.glass-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}

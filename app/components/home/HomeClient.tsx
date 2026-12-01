@@ -2,8 +2,8 @@
 
 // React核心导入
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 
 // 组件导入
 import PageWrapper from '../PageWrapper'
@@ -23,16 +23,19 @@ import {
 
 // 组件导入
 import ProfileCard from './ProfileCard'
-import SkillsDisplay from './SkillsDisplay'
 import TimelineSection from './TimelineSection'
-import GitHubContributions from './GitHubContributions'
-import SitesSection from './SitesSection'
-import ProjectsSection from './ProjectsSection'
 import TimeCalendarWidget from './TimeCalendarWidget'
 
+// 首屏以下的内容按需加载:framer-motion 因此不再进入首屏关键路径
+// (预渲染 HTML 里这些区块照样在,只是水合与动画被推迟)
+const GitHubContributions = dynamic(() => import('./GitHubContributions'))
+const SitesSection = dynamic(() => import('./SitesSection'))
+const ProjectsSection = dynamic(() => import('./ProjectsSection'))
+const SkillsDisplay = dynamic(() => import('./SkillsDisplay'))
+
 // 弹窗组件导入
-import EmailCard from './modals/EmailCard'
-import PraiseCode from './modals/PraiseCode'
+const EmailCard = dynamic(() => import('./modals/EmailCard'))
+const PraiseCode = dynamic(() => import('./modals/PraiseCode'))
 
 import type { PostMeta } from '../../types/post'
 
@@ -207,45 +210,36 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
                 </div>
             </div>
 
-            {/* 成功提示动画 */}
-            <AnimatePresence>
-                {showCopySuccess && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 50, scale: 0.8 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -50, scale: 0.8 }}
-                        className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[60]"
-                    >
-                        <div className="bg-green-500/20 backdrop-blur-md border border-green-400/30 rounded-2xl px-6 py-4 shadow-2xl">
-                            <div className="flex items-center space-x-3">
-                                <div className="w-8 h-8 bg-green-500/30 rounded-full flex items-center justify-center">
-                                    <span className="text-green-300 text-lg">✓</span>
-                                </div>
-                                <div>
-                                    <p className="text-green-300 font-medium">复制成功！</p>
-                                </div>
+            {/* 成功提示 */}
+            {showCopySuccess && (
+                <div className="enter-pulse fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[60]">
+                    <div className="bg-green-500/20 backdrop-blur-md border border-green-400/30 rounded-2xl px-6 py-4 shadow-2xl">
+                        <div className="flex items-center space-x-3">
+                            <div className="w-8 h-8 bg-green-500/30 rounded-full flex items-center justify-center">
+                                <span className="text-green-300 text-lg">✓</span>
+                            </div>
+                            <div>
+                                <p className="text-green-300 font-medium">复制成功！</p>
                             </div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    </div>
+                </div>
+            )}
 
             {/* 弹窗组件 */}
-            <AnimatePresence>
-                {showEmailCard && (
-                    <EmailCard
-                        onClose={() => setShowEmailCard(false)}
-                        onCopy={handleCopyEmail}
-                    />
-                )}
+            {showEmailCard && (
+                <EmailCard
+                    onClose={() => setShowEmailCard(false)}
+                    onCopy={handleCopyEmail}
+                />
+            )}
 
-                {showPraiseCode && (
-                    <PraiseCode
-                        onClose={() => setShowPraiseCode(false)}
-                        basePath={basePath}
-                    />
-                )}
-            </AnimatePresence>
+            {showPraiseCode && (
+                <PraiseCode
+                    onClose={() => setShowPraiseCode(false)}
+                    basePath={basePath}
+                />
+            )}
         </PageWrapper>
     )
 } 

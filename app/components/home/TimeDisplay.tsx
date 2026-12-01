@@ -1,104 +1,46 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { Clock, Calendar, Minus } from 'lucide-react'
-
-interface TimeDisplayProps {
-    isExpanded: boolean
-    onToggle: () => void
-}
+import { useEffect, useState } from 'react'
 
 /**
- * 时间显示组件
- * 显示当前时间和日期，带有动画效果和展开/收起功能
- * 修复了SSR水合问题，避免服务端和客户端时间不匹配
+ * 极简数字钟。
+ * 没有外框按钮、没有折叠状态:只有时间和日期,玻璃由 .glass 统一提供。
+ * 首帧渲染占位符,挂载后再显示真实时间(避免 SSR 水合不一致)。
  */
-export default function TimeDisplay({ isExpanded, onToggle }: TimeDisplayProps) {
-    const [currentTime, setCurrentTime] = useState(new Date())
-    const [mounted, setMounted] = useState(false)
+export default function TimeDisplay() {
+    const [now, setNow] = useState<Date | null>(null)
 
     useEffect(() => {
-        // 标记组件已挂载，避免SSR水合问题
-        setMounted(true)
-
-        const timer = setInterval(() => {
-            setCurrentTime(new Date())
-        }, 1000)
-
+        setNow(new Date())
+        const timer = setInterval(() => setNow(new Date()), 1000)
         return () => clearInterval(timer)
     }, [])
 
-    const formatTime = (date: Date) => {
-        return date.toLocaleTimeString('zh-CN', {
+    const time = now
+        ? now.toLocaleTimeString('zh-CN', {
             hour12: false,
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit'
         })
-    }
+        : '--:--:--'
 
-    const formatDate = (date: Date) => {
-        return date.toLocaleDateString('zh-CN', {
-            year: 'numeric',
+    const date = now
+        ? now.toLocaleDateString('zh-CN', {
             month: 'long',
             day: 'numeric',
             weekday: 'long'
         })
-    }
+        : ''
 
     return (
-        <div
-            className="enter-pulse bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 relative overflow-hidden"
-            style={{
-                padding: isExpanded ? '16px' : '8px 12px',
-                minWidth: isExpanded ? '180px' : 'auto'
-            }}
-        >
-            {/* 展开/收起按钮 */}
-            <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={onToggle}
-                className="absolute top-2 right-2 p-1 bg-white/10 backdrop-blur-md rounded-md hover:bg-white/20 transition-all duration-300 z-10"
-                title={isExpanded ? "收起" : "展开"}
-            >
-                <Minus
-                    size={12}
-                    className="text-white/70"
-                    style={{
-                        transform: isExpanded ? 'rotate(0deg)' : 'rotate(90deg)',
-                        transition: 'transform 0.3s ease'
-                    }}
-                />
-            </motion.button>
-
-            {/* 时间显示 */}
-            <div className="flex items-center space-x-2">
-                <Clock size={14} className="text-white/70" />
-                <span className="text-white font-mono text-sm font-medium whitespace-nowrap">
-                    {mounted ? formatTime(currentTime) : '--:--:--'}
-                </span>
+        <div className="glass rounded-2xl px-4 py-3 text-right">
+            <div className="min-w-[7.5ch] font-mono text-lg font-medium leading-none tabular-nums text-white sm:text-2xl">
+                {time}
             </div>
-
-            {/* 日期显示 - 只在展开时显示 */}
-            <motion.div
-                initial={false}
-                animate={{
-                    opacity: isExpanded ? 1 : 0,
-                    height: isExpanded ? 'auto' : 0,
-                    marginTop: isExpanded ? '8px' : 0
-                }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="overflow-hidden"
-            >
-                <div className="flex items-center space-x-2">
-                    <Calendar size={14} className="text-white/70" />
-                    <span className="text-white/80 text-xs font-medium">
-                        {mounted ? formatDate(currentTime) : '--年--月--日 --'}
-                    </span>
-                </div>
-            </motion.div>
+            <div className="mt-1.5 text-[11px] font-medium tracking-wide text-white/55">
+                {date}
+            </div>
         </div>
     )
 }
