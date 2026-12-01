@@ -4,6 +4,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
+        "dev:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next dev",
         "prebuild": "node scripts/build-feeds.mjs && node scripts/build-search-index.mjs",
         "build": "next build",
         "start": "npx serve out",
