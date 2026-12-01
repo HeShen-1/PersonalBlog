@@ -5,7 +5,6 @@
     "scripts": {
         "dev": "next dev",
         "dev:clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next dev",
-        "prebuild": "node scripts/build-feeds.mjs && node scripts/build-search-index.mjs",
         "build": "next build",
         "start": "npx serve out",
         "lint": "next lint",
@@ -17,7 +16,8 @@
         "content:migrate": "node scripts/migrate-posts.mjs",
         "assets:backgrounds": "node scripts/optimize-backgrounds.mjs",
         "deploy": "npm run verify && next build && npx wrangler pages deploy out --project-name=river911",
-        "content:search": "node scripts/build-search-index.mjs"
+        "content:search": "node scripts/build-search-index.mjs",
+        "content:feeds": "node scripts/build-feeds.mjs"
     },
     "dependencies": {
         "@tailwindcss/typography": "^0.5.16",
