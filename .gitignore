@@ -84,3 +84,5 @@ Thumbs.db
 # Temporary folders
 tmp/
 temp/ 
+# 构建期生成的全文索引
+public/search-index.json

@@ -1,10 +1,13 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import type { PostMeta } from '../../types/post'
 import BlogList from './BlogList'
 import Pagination from './Pagination'
+import SearchResults from './SearchResults'
+import { useSearchIndex } from '../../hooks/useSearchIndex'
+import { search } from '../../lib/search'
 
 const PAGE_SIZE = 20
 
@@ -32,6 +35,15 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
     const [category, setCategory] = useState('全部')
     const [keyword, setKeyword] = useState('')
     const [page, setPage] = useState(1)
+    const { docs, loading: indexLoading, error: indexError, load: loadIndex } = useSearchIndex()
+
+    const trimmed = keyword.trim()
+    const searching = trimmed.length > 0
+
+    // 载入全文索引的时机:用户开始输入(而不是页面一打开)
+    useEffect(() => {
+        if (searching) void loadIndex()
+    }, [searching, loadIndex])
 
     const filtered = useMemo(() => {
         const kw = keyword.trim().toLowerCase()
@@ -46,9 +58,23 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
             )
     }, [posts, category, keyword])
 
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+    // 全文命中(索引就绪后接管列表)
+    const hits = useMemo(() => {
+        if (!docs || !searching) return null
+        const all = search(docs, trimmed)
+        return category === '全部' ? all : all.filter((hit) => hit.category === category)
+    }, [docs, searching, trimmed, category])
+
+    const useFullText = hits !== null && hits.length > 0
+    const resultTotal = useFullText ? hits.length : filtered.length
+    const totalPages = Math.max(1, Math.ceil(resultTotal / PAGE_SIZE))
     const currentPage = Math.min(page, totalPages)
-    const paged = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+    const paged = useFullText
+        ? []
+        : filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+    const pagedHits = useFullText
+        ? hits.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+        : []
     const groups = groupByYear(paged)
 
     const resetAnd = (fn: () => void) => {
@@ -66,7 +92,8 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
                         type="search"
                         value={keyword}
                         onChange={(event) => resetAnd(() => setKeyword(event.target.value))}
-                        placeholder="搜索标题、摘要或标签…"
+                        onFocus={() => void loadIndex()}
+                        placeholder="搜标题、摘要、标签,以及正文…"
                         className="w-full rounded-xl border border-white/10 bg-white/5 py-3 pl-11 pr-10 text-sm text-white placeholder-white/30 outline-none transition-colors focus:border-emerald-400/50"
                     />
                     {keyword && (
@@ -104,15 +131,25 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
 
             <p className="text-xs text-white/40">
                 {filtered.length > 0
-                    ? `共 ${filtered.length} 条记录${category !== '全部' ? ` · ${category}` : ''}`
+                    ? `共 ${resultTotal} 条记录${category !== '全部' ? ` · ${category}` : ''}${useFullText ? ' · 已检索正文' : ''}`
                     : ''}
             </p>
 
-            {/* 列表 */}
-            {filtered.length === 0 ? (
+            {/* 列表:全文命中优先,否则退回年份分组的常规列表 */}
+            {useFullText ? (
+                <SearchResults
+                    hits={pagedHits}
+                    query={trimmed}
+                    total={hits.length}
+                    loading={indexLoading}
+                    error={indexError}
+                />
+            ) : filtered.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/15 px-6 py-14 text-center">
                                         <p className="text-base font-medium text-white/80">没有匹配的内容</p>
-                    <p className="mt-2 text-sm text-white/50">换个关键词或分类试试。</p>
+                    <p className="mt-2 text-sm text-white/50">
+                        {indexLoading ? '正在载入全文索引…' : '换个关键词或分类试试。'}
+                    </p>
                 </div>
             ) : (
                 <div className="space-y-10">
@@ -133,7 +170,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
                 totalPages={totalPages}
                 onPageChange={setPage}
                 pageSize={PAGE_SIZE}
-                total={filtered.length}
+                total={resultTotal}
             />
         </div>
     )

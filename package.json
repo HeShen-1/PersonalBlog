@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
-        "prebuild": "node scripts/build-feeds.mjs",
+        "prebuild": "node scripts/build-feeds.mjs && node scripts/build-search-index.mjs",
         "build": "next build",
         "start": "npx serve out",
         "lint": "next lint",
@@ -15,7 +15,8 @@
         "content:projects": "node scripts/fetch-projects.mjs",
         "content:migrate": "node scripts/migrate-posts.mjs",
         "assets:backgrounds": "node scripts/optimize-backgrounds.mjs",
-        "deploy": "npm run verify && next build && npx wrangler pages deploy out --project-name=river911"
+        "deploy": "npm run verify && next build && npx wrangler pages deploy out --project-name=river911",
+        "content:search": "node scripts/build-search-index.mjs"
     },
     "dependencies": {
         "@tailwindcss/typography": "^0.5.16",
