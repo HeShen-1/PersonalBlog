@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { Gamepad2, Globe, Code, Sparkles, FlaskConical, Cpu } from 'lucide-react'
 import PageWrapper from '../components/PageWrapper'
 import Link from 'next/link'
@@ -74,38 +73,27 @@ export default function LabPage() {
                 {/* 页面标题区域 */}
                 <div className="relative overflow-hidden py-16">
                     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                            className="text-4xl md:text-5xl font-bold text-white mb-4"
+                        <h1 className="enter-rise text-4xl md:text-5xl font-bold text-white mb-4"
                         >
                             🔬 实验室
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.1 }}
-                            className="text-lg text-gray-300 max-w-2xl mx-auto"
+                        </h1>
+                        <p className="enter-rise enter-d1 mx-auto max-w-2xl text-lg text-white/60"
                         >
                             探索创意与技术的无限可能，这里收集了各种有趣的实验性项目和作品
-                        </motion.p>
+                        </p>
                     </div>
                 </div>
 
                 {/* 分区网格 */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {labSections.map((section, index) => (
-                            <motion.div
+                        {labSections.map((section) => (
+                            <div
                                 key={section.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
                                 className="group"
                             >
                                 <Link href={section.link} prefetch={false}>
-                                    <div className="relative h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105 cursor-pointer">
+                                    <div className="glass relative h-full cursor-pointer p-6 transition-transform duration-300 hover:-translate-y-1">
                                         {/* 背景渐变效果 */}
                                         <div className={`absolute inset-0 bg-gradient-to-br ${section.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`} />
 
@@ -139,7 +127,7 @@ export default function LabPage() {
                                         </div>
                                     </div>
                                 </Link>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>

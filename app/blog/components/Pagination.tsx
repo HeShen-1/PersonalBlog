@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 
 interface PaginationProps {
@@ -81,11 +80,7 @@ export default function Pagination({
     const endItem = Math.min(currentPage * pageSize, total)
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 p-6"
-        >
+        <div className="glass flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 p-6">
             {/* 左侧：显示范围信息 */}
             <div className="text-sm text-gray-600 dark:text-gray-400">
                 显示 <span className="font-medium text-emerald-300">{startItem}</span> 到{' '}
@@ -96,19 +91,17 @@ export default function Pagination({
             {/* 右侧：分页控件 */}
             <div className="flex items-center space-x-2">
                 {/* 上一页按钮 */}
-                <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                <button
                     onClick={() => onPageChange(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-300 ${currentPage === 1
+                    className={`flex items-center space-x-2 rounded-xl px-4 py-2 transition-all duration-200 hover:scale-105 active:scale-95 ${currentPage === 1
                         ? 'text-gray-400 cursor-not-allowed bg-gray-100/10 dark:bg-gray-800/10'
                         : 'text-gray-700 dark:text-gray-300 bg-white/10 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-black/30 border border-white/20'
                         }`}
                 >
                     <ChevronLeft size={16} />
                     <span className="hidden sm:block">上一页</span>
-                </motion.button>
+                </button>
 
                 {/* 页码按钮 */}
                 <div className="flex items-center space-x-1">
@@ -119,26 +112,22 @@ export default function Pagination({
                                     <MoreHorizontal size={16} />
                                 </div>
                             ) : (
-                                <motion.button
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
+                                <button
                                     onClick={() => onPageChange(page as number)}
-                                    className={`w-10 h-10 rounded-xl font-medium transition-all duration-300 ${currentPage === page
+                                    className={`h-10 w-10 rounded-xl font-medium transition-all duration-200 hover:scale-110 active:scale-90 ${currentPage === page
                                         ? 'bg-emerald-400 text-black shadow-lg shadow-emerald-400/25'
                                         : 'text-gray-700 dark:text-gray-300 bg-white/10 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-black/30 border border-white/20'
                                         }`}
                                 >
                                     {page}
-                                </motion.button>
+                                </button>
                             )}
                         </div>
                     ))}
                 </div>
 
                 {/* 下一页按钮 */}
-                <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                <button
                     onClick={() => onPageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
                     className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-300 ${currentPage === totalPages
@@ -148,9 +137,9 @@ export default function Pagination({
                 >
                     <span className="hidden sm:block">下一页</span>
                     <ChevronRight size={16} />
-                </motion.button>
+                </button>
             </div>
-        </motion.div>
+        </div>
     )
 }
 
@@ -164,14 +153,8 @@ export function SimplePagination({ currentPage, totalPages, onPageChange }: Omit
     }
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass flex items-center justify-center space-x-4 p-4"
-        >
-            <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+        <div className="glass flex items-center justify-center space-x-4 p-4">
+            <button
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
                 className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${currentPage === 1
@@ -181,15 +164,13 @@ export function SimplePagination({ currentPage, totalPages, onPageChange }: Omit
             >
                 <ChevronLeft size={16} />
                 <span>上一页</span>
-            </motion.button>
+            </button>
 
             <div className="px-4 py-2 text-gray-700 dark:text-gray-300">
                 <span className="font-medium">{currentPage}</span> / <span className="font-medium">{totalPages}</span>
             </div>
 
-            <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+            <button
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
                 className={`flex items-center space-x-2 px-6 py-3 rounded-xl transition-all duration-300 ${currentPage === totalPages
@@ -199,7 +180,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange }: Omit
             >
                 <span>下一页</span>
                 <ChevronRight size={16} />
-            </motion.button>
-        </motion.div>
+            </button>
+        </div>
     )
 } 

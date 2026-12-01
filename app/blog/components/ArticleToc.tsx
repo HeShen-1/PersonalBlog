@@ -46,7 +46,7 @@ export default function ArticleToc({ toc }: ArticleTocProps) {
     if (toc.length === 0) return null
 
     return (
-        <nav aria-label="文章目录" className="sticky top-28 max-h-[calc(100vh-9rem)] overflow-auto pr-2">
+        <nav aria-label="文章目录" className="glass-soft sticky top-28 max-h-[calc(100vh-9rem)] overflow-auto p-4">
             <p className="mb-3 text-xs font-medium uppercase tracking-widest text-white/40">目录</p>
             <ul className="space-y-1.5 border-l border-white/10">
                 {toc.map((item) => {

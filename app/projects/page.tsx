@@ -1,6 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { ExternalLink, Github, Star, GitFork } from 'lucide-react'
 import { PROJECT_CONFIGS } from '../data/constants'
 import PageWrapper from '../components/PageWrapper'
@@ -26,34 +25,29 @@ export default function ProjectsPage() {
             <div className="navbar-safe-area">
                 <div className="relative overflow-hidden py-16">
                     <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
+                        <h1
                             className="mb-4 text-4xl font-bold text-white md:text-5xl"
                         >
                             项目作品集
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.1 }}
+                        </h1>
+                        <p
                             className="mx-auto max-w-2xl text-lg text-white/60"
                         >
                             正在做和做过的东西。star / 最近推送是构建时抓的快照,更新于 {PROJECTS_UPDATED_AT}。
-                        </motion.p>
+                        </p>
                     </div>
                 </div>
 
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {projects.map((project, index) => (
-                            <motion.div
+                            <div
+
                                 key={project.title}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: index * 0.06 }}
-                                className="group"
+
+                                className="enter-rise group"
+
+                                style={{ animationDelay: `${Math.min(index, 8) * 0.05}s` }}
                             >
                                 <div className="glass flex h-full flex-col p-6 transition-transform duration-300 hover:-translate-y-1">
                                     <div className="mb-4 flex items-start justify-between gap-3">
@@ -122,14 +116,11 @@ export default function ProjectsPage() {
                                         )}
                                     </div>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.6 }}
+                    <div
                         className="mt-12 text-center"
                     >
                         <p className="mb-4 text-white/40">还有别的仓库在 GitHub 上。</p>
@@ -142,7 +133,7 @@ export default function ProjectsPage() {
                             <Github className="mr-2 h-5 w-5" />
                             访问我的 GitHub
                         </a>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
         </PageWrapper>
