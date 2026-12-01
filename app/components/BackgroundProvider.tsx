@@ -26,7 +26,7 @@ interface BackgroundProviderProps {
  */
 export function BackgroundProvider({ children, basePath = '' }: BackgroundProviderProps) {
     const [mounted, setMounted] = useState(false)
-    const [currentBg, setCurrentBgState] = useState(`${basePath}/image/bg/lights.webp`)
+    const [currentBg, setCurrentBgState] = useState(`${basePath}/image/bg/aurora-svolvaer.webp`)
     const [backgroundBlur, setBackgroundBlurState] = useState(0)
     const [showBgSelector, setShowBgSelector] = useState(false)
 
@@ -111,7 +111,7 @@ export function useBackgroundSafe() {
     // 如果没有Provider，返回默认值
     if (context === undefined) {
         return {
-            currentBg: '/image/bg/lights.webp',
+            currentBg: '/image/bg/aurora-svolvaer.webp',
             setCurrentBg: () => { },
             backgroundBlur: 0,
             setBackgroundBlur: () => { },

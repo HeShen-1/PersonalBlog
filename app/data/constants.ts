@@ -79,16 +79,23 @@ export const SKILL_SUGGESTIONS = [
 /**
  * 获取背景图片配置
  *
- * 选型原则(见 README / 玻璃系统说明):
+ * 选型原则:
  * - 大块柔和的形状,避免细碎纹理
  * - 主色收敛到一两种,且标题区(上半屏)不能过亮,否则白字一定糊
- * 实测三个候选的标题区亮度:night 12.5 / lights 27.4 / aurora 38.4(0-255)。
- * 其余候选因为标题区亮度过高或画面里压着游戏水印被移除,原件在 assets/originals/bg/。
+ *
+ * 现在这四张都是实拍风景(来自 Wikimedia Commons,许可见 credits/backgrounds.md),
+ * 用与之前同一套指标量过(标题区亮度 / 卡片区亮度 / 纹理):
+ *   aurora-svolvaer  hero 10  card 50  纹理 19.8
+ *   aurora-idaho     hero 33  card 48  纹理 16.3
+ *   matterhorn-moon  hero 29  card 105 纹理 20.6
+ *   sunset-sea       hero 91  card 42  纹理 14.3
+ * 之前那批是游戏截图(Forza 水印)和重复图,已移到 assets/originals/bg/。
  */
 export const getBackgroundImages = (basePath: string): BackgroundImage[] => [
-    { name: `${basePath}/image/bg/lights.webp`, label: '极光海岸' },
-    { name: `${basePath}/image/bg/night.webp`, label: '雪夜' },
-    { name: `${basePath}/image/bg/aurora.webp`, label: '极光' }
+    { name: `${basePath}/image/bg/aurora-svolvaer.webp`, label: '极光小镇' },
+    { name: `${basePath}/image/bg/aurora-idaho.webp`, label: '极光' },
+    { name: `${basePath}/image/bg/matterhorn-moon.webp`, label: '月下雪峰' },
+    { name: `${basePath}/image/bg/sunset-sea.webp`, label: '落日海面' }
 ]
 
 /**
