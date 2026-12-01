@@ -50,7 +50,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
         <>
             <nav
                 className={`enter-slide-down fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled
-                    ? 'glass glass-bar glass-refract'
+                    ? 'border-b border-white/20 bg-black/40 shadow-lg backdrop-blur-md'
                     : 'bg-transparent'
                     }`}
             >
