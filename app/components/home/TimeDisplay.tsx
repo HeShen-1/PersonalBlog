@@ -48,21 +48,8 @@ export default function TimeDisplay({ isExpanded, onToggle }: TimeDisplayProps) 
     }
 
     return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{
-                opacity: 1,
-                scale: 1,
-                width: isExpanded ? 'auto' : 'fit-content',
-                height: isExpanded ? 'auto' : 'fit-content'
-            }}
-            transition={{
-                duration: 0.4,
-                ease: "easeInOut",
-                width: { duration: 0.3 },
-                height: { duration: 0.3 }
-            }}
-            className="bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 relative overflow-hidden"
+        <div
+            className="enter-pulse bg-black/20 backdrop-blur-md rounded-2xl border border-white/10 relative overflow-hidden"
             style={{
                 padding: isExpanded ? '16px' : '8px 12px',
                 minWidth: isExpanded ? '180px' : 'auto'
@@ -112,6 +99,6 @@ export default function TimeDisplay({ isExpanded, onToggle }: TimeDisplayProps) 
                     </span>
                 </div>
             </motion.div>
-        </motion.div>
+        </div>
     )
 }

@@ -83,13 +83,8 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
 
             {/* 主要内容区域 */}
             <div className="flex flex-col lg:flex-row min-h-screen navbar-safe-area">
-                {/* 左侧栏 */}
-                <motion.div
-                    initial={{ x: -300, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.8 }}
-                    className="w-full lg:w-80 p-4 sm:p-6 space-y-4 sm:space-y-6 h-fit"
-                >
+                {/* 左侧栏 - 首屏可见,用 CSS 入场,避免水合前不可见 */}
+                <div className="enter-slide-left w-full lg:w-80 p-4 sm:p-6 space-y-4 sm:space-y-6 h-fit">
                     {/* 个人信息卡片 */}
                     <ProfileCard
                         profileData={profile.profileData}
@@ -99,70 +94,28 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
                     <TimelineSection
                         timelineData={timeline.getSortedTimelineData()}
                     />
-
-
-                </motion.div>
+                </div>
 
                 {/* 主要内容区域 */}
                 <div className="flex-1 p-4 sm:p-6 space-y-6 sm:space-y-8 min-h-screen flex flex-col">
-                    {/* 欢迎区域 */}
-                    <motion.div
-                        initial={{ y: -50, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="text-left w-full sm:w-80 mb-6 sm:mb-8"
-                    >
+                    {/* 欢迎区域 - 首屏,LCP 元素在这里,必须首帧可见 */}
+                    <div className="enter-rise text-left w-full sm:max-w-[38rem] mb-6 sm:mb-8">
                         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
                             Hello I&apos;m <span className="bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">River</span>
                         </h1>
 
                         {/* 动态文字效果 */}
                         <div className="mb-4 sm:mb-6">
-                            <motion.span
-                                className="text-base sm:text-lg bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-medium"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{
-                                    opacity: 1,
-                                    y: 0,
-                                    backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-                                }}
-                                transition={{
-                                    opacity: { duration: 0.8, delay: 0.5 },
-                                    y: { duration: 0.8, delay: 0.5 },
-                                    backgroundPosition: {
-                                        duration: 3,
-                                        repeat: Infinity,
-                                        ease: "linear"
-                                    }
-                                }}
-                                style={{ backgroundSize: '200% 100%' }}
-                            >
+                            <span className="text-base sm:text-lg bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-medium text-gradient-drift">
                                 Interest is the best guiding factor for development.
-                            </motion.span>
+                            </span>
                         </div>
 
-                        <motion.p
-                            className="text-base sm:text-lg mb-6 sm:mb-8"
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 0.7 }}
-                        >
-                            <motion.span
-                                className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent font-medium"
-                                animate={{
-                                    backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-                                }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                    delay: 1
-                                }}
-                                style={{ backgroundSize: '200% 100%' }}
-                            >
+                        <p className="text-base sm:text-lg mb-6 sm:mb-8">
+                            <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent font-medium text-gradient-drift">
                                 How there&apos;s so many things i wanna get to know.
-                            </motion.span>
-                        </motion.p>
+                            </span>
+                        </p>
 
                         {/* 社交链接 */}
                         <div className="flex space-x-4 mb-6 sm:mb-8">
@@ -194,16 +147,11 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
                                 }
                             })}
                         </div>
-                    </motion.div>
+                    </div>
 
-                    {/* 最近文章 */}
+                    {/* 最近文章 - 桌面端在首屏内,同样走 CSS 入场 */}
                     {recentPosts.length > 0 && (
-                        <motion.section
-                            initial={{ y: 30, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.7, delay: 0.35 }}
-                            className="space-y-4"
-                        >
+                        <section className="enter-rise enter-d2 space-y-4">
                             <div className="flex items-baseline justify-between">
                                 <h2 className="text-sm font-medium uppercase tracking-widest text-white/40">最近</h2>
                                 <Link href="/blog" prefetch={false} className="text-sm text-white/50 transition-colors hover:text-white">
@@ -234,7 +182,7 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
                                     </Link>
                                 ))}
                             </div>
-                        </motion.section>
+                        </section>
                     )}
 
                     {/* GitHub贡献图 */}

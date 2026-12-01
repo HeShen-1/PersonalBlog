@@ -713,3 +713,94 @@ html {
     word-break: break-word;
     overflow-wrap: break-word;
 }
+/* ============================================================
+   首屏入场动画(纯 CSS)
+   ------------------------------------------------------------
+   原因:原来用 framer-motion 的 initial={{ opacity: 0 }} 做首屏入场,
+   这些初值会被写进预渲染 HTML,导致首屏文字在 JS 水合前完全不可见。
+   实测 LCP 元素 h1 的 1270ms 里有 1267ms 是在等这件事。
+   这里改成纯 CSS:只动 transform、opacity 恒为 1,首帧即可绘制。
+   ============================================================ */
+@keyframes enter-rise {
+    from {
+        transform: translate3d(0, 14px, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes enter-slide-left {
+    from {
+        transform: translate3d(-24px, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes pulse-in {
+    from {
+        transform: scale(0.94);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.enter-rise {
+    animation: enter-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.enter-slide-left {
+    animation: enter-slide-left 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.enter-pulse {
+    animation: pulse-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.enter-d1 {
+    animation-delay: 0.1s;
+}
+
+.enter-d2 {
+    animation-delay: 0.18s;
+}
+
+.enter-d3 {
+    animation-delay: 0.26s;
+}
+
+/* 渐变文字的色带漂移,原来是 framer-motion 每帧写 style,改成 CSS 动画 */
+@keyframes gradient-drift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.text-gradient-drift {
+    background-size: 200% 100%;
+    animation: gradient-drift 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enter-rise,
+    .enter-slide-left,
+    .enter-pulse,
+    .text-gradient-drift {
+        animation: none !important;
+    }
+}
