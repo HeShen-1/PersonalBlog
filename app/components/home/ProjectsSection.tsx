@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ProjectConfig } from '../../types/profile'
+import { getProjectStatus, getRepoStats, STATUS_CLASS, STATUS_LABEL } from '../../lib/projectStats'
 import { ArrowRight } from 'lucide-react'
 
 interface ProjectsSectionProps {
@@ -43,21 +44,9 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                         <h3 className="text-white font-semibold mb-1 sm:mb-2 text-sm sm:text-base group-hover:text-blue-400 transition-colors">{project.title}</h3>
                                         {/* 项目状态显示 */}
                                         <div className="mb-2">
-                                            {project.status === 'active' && (
-                                                <span className="inline-block px-2 py-1 text-xs rounded-full bg-green-500/20 text-green-400">
-                                                    活跃开发中
-                                                </span>
-                                            )}
-                                            {project.status === 'maintained' && (
-                                                <span className="inline-block px-2 py-1 text-xs rounded-full bg-blue-500/20 text-blue-400">
-                                                    维护中
-                                                </span>
-                                            )}
-                                            {!project.status && (
-                                                <span className="inline-block px-2 py-1 text-xs rounded-full bg-green-500/20 text-green-400">
-                                                    活跃开发中
-                                                </span>
-                                            )}
+                                            <span className={`inline-block rounded-full px-2 py-1 text-xs ${STATUS_CLASS[getProjectStatus(getRepoStats(project.href))]}`}>
+                                                {STATUS_LABEL[getProjectStatus(getRepoStats(project.href))]}
+                                            </span>
                                         </div>
                                         <p className="text-white/60 text-xs sm:text-sm leading-relaxed">{project.subtitle}</p>
                                     </div>

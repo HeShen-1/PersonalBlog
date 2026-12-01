@@ -1,0 +1,272 @@
+{
+  "updatedAt": "2026-12-01",
+  "source": "gh",
+  "repos": {
+    "minicode": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01",
+      "language": "Go",
+      "isFork": false
+    },
+    "agent-receipt": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01",
+      "language": null,
+      "isFork": false
+    },
+    "The-Tech-Ledger": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-01",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "wx2md": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01",
+      "language": "HTML",
+      "isFork": false
+    },
+    "dsh-annotator": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-29",
+      "language": "JavaScript",
+      "isFork": false
+    },
+    "DocVault": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-13",
+      "language": null,
+      "isFork": false
+    },
+    "braid": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-10",
+      "language": "Go",
+      "isFork": false
+    },
+    "rea": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-27",
+      "language": "TypeScript",
+      "isFork": true
+    },
+    "dsh-pg-grid": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-21",
+      "language": "JavaScript",
+      "isFork": false
+    },
+    "awesome-dsh-plugin": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-21",
+      "language": "Python",
+      "isFork": true
+    },
+    "dsh-composer-enhance": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-21",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "Prism": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-10-08",
+      "language": "Go",
+      "isFork": false
+    },
+    "devflow": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-30",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "dsh-codex-bridge": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-24",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "deepseek-whale-wallpaper": {
+      "stars": 3,
+      "forks": 0,
+      "pushedAt": "2026-09-18",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "OpenMAIC": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-11",
+      "language": "TypeScript",
+      "isFork": true
+    },
+    "filament-segmentation-2026": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-09-08",
+      "language": "Python",
+      "isFork": false
+    },
+    "ai-learn": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-02",
+      "language": null,
+      "isFork": false
+    },
+    "ai-learn-lab": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-02",
+      "language": "Jupyter Notebook",
+      "isFork": false
+    },
+    "wanbaolv": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-06-28",
+      "language": "Python",
+      "isFork": false
+    },
+    "ICS": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-06-28",
+      "language": "Python",
+      "isFork": false
+    },
+    "PersonalBlog": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-06-22",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "-": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-06-03",
+      "language": "Python",
+      "isFork": false
+    },
+    "Biomed-Knowledge-Graph": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-05-23",
+      "language": "Python",
+      "isFork": false
+    },
+    "multimodal-docqa": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-03-09",
+      "language": "Python",
+      "isFork": false
+    },
+    "AI-Powered-LegalComplianceAssistant": {
+      "stars": 52,
+      "forks": 18,
+      "pushedAt": "2026-03-09",
+      "language": "Java",
+      "isFork": false
+    },
+    "Obsidian-Note": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-03-05",
+      "language": "Python",
+      "isFork": false
+    },
+    "ClawChat": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-03-05",
+      "language": "Python",
+      "isFork": false
+    },
+    "Qwen3-TTS-Web-Application": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-02-27",
+      "language": "Python",
+      "isFork": false
+    },
+    "MTS": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-01-27",
+      "language": "Python",
+      "isFork": false
+    },
+    "img": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-01-25",
+      "language": null,
+      "isFork": false
+    },
+    "Multi-agent-scientific-research-assistant": {
+      "stars": 3,
+      "forks": 1,
+      "pushedAt": "2025-09-28",
+      "language": "Python",
+      "isFork": false
+    },
+    "ColorDetectionOfMineWater": {
+      "stars": 6,
+      "forks": 1,
+      "pushedAt": "2025-09-18",
+      "language": "C#",
+      "isFork": false
+    },
+    "LangChain": {
+      "stars": 3,
+      "forks": 1,
+      "pushedAt": "2025-06-25",
+      "language": "Python",
+      "isFork": false
+    },
+    "generative-ai-for-beginners": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-06-23",
+      "language": "Jupyter Notebook",
+      "isFork": true
+    },
+    "GridMapEditor": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2025-06-12",
+      "language": "C++",
+      "isFork": false
+    },
+    "python-MachineLearning": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2025-05-03",
+      "language": "Jupyter Notebook",
+      "isFork": false
+    },
+    "-pygame-": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2024-08-12",
+      "language": "Python",
+      "isFork": false
+    }
+  }
+}

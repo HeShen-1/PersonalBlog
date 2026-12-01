@@ -12,6 +12,7 @@
         "verify": "npm run typecheck && node scripts/verify-content.mjs",
         "content:covers": "node scripts/generate-covers.mjs",
         "content:github": "node scripts/fetch-contributions.mjs",
+        "content:projects": "node scripts/fetch-projects.mjs",
         "content:migrate": "node scripts/migrate-posts.mjs",
         "assets:backgrounds": "node scripts/optimize-backgrounds.mjs",
         "deploy": "npm run verify && next build && npx wrangler pages deploy out --project-name=river911"

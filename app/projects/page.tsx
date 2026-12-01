@@ -4,55 +4,33 @@ import { motion } from 'framer-motion'
 import { ExternalLink, Github, Star, GitFork } from 'lucide-react'
 import { PROJECT_CONFIGS } from '../data/constants'
 import PageWrapper from '../components/PageWrapper'
-import { useMultipleGitHubStats } from '../hooks/useGitHubStats'
-import { useMemo } from 'react'
+import { getProjectStatus, getRepoStats, PROJECTS_UPDATED_AT, STATUS_CLASS, STATUS_LABEL } from '../lib/projectStats'
 
 /**
  * 项目页面
- * 展示个人项目作品集
+ * star / fork / 最近推送全部来自构建期快照(app/data/projects.json),
+ * 页面本身不发任何网络请求。
  */
 export default function ProjectsPage() {
-    // 使用 useMemo 缓存 repoUrls，避免每次渲染都重新创建数组
-    const repoUrls = useMemo(() => 
-        PROJECT_CONFIGS.map(project => project.href).filter(href => 
-            href && href.includes('github.com')
-        ), 
-        []
-    )
-    
-    // 获取 GitHub 统计信息（返回的是映射表）
-    const { statsMap, isLoading: statsLoading } = useMultipleGitHubStats(repoUrls)
-
-    // 扩展项目数据，添加更多详细信息
-    const projects = useMemo(() => 
-        PROJECT_CONFIGS.map((project) => {
-            // 根据项目的 href 从映射表中获取对应的统计信息
-            const stats = statsMap[project.href]
-            
-            return {
-                ...project,
-                description: project.subtitle,
-                technologies: [], // 后续可以添加技术栈
-                stars: stats?.stars ?? 0,
-                forks: stats?.forks ?? 0,
-                statsLoading: stats?.isLoading ?? statsLoading,
-                statsError: stats?.error ?? null
-            }
-        }),
-        [statsMap, statsLoading]
-    )
+    const projects = PROJECT_CONFIGS.map((project) => {
+        const stats = getRepoStats(project.href)
+        return {
+            ...project,
+            stats,
+            status: getProjectStatus(stats),
+        }
+    })
 
     return (
         <PageWrapper>
             <div className="navbar-safe-area">
-                {/* 页面标题区域 */}
                 <div className="relative overflow-hidden py-16">
-                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5 }}
-                            className="text-4xl md:text-5xl font-bold text-white mb-4"
+                            className="mb-4 text-4xl font-bold text-white md:text-5xl"
                         >
                             项目作品集
                         </motion.h1>
@@ -60,68 +38,36 @@ export default function ProjectsPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.1 }}
-                            className="text-lg text-gray-300 max-w-2xl mx-auto"
+                            className="mx-auto max-w-2xl text-lg text-white/60"
                         >
-                            探索我的开源项目和技术实践，每个项目都是一次学习与成长的旅程
+                            正在做和做过的东西。star / 最近推送是构建时抓的快照,更新于 {PROJECTS_UPDATED_AT}。
                         </motion.p>
                     </div>
                 </div>
 
-                {/* 项目网格 */}
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {projects.map((project, index) => (
                             <motion.div
                                 key={project.title}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                transition={{ duration: 0.5, delay: index * 0.06 }}
                                 className="group"
                             >
-                                <div className="glass h-full p-6 transition-transform duration-300 hover:-translate-y-1 flex flex-col">
-                                    {/* 项目图标和标题 */}
-                                    <div className="flex items-start justify-between mb-4">
-                                        <div className="flex items-center">
-                                            <div className="text-4xl mr-3">{project.icon}</div>
-                                            <div>
-                                                <h3 className="text-xl font-semibold text-white">
-                                                    {project.title}
-                                                </h3>
-                                                {/* 项目状态显示 */}
-                                                <div className="mt-1">
-                                                    {project.status === 'active' && (
-                                                        <span className="px-2 py-1 text-xs bg-green-500/20 text-green-400 rounded">
-                                                            活跃开发中
-                                                        </span>
-                                                    )}
-                                                    {project.status === 'maintained' && (
-                                                        <span className="px-2 py-1 text-xs bg-blue-500/20 text-blue-400 rounded">
-                                                            维护中
-                                                        </span>
-                                                    )}
-                                                    {project.status === 'completed' && (
-                                                        <span className="px-2 py-1 text-xs bg-purple-500/20 text-purple-400 rounded">
-                                                            已完成
-                                                        </span>
-                                                    )}
-                                                    {project.status === 'archived' && (
-                                                        <span className="px-2 py-1 text-xs bg-gray-500/20 text-gray-400 rounded">
-                                                            已归档
-                                                        </span>
-                                                    )}
-                                                    {project.status === 'experimental' && (
-                                                        <span className="px-2 py-1 text-xs bg-yellow-500/20 text-yellow-400 rounded">
-                                                            实验性
-                                                        </span>
-                                                    )}
-                                                    {project.status === 'planning' && (
-                                                        <span className="px-2 py-1 text-xs bg-orange-500/20 text-orange-400 rounded">
-                                                            规划中
-                                                        </span>
-                                                    )}
-                                                    {!project.status && (
-                                                        <span className="px-2 py-1 text-xs bg-green-500/20 text-green-400 rounded">
-                                                            活跃开发中
+                                <div className="glass flex h-full flex-col p-6 transition-transform duration-300 hover:-translate-y-1">
+                                    <div className="mb-4 flex items-start justify-between gap-3">
+                                        <div className="flex items-start gap-3">
+                                            <div className="text-4xl leading-none">{project.icon}</div>
+                                            <div className="min-w-0">
+                                                <h3 className="text-xl font-semibold text-white">{project.title}</h3>
+                                                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                                    <span className={`rounded px-2 py-0.5 text-xs ${STATUS_CLASS[project.status]}`}>
+                                                        {STATUS_LABEL[project.status]}
+                                                    </span>
+                                                    {project.stats?.language && (
+                                                        <span className="rounded bg-white/10 px-2 py-0.5 text-xs text-white/60">
+                                                            {project.stats.language}
                                                         </span>
                                                     )}
                                                 </div>
@@ -129,63 +75,34 @@ export default function ProjectsPage() {
                                         </div>
                                     </div>
 
-                                    {/* 项目内容区域 - 使用 flex-grow 占据剩余空间 */}
-                                    <div className="flex-grow">
-                                        {/* 项目描述 */}
-                                        <p className="text-gray-400 mb-4">
-                                            {project.description}
-                                        </p>
+                                    <div className="grow">
+                                        <p className="mb-4 text-white/60">{project.subtitle}</p>
 
-                                        {/* GitHub 统计 */}
-                                        {project.href && project.href.includes('github.com') && (
-                                            <div className="flex items-center space-x-4 mb-4 text-sm">
-                                                <span className="flex items-center text-gray-400 hover:text-yellow-400 transition-colors">
-                                                    <Star className="w-4 h-4 mr-1" />
-                                                    {project.statsLoading ? (
-                                                        <span className="animate-pulse">...</span>
-                                                    ) : project.statsError ? (
-                                                        <span className="text-red-400" title={project.statsError}>--</span>
-                                                    ) : (
-                                                        <span className="font-medium">{project.stars}</span>
-                                                    )}
+                                        {project.stats && (
+                                            <div className="mb-4 flex items-center space-x-4 text-sm text-white/50">
+                                                <span className="flex items-center transition-colors hover:text-yellow-300">
+                                                    <Star className="mr-1 h-4 w-4" />
+                                                    {project.stats.stars}
                                                 </span>
-                                                <span className="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
-                                                    <GitFork className="w-4 h-4 mr-1" />
-                                                    {project.statsLoading ? (
-                                                        <span className="animate-pulse">...</span>
-                                                    ) : project.statsError ? (
-                                                        <span className="text-red-400" title={project.statsError}>--</span>
-                                                    ) : (
-                                                        <span className="font-medium">{project.forks}</span>
-                                                    )}
+                                                <span className="flex items-center transition-colors hover:text-blue-300">
+                                                    <GitFork className="mr-1 h-4 w-4" />
+                                                    {project.stats.forks}
                                                 </span>
-                                            </div>
-                                        )}
-
-                                        {/* 技术栈（占位） */}
-                                        {project.technologies.length > 0 && (
-                                            <div className="flex flex-wrap gap-2 mb-4">
-                                                {project.technologies.map(tech => (
-                                                    <span
-                                                        key={tech}
-                                                        className="px-2 py-1 text-xs bg-gray-700 text-gray-300 rounded"
-                                                    >
-                                                        {tech}
-                                                    </span>
-                                                ))}
+                                                <span className="text-xs text-white/35">
+                                                    最近推送 {project.stats.pushedAt}
+                                                </span>
                                             </div>
                                         )}
                                     </div>
 
-                                    {/* 操作按钮 - 固定在底部 */}
-                                    <div className="flex items-center justify-between pt-4 border-t border-gray-700 min-h-[36px] mt-auto">
+                                    <div className="mt-auto flex min-h-[36px] items-center justify-between border-t border-white/10 pt-4">
                                         <a
                                             href={project.href}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center text-sm text-gray-400 hover:text-white transition-colors h-[24px]"
+                                            className="flex h-[24px] items-center text-sm text-white/60 transition-colors hover:text-white"
                                         >
-                                            <Github className="w-4 h-4 mr-1" />
+                                            <Github className="mr-1 h-4 w-4" />
                                             查看源码
                                         </a>
                                         {project.demoUrl ? (
@@ -193,14 +110,14 @@ export default function ProjectsPage() {
                                                 href={project.demoUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="flex items-center text-sm text-blue-400 hover:text-blue-300 transition-colors h-[24px]"
+                                                className="flex h-[24px] items-center text-sm text-emerald-300 transition-colors hover:text-emerald-200"
                                             >
-                                                <ExternalLink className="w-4 h-4 mr-1" />
+                                                <ExternalLink className="mr-1 h-4 w-4" />
                                                 在线演示
                                             </a>
                                         ) : (
-                                            <span className="flex items-center text-sm text-gray-500 h-[24px]">
-                                                演示开发中
+                                            <span className="flex h-[24px] items-center text-sm text-white/35">
+                                                暂无演示
                                             </span>
                                         )}
                                     </div>
@@ -209,23 +126,20 @@ export default function ProjectsPage() {
                         ))}
                     </div>
 
-                    {/* 更多项目提示 */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.6 }}
-                        className="text-center mt-12"
+                        className="mt-12 text-center"
                     >
-                        <p className="text-gray-500 mb-4">
-                            更多项目正在开发中...
-                        </p>
+                        <p className="mb-4 text-white/40">还有别的仓库在 GitHub 上。</p>
                         <a
-                            href={`https://github.com/HeShen-1`}
+                            href="https://github.com/HeShen-1"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors"
+                            className="glass-soft inline-flex items-center px-6 py-3 text-white transition-transform duration-200 hover:scale-[1.02]"
                         >
-                            <Github className="w-5 h-5 mr-2" />
+                            <Github className="mr-2 h-5 w-5" />
                             访问我的 GitHub
                         </a>
                     </motion.div>
@@ -233,4 +147,4 @@ export default function ProjectsPage() {
             </div>
         </PageWrapper>
     )
-} 
+}

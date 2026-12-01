@@ -147,78 +147,68 @@ export const SITE_CONFIGS: SiteConfig[] = [
  */
 export const PROJECT_CONFIGS: ProjectConfig[] = [
     {
-        title: '智能法律助手',
-        subtitle: '基于 Spring AI + RAG + Agent 的法律合规智能审查系统。',
+        title: '法律合规助手',
+        subtitle: '把合同审查、条款问答和报告生成串成一条流程,面向中小企业与律所。',
         icon: '⚖️',
         color: 'bg-green-500/20',
-        href: 'https://github.com/HeShen-1/AI-Powered-LegalComplianceAssistant',
-        status: 'active'
+        href: 'https://github.com/HeShen-1/AI-Powered-LegalComplianceAssistant'
     },
     {
-        title: '多模态文档问答',
-        subtitle: '支持文档上传、检索增强与引用回答的多模态 DocQA 系统。',
-        icon: '📄',
-        color: 'bg-blue-500/20',
-        href: 'https://github.com/HeShen-1/multimodal-docqa',
-        status: 'active'
+        title: 'minicode',
+        subtitle: '用 Go 写的终端编程助手:在自己的仓库里读代码、修 bug、跑测试,也能顺着一次任务看清 agent 怎么用工具。',
+        icon: '🧭',
+        color: 'bg-sky-500/20',
+        href: 'https://github.com/HeShen-1/minicode'
     },
     {
-        title: 'ClawChat',
-        subtitle: '基于 OpenClaw 的多渠道 AI Agent 基础设施，支持多模型接入与长期记忆。',
-        icon: '🦀',
-        color: 'bg-fuchsia-500/20',
-        href: 'https://github.com/HeShen-1/ClawChat',
-        status: 'active'
-    },
-    {
-        title: 'Qwen3 TTS Web 应用',
-        subtitle: '集成语音上传、转写校对与音色克隆生成的 Qwen3-TTS Web 应用。',
-        icon: '🎙️',
-        color: 'bg-cyan-500/20',
-        href: 'https://github.com/HeShen-1/Qwen3-TTS-Web-Application',
-        status: 'active'
-    },
-    {
-        title: '栅格地图编辑器',
-        subtitle: '基于栅格地图的寻路算法可视化仿真平台',
-        icon: '🗺️',
-        color: 'bg-blue-500/20',
-        href: 'https://github.com/HeShen-1/GridMapEditor',
-        status: 'active'
-    },
-    {
-        title: 'AI工具',
-        subtitle: '基于 Streamlit 和 LangChain 构建的 AI 工具集合。',
-        icon: '🤖',
-        color: 'bg-pink-500/20',
-        href: 'https://github.com/HeShen-1/LangChain',
-        demoUrl: 'https://xiweibing-bot.streamlit.app/',
-        status: 'maintained'
+        title: 'braid',
+        subtitle: '企业级 Agent 工作流编排:JSON DSL 定义 DAG、人在回路审批、全链路审计、工具权限隔离。',
+        icon: '🧵',
+        color: 'bg-indigo-500/20',
+        href: 'https://github.com/HeShen-1/braid'
     },
     {
         title: 'The Tech Ledger',
-        subtitle: '技术账本 — 记录与追踪技术学习、工具链与实践的知识管理平台。',
+        subtitle: 'AI 资讯聚合与追踪,把每天的技术动态整理成一份可检索的账本。',
         icon: '📒',
         color: 'bg-emerald-500/20',
         href: 'https://github.com/HeShen-1/The-Tech-Ledger',
-        demoUrl: 'https://the-tech-ledger.vercel.app/',
-        status: 'active'
+        demoUrl: 'https://the-tech-ledger.vercel.app/'
     },
     {
-        title: '多智能体科研助手',
-        subtitle: '基于 CrewAI 的多智能体系统，用于自动化生成结构化研究报告。',
-        icon: '🔬',
-        color: 'bg-purple-500/20',
-        href: 'https://github.com/HeShen-1/Multi-agent-scientific-research-assistant',
-        status: 'maintained'
+        title: '点阵鲸鱼壁纸',
+        subtitle: '1,750 个 WebGL2 粒子组成的动态壁纸,带指针涡流与明暗双主题。',
+        icon: '🐋',
+        color: 'bg-blue-500/20',
+        href: 'https://github.com/HeShen-1/deepseek-whale-wallpaper'
     },
     {
-        title: '矿井水颜色检测',
-        subtitle: '基于计算机视觉的矿井水质颜色检测系统。',
-        icon: '🧪',
+        title: 'PG 数据工作台',
+        subtitle: 'PostgreSQL 原生工作台:可视化筛选、同库 join、计算列、透视表与保存视图。',
+        icon: '🗄️',
         color: 'bg-cyan-500/20',
-        href: 'https://github.com/HeShen-1/ColorDetectionOfMineWater',
-        status: 'completed'
+        href: 'https://github.com/HeShen-1/dsh-pg-grid'
+    },
+    {
+        title: '生物医学知识图谱',
+        subtitle: '整合 UniProt、STRING、ChEMBL、Open Targets、PubMed 五个公开数据源的统一查询与可视化。',
+        icon: '🧬',
+        color: 'bg-teal-500/20',
+        href: 'https://github.com/HeShen-1/Biomed-Knowledge-Graph'
+    },
+    {
+        title: 'ClawChat',
+        subtitle: '基于 OpenClaw 架构的多渠道 AI Agent 基础设施。',
+        icon: '🦀',
+        color: 'bg-fuchsia-500/20',
+        href: 'https://github.com/HeShen-1/ClawChat'
+    },
+    {
+        title: 'Qwen3 TTS 音色克隆',
+        subtitle: '集成语音上传、转写校对与音色克隆生成的 Web 应用。',
+        icon: '🎙️',
+        color: 'bg-purple-500/20',
+        href: 'https://github.com/HeShen-1/Qwen3-TTS-Web-Application'
     }
 ]
 
