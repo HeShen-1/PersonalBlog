@@ -21,11 +21,20 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
     const { theme, toggleTheme } = useTheme()
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50)
+        // 全站滚动发生在 PageWrapper 的 #main-scroll-container 里,不是 window;
+        // 早先读 window.scrollY 导致导航栏永远停在透明状态。
+        // scroll 不冒泡但会捕获,所以在 document 上挂捕获监听最稳。
+        const handleScroll = (event: Event) => {
+            const target = event.target
+            const top =
+                target instanceof HTMLElement && target.id === 'main-scroll-container'
+                    ? target.scrollTop
+                    : window.scrollY
+            setScrolled(top > 50)
         }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+        const options: AddEventListenerOptions = { capture: true, passive: true }
+        document.addEventListener('scroll', handleScroll, options)
+        return () => document.removeEventListener('scroll', handleScroll, options)
     }, [])
 
     const navItems = [
