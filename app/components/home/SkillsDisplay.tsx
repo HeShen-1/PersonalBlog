@@ -63,7 +63,7 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
             <h2 className="text-2xl font-bold text-white mb-4 flex items-center">
                 ⚡ skills
             </h2>
-            <div className="bg-black/20 backdrop-blur-md rounded-2xl p-6 border border-white/10">
+            <div className="glass p-6">
                 <div className="grid grid-cols-10 gap-4">
                     {skills.map((skill, index) => (
                         <motion.div

@@ -84,7 +84,7 @@ export default function Pagination({
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 bg-white/10 dark:bg-black/20 backdrop-blur-md rounded-2xl p-6 border border-white/20"
+            className="glass flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0 p-6"
         >
             {/* 左侧：显示范围信息 */}
             <div className="text-sm text-gray-600 dark:text-gray-400">
@@ -167,7 +167,7 @@ export function SimplePagination({ currentPage, totalPages, onPageChange }: Omit
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-center space-x-4 bg-white/10 dark:bg-black/20 backdrop-blur-md rounded-2xl p-4 border border-white/20"
+            className="glass flex items-center justify-center space-x-4 p-4"
         >
             <motion.button
                 whileHover={{ scale: 1.05 }}

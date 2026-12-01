@@ -1,0 +1,142 @@
+/* ============================================================
+   玻璃系统(五层)
+   ------------------------------------------------------------
+   L1 折射/模糊:backdrop-filter 把背景重采样(加大模糊 + 拉高饱和度,
+                  避免深色压着彩色照片时去饱和成脏灰)
+   L2 色层      :约 10% 纯白提亮 + 12% 暗色压底,保证白字稳定
+   L3 厚度      :1px 实边 + 顶部 1px 高光 + 底部/左右内阴影,读得出"玻璃有壁厚"
+   L4 落影      :焦外暗影,把面板从背景上"抬"起来
+   L5 液态轮廓  :轮廓色散(青色/品红各 0.5px 分离),只在主角面上开
+   ============================================================ */
+
+:root {
+    --glass-blur: 28px;
+    --glass-saturate: 180%;
+    --glass-brightness: 1.04;
+
+    --glass-tint-white: 0.10;
+    --glass-tint-white-2: 0.045;
+    --glass-tint-dark: 0.12;
+
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-hi: rgba(255, 255, 255, 0.55);
+    --glass-lo: rgba(255, 255, 255, 0.10);
+    --glass-side: rgba(255, 255, 255, 0.14);
+
+    --glass-radius: 24px;
+    --glass-radius-sm: 16px;
+    --glass-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* 主表面:卡片、面板 */
+.glass {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    background-image:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, var(--glass-tint-white)),
+            rgba(255, 255, 255, var(--glass-tint-white-2))),
+        linear-gradient(0deg,
+            rgba(4, 8, 16, var(--glass-tint-dark)),
+            rgba(4, 8, 16, var(--glass-tint-dark)));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-hi),
+        inset 0 -1px 0 0 var(--glass-lo),
+        inset 1px 0 0 0 var(--glass-side),
+        inset -1px 0 0 0 var(--glass-side),
+        var(--glass-shadow);
+}
+
+/* 次级表面:内嵌小卡、按钮、标签 */
+.glass-soft {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--glass-radius-sm);
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+        linear-gradient(0deg, rgba(4, 8, 16, 0.10), rgba(4, 8, 16, 0.10));
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* 强表面:浮层、导航、弹窗 */
+.glass-strong {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--glass-radius);
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)),
+        linear-gradient(0deg, rgba(4, 8, 16, 0.20), rgba(4, 8, 16, 0.20));
+    -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.03);
+    backdrop-filter: blur(34px) saturate(190%) brightness(1.03);
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-hi),
+        inset 0 -1px 0 0 var(--glass-lo),
+        inset 1px 0 0 0 var(--glass-side),
+        inset -1px 0 0 0 var(--glass-side),
+        0 20px 50px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* 无圆角场景(通栏条) */
+.glass-bar {
+    border-radius: 0;
+}
+
+/* ============================================================
+   L5 液态轮廓
+   ------------------------------------------------------------
+   轮廓色散:上下左右各压一条 0.5px 的冷/暖分离,模拟折射产生的色差。
+   只给主角面用(导航栏、ProfileCard),否则满屏色边会显脏。
+   圆角用 inherit,不改变盒子尺寸。
+   ============================================================ */
+.glass-refract::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+        inset 0 0.5px 0 0 rgba(150, 220, 255, 0.35),
+        inset 0 -0.5px 0 0 rgba(255, 190, 225, 0.28),
+        inset 0.5px 0 0 0 rgba(180, 235, 255, 0.18),
+        inset -0.5px 0 0 0 rgba(255, 200, 230, 0.18);
+    opacity: 0.85;
+}
+
+/* 真折射:用 SVG 位移滤镜重采样背景。
+   Chrome/Edge 支持 backdrop-filter 引用 SVG 滤镜,Safari 不支持。
+   这里只以**无前缀**能力探测为准,让 -webkit-backdrop-filter 始终留在
+   上面的纯 CSS 版本,避免 Safari 拿到 url() 后整条滤镜失效(会变成没有模糊)。 */
+@supports (backdrop-filter: url(#x)) {
+    .glass-refract {
+        backdrop-filter: url(#glass-refract) blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-soft,
+    .glass-strong {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-image: linear-gradient(0deg, rgba(12, 18, 28, 0.72), rgba(12, 18, 28, 0.72));
+    }
+}
+
+/* 圆角覆盖工具:放在 .glass 之后,便于个别场景改圆角 */
+.glass-radius-sm {
+    border-radius: var(--glass-radius-sm);
+}
+
+.glass-radius-lg {
+    border-radius: 28px;
+}

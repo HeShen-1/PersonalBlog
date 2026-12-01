@@ -78,7 +78,7 @@ export default function ProjectsPage() {
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 className="group"
                             >
-                                <div className="h-full bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700 hover:border-gray-600 transition-all duration-300 hover:transform hover:scale-105 flex flex-col">
+                                <div className="glass h-full p-6 transition-transform duration-300 hover:-translate-y-1 flex flex-col">
                                     {/* 项目图标和标题 */}
                                     <div className="flex items-start justify-between mb-4">
                                         <div className="flex items-center">

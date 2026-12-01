@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
-import type { PostMeta, PostType } from '../../types/post'
+import type { PostMeta } from '../../types/post'
 import BlogList from './BlogList'
 import Pagination from './Pagination'
 
@@ -28,29 +28,14 @@ function groupByYear(posts: PostMeta[]): { year: string; items: PostMeta[] }[] {
     return groups
 }
 
-const TABS: { key: PostType; label: string }[] = [
-    { key: 'note', label: '笔记' },
-    { key: 'post', label: '文章' },
-]
-
 export default function BlogIndex({ posts, categories }: BlogIndexProps) {
-    const [tab, setTab] = useState<PostType>('note')
     const [category, setCategory] = useState('全部')
     const [keyword, setKeyword] = useState('')
     const [page, setPage] = useState(1)
 
-    const counts = useMemo(
-        () => ({
-            note: posts.filter((p) => p.type === 'note').length,
-            post: posts.filter((p) => p.type === 'post').length,
-        }),
-        [posts]
-    )
-
     const filtered = useMemo(() => {
         const kw = keyword.trim().toLowerCase()
         return posts
-            .filter((p) => p.type === tab)
             .filter((p) => category === '全部' || p.category === category)
             .filter(
                 (p) =>
@@ -59,7 +44,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
                     p.description.toLowerCase().includes(kw) ||
                     p.tags.some((tag) => tag.toLowerCase().includes(kw))
             )
-    }, [posts, tab, category, keyword])
+    }, [posts, category, keyword])
 
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
     const currentPage = Math.min(page, totalPages)
@@ -73,26 +58,6 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
 
     return (
         <div className="space-y-8">
-            {/* 分区 tab */}
-            <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                {TABS.map((item) => {
-                    const active = item.key === tab
-                    return (
-                        <button
-                            key={item.key}
-                            type="button"
-                            onClick={() => resetAnd(() => setTab(item.key))}
-                            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                                active ? 'bg-white/15 text-white' : 'text-white/50 hover:text-white/80'
-                            }`}
-                        >
-                            {item.label}
-                            <span className="ml-2 text-xs text-white/30">{counts[item.key]}</span>
-                        </button>
-                    )
-                })}
-            </div>
-
             {/* 搜索 + 分类 */}
             <div className="space-y-4">
                 <div className="relative">
@@ -139,33 +104,15 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
 
             <p className="text-xs text-white/40">
                 {filtered.length > 0
-                    ? `共 ${filtered.length} 篇${tab === 'note' ? '笔记' : '文章'}${category !== '全部' ? ` · ${category}` : ''}`
+                    ? `共 ${filtered.length} 条记录${category !== '全部' ? ` · ${category}` : ''}`
                     : ''}
             </p>
 
             {/* 列表 */}
             {filtered.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/15 px-6 py-14 text-center">
-                    {tab === 'post' && counts.post === 0 ? (
-                        <>
-                            <p className="text-base font-medium text-white/80">还没有原创长文</p>
-                            <p className="mt-2 text-sm text-white/50">
-                                目前收录的是 AI 协助整理的笔记,
-                                <button
-                                    type="button"
-                                    onClick={() => resetAnd(() => setTab('note'))}
-                                    className="text-emerald-300 underline underline-offset-4"
-                                >
-                                    先看笔记 →
-                                </button>
-                            </p>
-                        </>
-                    ) : (
-                        <>
-                            <p className="text-base font-medium text-white/80">没有匹配的内容</p>
-                            <p className="mt-2 text-sm text-white/50">换个关键词或分类试试。</p>
-                        </>
-                    )}
+                                        <p className="text-base font-medium text-white/80">没有匹配的内容</p>
+                    <p className="mt-2 text-sm text-white/50">换个关键词或分类试试。</p>
                 </div>
             ) : (
                 <div className="space-y-10">

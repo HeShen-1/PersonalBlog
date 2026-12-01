@@ -168,7 +168,7 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
                                         key={post.slug}
                                         href={`/blog/${post.slug}/`}
                                         prefetch={false}
-                                        className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+                                        className="glass-soft group flex h-full flex-col p-4 transition-transform duration-200 hover:-translate-y-0.5"
                                     >
                                         <div className="flex items-center gap-2 text-[11px] text-white/40">
                                             <time dateTime={post.date}>{post.date}</time>

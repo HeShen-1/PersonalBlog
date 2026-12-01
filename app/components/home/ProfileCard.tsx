@@ -14,7 +14,7 @@ interface ProfileCardProps {
  */
 export default function ProfileCard({ profileData }: ProfileCardProps) {
     return (
-        <div className="bg-black/20 backdrop-blur-md rounded-2xl p-6 border border-white/10 relative">
+        <div className="glass glass-refract p-6 relative">
 
             {/* 头像和基本信息 */}
             <div className="flex items-center space-x-4 mb-4">

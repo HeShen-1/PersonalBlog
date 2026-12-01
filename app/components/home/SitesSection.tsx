@@ -41,7 +41,7 @@ export default function SitesSection({ sites }: SitesSectionProps) {
                     {sites.map((site, index) => (
                         <div 
                             key={index} 
-                            className="bg-black/20 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:bg-black/30 transition-all duration-300 cursor-pointer group"
+                            className="glass p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1 cursor-pointer group"
                         >
                             <Link 
                                 href={site.href}

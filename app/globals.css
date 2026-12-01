@@ -819,14 +819,32 @@ html {
     animation: enter-slide-down 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* 导航栏按钮:先给一个可用版本,玻璃系统落地后由 .glass-* 统一接管 */
-.glass-nav-btn {
-    background: rgba(255, 255, 255, 0.10);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
-    border-color: rgba(255, 255, 255, 0.20);
+/* 导航栏按钮已统一使用 .glass-soft(见 app/styles/glass.css) */
+
+/* ============================================================
+   GitHub 贡献图
+   格子随卡片宽度等比放大(桌面铺满、窄屏横向滚动),
+   不再固定 10px 导致右侧留一大片空。
+   ============================================================ */
+.contrib-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-columns: minmax(8px, 1fr);
+    gap: 2px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 
-.glass-nav-btn:hover {
-    background: rgba(255, 255, 255, 0.18);
+.contrib-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.contrib-grid>* {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    min-height: 0;
+    min-width: 0;
 }

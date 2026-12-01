@@ -13,7 +13,7 @@ interface NavbarProps {
 }
 
 const BUTTON_CLASS =
-    'p-3 rounded-2xl border border-white/20 glass-nav-btn transition-transform duration-200 hover:scale-110 active:scale-90'
+    'glass-soft p-3 transition-transform duration-200 hover:scale-110 active:scale-90'
 
 export default function Navbar({ onImageToggle, showImageToggle = false, basePath = '' }: NavbarProps) {
     const [isOpen, setIsOpen] = useState(false)
@@ -40,8 +40,8 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
     return (
         <>
             <nav
-                className={`enter-slide-down fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-                    ? 'bg-black/30 backdrop-blur-xl border-b border-white/15 shadow-lg'
+                className={`enter-slide-down fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled
+                    ? 'glass glass-bar glass-refract'
                     : 'bg-transparent'
                     }`}
             >
@@ -140,7 +140,7 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
 
                 {/* Mobile Navigation */}
                 <div
-                    className={`md:hidden overflow-hidden bg-black/40 backdrop-blur-xl border-t border-white/15 transition-[max-height,opacity] duration-300 ease-out ${isOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 opacity-0'
+                    className={`md:hidden overflow-hidden glass-strong glass-bar transition-[max-height,opacity] duration-300 ease-out ${isOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 opacity-0'
                         }`}
                 >
                     <div className="px-6 py-4 space-y-2">

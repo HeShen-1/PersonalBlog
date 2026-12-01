@@ -28,7 +28,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
                 {displayedProjects.map((project, index) => {
                     return (
-                        <div key={index} className="bg-black/20 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/10 hover:bg-black/30 transition-all duration-300 group">
+                        <div key={index} className="glass p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1 group">
                             {/* 项目主要内容区域 - 可点击跳转到源码 */}
                             <Link 
                                 href={project.href}
@@ -97,7 +97,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                 <div className="flex justify-end">
                     <Link
                         href="/projects"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-300 group"
+                        className="glass-soft inline-flex items-center gap-2 px-6 py-3 hover:brightness-110 transition-all duration-300 group"
                      prefetch={false}>
                         <span className="text-white font-medium">查看更多项目</span>
                         <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />

@@ -10,7 +10,7 @@ interface TimelineSectionProps {
  */
 export default function TimelineSection({ timelineData }: TimelineSectionProps) {
     return (
-        <div className="bg-black/20 backdrop-blur-md rounded-2xl p-6 border border-white/10 relative">
+        <div className="glass p-6 relative">
 
             <div className="space-y-4">
                 {timelineData.map((item, index) => (

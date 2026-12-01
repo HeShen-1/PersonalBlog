@@ -78,17 +78,17 @@ export const SKILL_SUGGESTIONS = [
 
 /**
  * 获取背景图片配置
- * 包含图片路径和显示标签
+ *
+ * 选型原则(见 README / 玻璃系统说明):
+ * - 大块柔和的形状,避免细碎纹理
+ * - 主色收敛到一两种,且标题区(上半屏)不能过亮,否则白字一定糊
+ * 实测三个候选的标题区亮度:night 12.5 / lights 27.4 / aurora 38.4(0-255)。
+ * 其余候选因为标题区亮度过高或画面里压着游戏水印被移除,原件在 assets/originals/bg/。
  */
 export const getBackgroundImages = (basePath: string): BackgroundImage[] => [
-    { name: `${basePath}/image/bg/dusk.webp`, label: '黄昏' },
-    { name: `${basePath}/image/bg/night.webp`, label: '夜景' },
-    { name: `${basePath}/image/bg/aurora.webp`, label: '极光1' },
-    { name: `${basePath}/image/bg/afterglow.webp`, label: '余晖' },
-    { name: `${basePath}/image/bg/seacompressed.webp`, label: '海景' },
-    { name: `${basePath}/image/bg/lights.webp`, label: '极光2' },
-    { name: `${basePath}/image/bg/aoyama-hara-not-old.webp`, label: '雪原' },
-    { name: `${basePath}/image/bg/zengjiayan.webp`, label: '曾家岩' }
+    { name: `${basePath}/image/bg/lights.webp`, label: '极光海岸' },
+    { name: `${basePath}/image/bg/night.webp`, label: '雪夜' },
+    { name: `${basePath}/image/bg/aurora.webp`, label: '极光' }
 ]
 
 /**

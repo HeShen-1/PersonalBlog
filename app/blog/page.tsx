@@ -5,7 +5,7 @@ import { getAllPosts } from '../lib/posts'
 
 export const metadata: Metadata = {
     title: '博客 | River',
-    description: '技术笔记与原创文章:AI 应用、后端工程、前端实践。',
+    description: '技术记录:AI 应用、后端工程、前端实践。多数由 AI 协助整理。',
 }
 
 export default async function BlogPage() {
@@ -19,7 +19,7 @@ export default async function BlogPage() {
                     <header className="mb-8">
                         <h1 className="text-3xl font-bold text-white sm:text-4xl">博客</h1>
                         <p className="mt-3 text-sm text-white/50">
-                            笔记是 AI 协助整理的技术资料;文章是我自己写的原创长文。
+                            一边学一边记下来的技术记录。多数由 AI 协助整理,难免有疏漏。
                         </p>
                     </header>
 

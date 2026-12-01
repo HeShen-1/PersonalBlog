@@ -84,9 +84,9 @@ export default function GitHubContributions({
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="w-fit"
+            className="w-full min-w-0"
         >
-            <div className="relative w-fit rounded-2xl border border-white/10 bg-black/20 p-6 backdrop-blur-md">
+            <div className="glass relative p-6">
                 <div className="mb-4 flex items-start justify-between gap-4">
                     <div className="flex flex-col">
                         <h3 className="flex items-center font-semibold text-white">
@@ -111,7 +111,7 @@ export default function GitHubContributions({
                         </button>
 
                         {showYearDropdown && (
-                            <div className="absolute right-0 z-10 mt-2 overflow-hidden rounded-lg border border-white/10 bg-black/90 shadow-xl backdrop-blur-md">
+                            <div className="glass-strong glass-radius-sm absolute right-0 z-10 mt-2 overflow-hidden shadow-xl">
                                 {availableYears.map((year) => (
                                     <button
                                         key={year}
@@ -142,7 +142,7 @@ export default function GitHubContributions({
                                 <div
                                     key={month}
                                     className="absolute text-xs text-white/50"
-                                    style={{ left: `calc(${week} * 12px)` }}
+                                    style={{ left: `${(week / 53) * 100}%` }}
                                 >
                                     {MONTH_NAMES[month]}
                                 </div>
@@ -150,19 +150,19 @@ export default function GitHubContributions({
                         </div>
                     </div>
 
-                    <div className="flex">
-                        <div className="flex w-8 flex-col space-y-0.5">
+                    <div className="flex items-stretch">
+                        <div className="grid w-8 grid-rows-7 text-[10px] text-white/50">
                             {DAY_NAMES.map((day) => (
-                                <div key={day} className="flex h-2.5 items-center text-[10px] text-white/50">
+                                <div key={day} className="flex items-center">
                                     {day}
                                 </div>
                             ))}
                         </div>
-                        <div className="grid grid-flow-col grid-rows-7 gap-0.5">
+                        <div className="contrib-grid">
                             {contributions.map((contribution, index) => (
                                 <div
                                     key={index}
-                                    className={`h-2.5 w-2.5 rounded-sm ${levelColor(contribution.level)} cursor-pointer transition-all hover:ring-1 hover:ring-white/50`}
+                                    className={`h-full w-full rounded-sm ${levelColor(contribution.level)} cursor-pointer transition-all hover:ring-1 hover:ring-white/50`}
                                     title={levelText(contribution.level, contribution.count, contribution.date)}
                                 />
                             ))}

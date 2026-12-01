@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import './styles/glass.css'
 import './styles/article.css'
 import 'highlight.js/styles/github-dark.css'
 import { ThemeProvider } from './components/ThemeProvider'
 import { BackgroundProvider } from './components/BackgroundProvider'
 import LayoutWrapper from './components/LayoutWrapper'
+import GlassFilters from './components/GlassFilters'
 
 // 获取基础路径，用于GitHub Pages部署
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
     // 设置元数据基础URL，用于解析社交媒体图片等相对路径
     metadataBase: new URL(process.env.SITE_URL || 'https://river911.pages.dev'),
     title: 'River | 世事漫随流水，算来一梦浮生。',
-    description: '欢迎来到River的个人主页，这里分享技术文章、项目经验和生活感悟',
+    description: 'River 的个人主页:技术记录、项目和生活里读到的东西',
     keywords: '个人博客,技术分享,编程,生活,全栈开发者',
     authors: [{ name: 'River' }],
     manifest: '/manifest.json',
@@ -63,6 +65,7 @@ export default function RootLayout({
                 <meta name="theme-color" content="#000000" />
             </head>
             <body className="min-h-screen">
+                <GlassFilters />
                 <ThemeProvider>
                     <BackgroundProvider basePath={basePath}>
                         <LayoutWrapper>

@@ -14,7 +14,7 @@ export default function BlogList({ posts }: BlogListProps) {
         <div className="grid gap-4">
             {posts.map((post) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} prefetch={false} className="group block">
-                    <article className="rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.08]">
+                    <article className="glass-soft rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-white/40">
                             <time dateTime={post.date}>{post.date}</time>
                             <span aria-hidden>·</span>

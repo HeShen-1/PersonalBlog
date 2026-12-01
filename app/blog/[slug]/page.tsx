@@ -129,7 +129,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
                     {/* 移动端目录 */}
                     {toc.length > 2 && (
-                        <details className="mt-8 rounded-xl border border-white/10 bg-white/5 px-4 py-3 lg:hidden">
+                        <details className="glass mt-8 px-4 py-3 lg:hidden">
                             <summary className="cursor-pointer text-sm text-white/60">目录</summary>
                             <ul className="mt-3 space-y-2 border-l border-white/10 pl-4 text-sm">
                                 {toc.map((item) => (
@@ -160,7 +160,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                                 <Link
                                     href={`/blog/${older.slug}/`}
                                     prefetch={false}
-                                    className="group rounded-xl border border-white/10 bg-white/5 p-4 transition-colors hover:border-white/25"
+                                    className="glass-soft group p-4"
                                 >
                                     <span className="flex items-center gap-1.5 text-xs text-white/40">
                                         <ArrowLeft className="h-3.5 w-3.5" />
@@ -177,7 +177,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                                 <Link
                                     href={`/blog/${newer.slug}/`}
                                     prefetch={false}
-                                    className="group rounded-xl border border-white/10 bg-white/5 p-4 text-right transition-colors hover:border-white/25 sm:col-start-2"
+                                    className="glass-soft group p-4 text-right sm:col-start-2"
                                 >
                                     <span className="flex items-center justify-end gap-1.5 text-xs text-white/40">
                                         下一篇

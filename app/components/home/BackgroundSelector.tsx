@@ -29,7 +29,7 @@ export default function BackgroundSelector({
         <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="fixed top-20 right-4 z-50 bg-black/30 backdrop-blur-md rounded-2xl p-4 border border-white/10"
+            className="glass-strong fixed top-20 right-4 z-50 p-4"
         >
             <div className="mb-4">
                 <h4 className="text-white text-sm font-medium mb-2">背景图片</h4>

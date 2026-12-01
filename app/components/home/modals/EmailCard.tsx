@@ -25,7 +25,7 @@ export default function EmailCard({ onClose, onCopy }: EmailCardProps) {
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.8, opacity: 0 }}
-                className="relative bg-black/40 backdrop-blur-md rounded-3xl p-8 border border-white/20 max-w-md mx-4"
+                className="glass-strong glass-radius-lg relative p-8 max-w-md mx-4"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
