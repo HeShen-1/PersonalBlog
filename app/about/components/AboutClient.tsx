@@ -143,13 +143,12 @@ export default function AboutClient({
         <PageWrapper>
             <div ref={rootRef} className="navbar-safe-area">
                 <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8">
-                    <Chapter index="01" title="开场">
+                    <Chapter index="01" title="日月之行">
                         <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
                             我是 River
                         </h1>
                         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
-                            这里没有完整的答案,只有一路记下来的过程:正在做的东西、刚学明白的东西,
-                            和一些还没想清楚的问题。写到一半卡住的时候最真实,那部分我也留着。
+                            犹记西亭日暮，沉醉不知归路。
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-white/45">
                             <span className="glass-soft px-3 py-1.5">
@@ -165,7 +164,7 @@ export default function AboutClient({
                     <Chapter index="02" title="我在做什么" wide>
                         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                             <p className="max-w-xl text-base leading-relaxed text-white/60">
-                                正正经经在写、也在维护的东西。左右滑一下,或者直接在
+                                左右滑一下,或者直接在
                                 <Link href="/projects" prefetch={false} className="mx-1 text-emerald-300 underline underline-offset-4 hover:text-emerald-200">
                                     项目页
                                 </Link>
@@ -212,8 +211,7 @@ export default function AboutClient({
 
                     <Chapter index="03" title="我在记录什么">
                         <p className="max-w-2xl text-base leading-relaxed text-white/60">
-                            多数是 AI 协助整理的技术笔记 —— 一边查一边写,顺手把链接和结论留下来。
-                            它们不是教程,更像是我的草稿本。下面这些数字是实时的,不是我写死的。
+                            多数是 AI 协助整理的技术笔记 —— 边查边写,顺便汇总成文章。
                         </p>
 
                         <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -286,10 +284,8 @@ export default function AboutClient({
                     </Chapter>
 
                     <Chapter index="04" title="我为什么记录">
-                        {/* TODO(river):这一段现在是我代写的草稿,请换成你自己的话(30–50 字即可) */}
                         <blockquote className="glass max-w-2xl p-6 text-lg leading-relaxed text-white/80">
-                            因为不记就忘了。而且写下来的时候才会发现自己其实没懂 ——
-                            记完、用过一次,才算真的会了。
+                            顺手的事。
                         </blockquote>
                     </Chapter>
 

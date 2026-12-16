@@ -1,17 +1,12 @@
 /* ============================================================
-   玻璃系统(五层) + 多视觉风格覆盖
+   玻璃系统(五层)
    ------------------------------------------------------------
    L1 折射/模糊:backdrop-filter 把背景重采样(加大模糊 + 拉高饱和度,
                   避免深色压着彩色照片时去饱和成脏灰)
-   L2 色层      :约 10% 纯白提亮 + 14% 暗色压底,保证白字稳定
+   L2 色层      :约 10.5% 纯白提亮 + 16% 暗色压底,保证白字稳定
    L3 厚度      :1px 实边 + 顶部 1px 高光 + 底部/左右内阴影,读得出"玻璃有壁厚"
-   L4 落影      :焦外暗影,把面板从背景上"抬"起来
+   L4 落影      :本影 + 负扩散半影,把面板从背景上"抬"起来
    L5 液态轮廓  :轮廓色散(青色/品红各 0.5px 分离),只在主角面上开
-
-   风格变体(通过 html[data-style] 切换):
-   - glass(默认):实拍风景 + 五层通透毛玻璃
-   - midnight   :深空低饱和光斑暗场 + 立体毛玻璃(避免纯黑底失去景深)
-   - editorial  :哑光炭黑画布 + 1px 细描边 + 顶部受光边(专注沉浸阅读)
    ============================================================ */
 
 :root {
@@ -121,83 +116,6 @@
 /* 注:不做 backdrop-filter: url(#...) 像素位移。
    Chrome 下 url() 与 blur() 混写会被整条丢弃导致失去模糊,
    实测结论与备选方案见 notes/glass-refraction.md。 */
-
-/* ============================================================
-   风格 2:深空极光(midnight)
-   ------------------------------------------------------------
-   无风景照片,用低饱和径向光斑暗场衬托玻璃景深与边缘高光
-   ============================================================ */
-html[data-style='midnight'] {
-    --glass-blur: 24px;
-    --glass-saturate: 165%;
-    --glass-tint-white: 0.065;
-    --glass-tint-white-2: 0.025;
-    --glass-tint-dark: 0.28;
-    --glass-border: rgba(148, 197, 255, 0.14);
-    --glass-hi: rgba(186, 230, 253, 0.34);
-    --glass-side: rgba(148, 197, 255, 0.09);
-}
-
-/* ============================================================
-   风格 3:极简杂志(editorial)
-   ------------------------------------------------------------
-   哑光炭黑画布 + 1px 细描边 + 顶部 1px 受光高光,零重模糊干扰
-   ============================================================ */
-html[data-style='editorial'] .glass,
-html[data-style='editorial'] .glass-refract {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-image: none;
-    background-color: #131720;
-    border-color: rgba(255, 255, 255, 0.09);
-    border-radius: 16px;
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
-        0 10px 28px -16px rgba(0, 0, 0, 0.72);
-}
-
-html[data-style='editorial'] .glass-soft {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-image: none;
-    background-color: #161b25;
-    border-color: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-}
-
-html[data-style='editorial'] .glass-strong {
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    background-image: none;
-    background-color: rgba(17, 21, 29, 0.94);
-    border-color: rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-        0 20px 44px -16px rgba(0, 0, 0, 0.8);
-}
-
-html[data-style='editorial'] .glass-bar {
-    border-radius: 0;
-}
-
-/* 深空极光画布背景 */
-.style-canvas-midnight {
-    background-color: #060911;
-    background-image:
-        radial-gradient(ellipse 68% 55% at 14% 12%, rgba(16, 185, 129, 0.18), transparent 62%),
-        radial-gradient(ellipse 62% 50% at 84% 18%, rgba(56, 189, 248, 0.18), transparent 60%),
-        radial-gradient(ellipse 58% 48% at 52% 88%, rgba(99, 102, 241, 0.15), transparent 62%),
-        linear-gradient(180deg, #070b14 0%, #050810 100%);
-}
-
-/* 极简杂志画布背景 */
-.style-canvas-editorial {
-    background-color: #0b0d12;
-    background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.045), transparent 60%);
-}
 
 @media (prefers-reduced-transparency: reduce) {
     .glass,

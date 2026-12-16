@@ -3,7 +3,6 @@ import './globals.css'
 import './styles/glass.css'
 import './styles/article.css'
 import 'highlight.js/styles/github-dark.css'
-import { ThemeProvider } from './components/ThemeProvider'
 import { BackgroundProvider } from './components/BackgroundProvider'
 import LayoutWrapper from './components/LayoutWrapper'
 
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
     }
 }
 
-const PREPAINT_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('site-style');if(s!=='glass'&&s!=='midnight'&&s!=='editorial'){s=localStorage.getItem('theme')==='dark'?'midnight':'glass';}var r=document.documentElement;r.dataset.style=s;r.classList.remove('light','dark');r.classList.add(s==='glass'?'light':'dark');var bp=${JSON.stringify(basePath)};var known=[bp+'/image/bg/aurora-svolvaer.webp',bp+'/image/bg/aurora-idaho.webp',bp+'/image/bg/matterhorn-moon.webp',bp+'/image/bg/sunset-sea.webp'];var bg=localStorage.getItem('background-image');var chosen=(bg&&known.indexOf(bg)!==-1)?bg:known[0];r.style.setProperty('--site-bg-image',"url('"+chosen+"')");}catch(e){}})();`
+const PREPAINT_INIT_SCRIPT = `(function(){try{var bp=${JSON.stringify(basePath)};var known=[bp+'/image/bg/aurora-svolvaer.webp',bp+'/image/bg/aurora-idaho.webp',bp+'/image/bg/matterhorn-moon.webp',bp+'/image/bg/sunset-sea.webp'];var bg=localStorage.getItem('background-image');var chosen=(bg&&known.indexOf(bg)!==-1)?bg:known[0];document.documentElement.style.setProperty('--site-bg-image',"url('"+chosen+"')");}catch(e){}})();`
 
 export default function RootLayout({
     children,
@@ -78,15 +77,13 @@ export default function RootLayout({
                 <meta name="theme-color" content="#000000" />
             </head>
             <body className="min-h-screen">
-                <ThemeProvider>
-                    <BackgroundProvider basePath={basePath}>
-                        <LayoutWrapper>
-                            <main>
-                                {children}
-                            </main>
-                        </LayoutWrapper>
-                    </BackgroundProvider>
-                </ThemeProvider>
+                <BackgroundProvider basePath={basePath}>
+                    <LayoutWrapper>
+                        <main>
+                            {children}
+                        </main>
+                    </LayoutWrapper>
+                </BackgroundProvider>
             </body>
         </html>
     )
