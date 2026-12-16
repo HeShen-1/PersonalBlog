@@ -51,7 +51,7 @@ export default function SearchResults({ hits, query, total, loading, error }: Se
             ) : (
                 <ul className="space-y-3">
                     {hits.map((hit) => (
-                        <li key={hit.slug}>
+                        <li key={hit.slug} className="cv-auto">
                             <Link
                                 href={`/blog/${hit.slug}/`}
                                 prefetch={false}

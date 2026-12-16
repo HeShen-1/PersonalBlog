@@ -38,15 +38,22 @@ export default function Navbar({
     const pathname = usePathname() || '/'
     const [isOpen, setIsOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
+    // 乐观激活态:点击瞬间 0ms 驱动滑块位移,不等路由挂载完成
+    const [pendingHref, setPendingHref] = useState<string | null>(null)
 
-    // 共享滑动胶囊导航测量
     const navTrackRef = useRef<HTMLDivElement | null>(null)
     const navLinkRefs = useRef<Array<HTMLAnchorElement | null>>([])
     const [pill, setPill] = useState({ x: 0, width: 0, visible: false })
     const [ghost, setGhost] = useState({ x: 0, width: 0, visible: false })
     const [pillReady, setPillReady] = useState(false)
 
-    const activeIndex = NAV_ITEMS.findIndex((item) => isNavActive(pathname, item.href))
+    // 路由落地后清空乐观态
+    useEffect(() => {
+        setPendingHref(null)
+    }, [pathname])
+
+    const effectivePath = pendingHref ?? pathname
+    const activeIndex = NAV_ITEMS.findIndex((item) => isNavActive(effectivePath, item.href))
 
     const measureNavPill = useCallback(() => {
         const el = activeIndex >= 0 ? navLinkRefs.current[activeIndex] : null
@@ -90,7 +97,7 @@ export default function Navbar({
             <nav
                 className={`enter-slide-down fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
                     scrolled
-                        ? 'border-b border-white/15 bg-black/45 shadow-lg backdrop-blur-md'
+                        ? 'border-b border-white/15 bg-black/55 shadow-lg backdrop-blur-md'
                         : 'bg-transparent'
                 }`}
             >
@@ -99,7 +106,11 @@ export default function Navbar({
                         {/* Logo 区域 */}
                         <div className="flex items-center lg:w-64">
                             <div className="transition-transform duration-200 hover:scale-105 active:scale-95">
-                                <Link href="/" prefetch={false} className="flex items-center space-x-3">
+                                <Link
+                                    href="/"
+                                    onClick={() => setPendingHref('/')}
+                                    className="flex items-center space-x-3"
+                                >
                                     <div className="h-9 w-9 overflow-hidden rounded-xl bg-zinc-600/20 shadow-lg sm:h-10 sm:w-10">
                                         <Image
                                             src={`${basePath}/image/ico/logo-128.webp`}
@@ -115,17 +126,21 @@ export default function Navbar({
                             </div>
                         </div>
 
-                        {/* 中间共享滑动胶囊导航 */}
+                        {/* 中间共享滑动胶囊导航:滚动后取消内层模糊避免双层 backdrop-filter 嵌套 */}
                         <div className="hidden flex-1 justify-center md:flex">
                             <div
                                 ref={navTrackRef}
                                 onMouseLeave={() => setGhost((prev) => ({ ...prev, visible: false }))}
-                                className="glass-soft relative inline-flex items-center gap-1 rounded-2xl p-1"
+                                className={`relative inline-flex items-center gap-1 rounded-2xl p-1 ${
+                                    scrolled
+                                        ? 'border border-white/12 bg-white/[0.06]'
+                                        : 'glass-soft'
+                                }`}
                             >
-                                {/* 幽灵悬停底块 */}
+                                {/* 幽灵悬停底块:纯 transform 驱动 */}
                                 <span
                                     aria-hidden="true"
-                                    className="pointer-events-none absolute bottom-1 top-1 left-0 rounded-xl bg-white/[0.07] transition-[transform,width,opacity] duration-200 ease-out motion-reduce:transition-none"
+                                    className="pointer-events-none absolute bottom-1 top-1 left-0 rounded-xl bg-white/[0.07] will-change-transform transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none"
                                     style={{
                                         transform: `translate3d(${ghost.x}px, 0, 0)`,
                                         width: `${ghost.width}px`,
@@ -133,12 +148,12 @@ export default function Navbar({
                                     }}
                                 />
 
-                                {/* 共享激活胶囊 */}
+                                {/* 共享激活胶囊:等宽导航项保证只做纯 transform GPU 合成,零 layout 重排 */}
                                 <span
                                     aria-hidden="true"
-                                    className={`pointer-events-none absolute bottom-1 top-1 left-0 rounded-xl border border-white/20 bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(0,0,0,0.3)] motion-reduce:transition-none ${
+                                    className={`pointer-events-none absolute bottom-1 top-1 left-0 rounded-xl border border-white/20 bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(0,0,0,0.3)] will-change-transform motion-reduce:transition-none ${
                                         pillReady
-                                            ? 'transition-[transform,width,opacity] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]'
+                                            ? 'transition-[transform,opacity] duration-250 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]'
                                             : ''
                                     }`}
                                     style={{
@@ -157,8 +172,12 @@ export default function Navbar({
                                                 navLinkRefs.current[index] = el
                                             }}
                                             href={item.href}
-                                            prefetch={false}
                                             aria-current={active ? 'page' : undefined}
+                                            onClick={() => {
+                                                if (!isNavActive(pathname, item.href)) {
+                                                    setPendingHref(item.href)
+                                                }
+                                            }}
                                             onMouseEnter={(e) => {
                                                 if (active) {
                                                     setGhost((prev) => ({ ...prev, visible: false }))
@@ -167,7 +186,7 @@ export default function Navbar({
                                                 const el = e.currentTarget
                                                 setGhost({ x: el.offsetLeft, width: el.offsetWidth, visible: true })
                                             }}
-                                            className={`group relative z-10 flex items-center space-x-2 rounded-xl px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                                            className={`group relative z-10 flex w-[5.5rem] items-center justify-center space-x-1.5 rounded-xl py-1.5 text-sm font-medium transition-colors duration-200 ${
                                                 active ? 'text-white' : 'text-white/70 hover:text-white'
                                             }`}
                                         >
@@ -228,8 +247,10 @@ export default function Navbar({
                                 <Link
                                     key={item.name}
                                     href={item.href}
-                                    prefetch={false}
-                                    onClick={() => setIsOpen(false)}
+                                    onClick={() => {
+                                        setPendingHref(item.href)
+                                        setIsOpen(false)
+                                    }}
                                     className={`flex items-center space-x-3 rounded-xl px-4 py-3 transition-all duration-200 ${
                                         active
                                             ? 'bg-white/15 text-white'

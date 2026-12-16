@@ -13,7 +13,7 @@ export default function BlogList({ posts }: BlogListProps) {
     return (
         <div className="grid gap-4">
             {posts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} prefetch={false} className="group block">
+                <Link key={post.slug} href={`/blog/${post.slug}/`} prefetch={false} className="cv-auto group block">
                     <article className="glass-soft rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-white/40">
                             <time dateTime={post.date}>{post.date}</time>
