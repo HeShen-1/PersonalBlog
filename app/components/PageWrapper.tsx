@@ -16,13 +16,14 @@ interface PageWrapperProps {
 
 /**
  * 页面包装器组件
- * 提供统一的背景管理和主题支持
+ * 统一承载三种视觉风格画布(风景毛玻璃 / 深空极光 / 极简杂志)
+ * 与主滚动容器 #main-scroll-container
  */
 export default function PageWrapper({
     children,
     backgroundClassName = ''
 }: PageWrapperProps) {
-    const { theme } = useTheme()
+    const { siteStyle } = useTheme()
     const {
         currentBg,
         setCurrentBg,
@@ -37,31 +38,35 @@ export default function PageWrapper({
 
     return (
         <div className={`h-screen relative overflow-hidden ${backgroundClassName}`}>
-            {/* 背景层 */}
-            {theme === 'dark' ? (
-                // 深色模式：全黑背景
-                <div className="fixed inset-0 bg-black" />
-            ) : (
-                // 浅色模式：显示背景图片
-                <div
-                    className="fixed inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-                    style={{
-                        backgroundImage: `url('${currentBg}')`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundAttachment: 'fixed'
-                    }}
-                />
+            {/* 画布背景层 */}
+            {siteStyle === 'glass' && (
+                <>
+                    <div
+                        className="fixed inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1000"
+                        style={{
+                            backgroundImage: `url('${currentBg}')`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundAttachment: 'fixed'
+                        }}
+                    />
+                    {/* 轻微上下渐变护底:既保留风景色彩通透感,又让顶栏与文字区对比度更稳定 */}
+                    <div
+                        className={`fixed inset-0 bg-gradient-to-b from-black/35 via-black/25 to-black/45 ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-none'}`}
+                    />
+                </>
             )}
 
-            {/* 背景遮罩层 */}
-            <div className={`fixed inset-0 ${theme === 'dark'
-                ? 'bg-black/20'
-                : 'bg-black/30'
-                } ${BLUR_LEVELS[backgroundBlur]?.blur || 'backdrop-blur-none'}`} />
+            {siteStyle === 'midnight' && (
+                <div className="style-canvas-midnight fixed inset-0 transition-opacity duration-500" />
+            )}
 
-            {/* 背景选择器 - 浅色模式下显示 */}
-            {theme === 'light' && showBgSelector && (
+            {siteStyle === 'editorial' && (
+                <div className="style-canvas-editorial fixed inset-0 transition-opacity duration-500" />
+            )}
+
+            {/* 背景选择器 - 仅风景毛玻璃风格下可用 */}
+            {siteStyle === 'glass' && showBgSelector && (
                 <BackgroundSelector
                     backgroundImages={backgroundImages}
                     currentBg={currentBg}
@@ -78,4 +83,4 @@ export default function PageWrapper({
             </div>
         </div>
     )
-} 
+}

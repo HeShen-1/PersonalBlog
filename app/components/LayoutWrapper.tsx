@@ -10,25 +10,22 @@ interface LayoutWrapperProps {
 
 /**
  * 布局包装组件
- * 提供全局导航栏与背景切换入口
+ * 提供全局导航栏、风格切换与背景图切换入口
  */
 export default function LayoutWrapper({ children }: LayoutWrapperProps) {
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-    const { theme } = useTheme()
+    const { siteStyle } = useTheme()
     const { setShowBgSelector } = useBackground()
 
-    // 处理背景切换
     const handleImageToggle = () => {
         setShowBgSelector(true)
     }
 
     return (
         <>
-            {/* 全局导航栏 */}
             <Navbar
                 basePath={basePath}
-                // 在浅色模式下显示图片切换按钮
-                showImageToggle={theme === 'light'}
+                showImageToggle={siteStyle === 'glass'}
                 onImageToggle={handleImageToggle}
             />
 

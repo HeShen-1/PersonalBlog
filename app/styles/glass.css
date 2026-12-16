@@ -1,31 +1,38 @@
 /* ============================================================
-   玻璃系统(五层)
+   玻璃系统(五层) + 多视觉风格覆盖
    ------------------------------------------------------------
    L1 折射/模糊:backdrop-filter 把背景重采样(加大模糊 + 拉高饱和度,
                   避免深色压着彩色照片时去饱和成脏灰)
-   L2 色层      :约 10% 纯白提亮 + 12% 暗色压底,保证白字稳定
+   L2 色层      :约 10% 纯白提亮 + 14% 暗色压底,保证白字稳定
    L3 厚度      :1px 实边 + 顶部 1px 高光 + 底部/左右内阴影,读得出"玻璃有壁厚"
    L4 落影      :焦外暗影,把面板从背景上"抬"起来
    L5 液态轮廓  :轮廓色散(青色/品红各 0.5px 分离),只在主角面上开
+
+   风格变体(通过 html[data-style] 切换):
+   - glass(默认):实拍风景 + 五层通透毛玻璃
+   - midnight   :深空低饱和光斑暗场 + 立体毛玻璃(避免纯黑底失去景深)
+   - editorial  :哑光炭黑画布 + 1px 细描边 + 顶部受光边(专注沉浸阅读)
    ============================================================ */
 
 :root {
     --glass-blur: 28px;
-    --glass-saturate: 180%;
-    --glass-brightness: 1.04;
+    --glass-saturate: 185%;
+    --glass-brightness: 1.05;
 
-    --glass-tint-white: 0.10;
-    --glass-tint-white-2: 0.045;
-    --glass-tint-dark: 0.12;
+    --glass-tint-white: 0.105;
+    --glass-tint-white-2: 0.04;
+    --glass-tint-dark: 0.16;
 
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --glass-hi: rgba(255, 255, 255, 0.55);
-    --glass-lo: rgba(255, 255, 255, 0.10);
+    --glass-border: rgba(255, 255, 255, 0.17);
+    --glass-hi: rgba(255, 255, 255, 0.58);
+    --glass-lo: rgba(255, 255, 255, 0.09);
     --glass-side: rgba(255, 255, 255, 0.14);
 
     --glass-radius: 24px;
     --glass-radius-sm: 16px;
-    --glass-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    --glass-shadow:
+        0 2px 6px -2px rgba(0, 0, 0, 0.35),
+        0 18px 38px -14px rgba(0, 0, 0, 0.62);
 }
 
 /* 主表面:卡片、面板 */
@@ -48,21 +55,24 @@
         inset 1px 0 0 0 var(--glass-side),
         inset -1px 0 0 0 var(--glass-side),
         var(--glass-shadow);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 /* 次级表面:内嵌小卡、按钮、标签 */
 .glass-soft {
     isolation: isolate;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: var(--glass-radius-sm);
     background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
-        linear-gradient(0deg, rgba(4, 8, 16, 0.10), rgba(4, 8, 16, 0.10));
-    -webkit-backdrop-filter: blur(16px) saturate(170%);
-    backdrop-filter: blur(16px) saturate(170%);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03)),
+        linear-gradient(0deg, rgba(4, 8, 16, 0.14), rgba(4, 8, 16, 0.14));
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    backdrop-filter: blur(18px) saturate(175%);
     box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06);
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+        0 6px 18px -10px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 /* 强表面:浮层、导航、弹窗 */
@@ -71,16 +81,16 @@
     border: 1px solid var(--glass-border);
     border-radius: var(--glass-radius);
     background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)),
-        linear-gradient(0deg, rgba(4, 8, 16, 0.20), rgba(4, 8, 16, 0.20));
-    -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.03);
-    backdrop-filter: blur(34px) saturate(190%) brightness(1.03);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.125), rgba(255, 255, 255, 0.05)),
+        linear-gradient(0deg, rgba(4, 8, 16, 0.28), rgba(4, 8, 16, 0.28));
+    -webkit-backdrop-filter: blur(36px) saturate(190%) brightness(1.03);
+    backdrop-filter: blur(36px) saturate(190%) brightness(1.03);
     box-shadow:
         inset 0 1px 0 0 var(--glass-hi),
         inset 0 -1px 0 0 var(--glass-lo),
         inset 1px 0 0 0 var(--glass-side),
         inset -1px 0 0 0 var(--glass-side),
-        0 20px 50px -18px rgba(0, 0, 0, 0.65);
+        0 24px 54px -18px rgba(0, 0, 0, 0.7);
 }
 
 /* 无圆角场景(通栏条) */
@@ -92,13 +102,8 @@
    L5 液态轮廓(轮廓色散)
    ------------------------------------------------------------
    上下左右各压一条 0.5px 的冷/暖分离,模拟折射产生的色差。
-   只给主角面用(导航栏、ProfileCard),否则满屏色边会显脏。
-
-   这里刻意**不用伪元素**:伪元素要绝对定位就必须给宿主加
-   position: relative,而那会把 Tailwind 的 fixed / sticky 覆盖掉
-   (导航栏曾因此从 fixed 变 relative,把页面顶高 48px 造成双滚动;
-   文章目录也因此从 sticky 变 relative,不再跟随滚动)。
-   所以色散直接并进 box-shadow 列表。
+   只给主角面用(ProfileCard),直接并进 box-shadow 列表,
+   避免引入 position: relative 覆盖 fixed / sticky。
    ============================================================ */
 .glass-refract {
     box-shadow:
@@ -106,10 +111,10 @@
         inset 0 -1px 0 0 var(--glass-lo),
         inset 1px 0 0 0 var(--glass-side),
         inset -1px 0 0 0 var(--glass-side),
-        inset 0 0.5px 0 0 rgba(150, 220, 255, 0.35),
-        inset 0 -0.5px 0 0 rgba(255, 190, 225, 0.28),
-        inset 0.5px 0 0 0 rgba(180, 235, 255, 0.18),
-        inset -0.5px 0 0 0 rgba(255, 200, 230, 0.18),
+        inset 0 0.5px 0 0 rgba(150, 220, 255, 0.38),
+        inset 0 -0.5px 0 0 rgba(255, 190, 225, 0.30),
+        inset 0.5px 0 0 0 rgba(180, 235, 255, 0.20),
+        inset -0.5px 0 0 0 rgba(255, 200, 230, 0.20),
         var(--glass-shadow);
 }
 
@@ -117,13 +122,90 @@
    Chrome 下 url() 与 blur() 混写会被整条丢弃导致失去模糊,
    实测结论与备选方案见 notes/glass-refraction.md。 */
 
+/* ============================================================
+   风格 2:深空极光(midnight)
+   ------------------------------------------------------------
+   无风景照片,用低饱和径向光斑暗场衬托玻璃景深与边缘高光
+   ============================================================ */
+html[data-style='midnight'] {
+    --glass-blur: 24px;
+    --glass-saturate: 165%;
+    --glass-tint-white: 0.065;
+    --glass-tint-white-2: 0.025;
+    --glass-tint-dark: 0.28;
+    --glass-border: rgba(148, 197, 255, 0.14);
+    --glass-hi: rgba(186, 230, 253, 0.34);
+    --glass-side: rgba(148, 197, 255, 0.09);
+}
+
+/* ============================================================
+   风格 3:极简杂志(editorial)
+   ------------------------------------------------------------
+   哑光炭黑画布 + 1px 细描边 + 顶部 1px 受光高光,零重模糊干扰
+   ============================================================ */
+html[data-style='editorial'] .glass,
+html[data-style='editorial'] .glass-refract {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    background-color: #131720;
+    border-color: rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+        0 10px 28px -16px rgba(0, 0, 0, 0.72);
+}
+
+html[data-style='editorial'] .glass-soft {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    background-color: #161b25;
+    border-color: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-style='editorial'] .glass-strong {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background-image: none;
+    background-color: rgba(17, 21, 29, 0.94);
+    border-color: rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 20px 44px -16px rgba(0, 0, 0, 0.8);
+}
+
+html[data-style='editorial'] .glass-bar {
+    border-radius: 0;
+}
+
+/* 深空极光画布背景 */
+.style-canvas-midnight {
+    background-color: #060911;
+    background-image:
+        radial-gradient(ellipse 68% 55% at 14% 12%, rgba(16, 185, 129, 0.18), transparent 62%),
+        radial-gradient(ellipse 62% 50% at 84% 18%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(ellipse 58% 48% at 52% 88%, rgba(99, 102, 241, 0.15), transparent 62%),
+        linear-gradient(180deg, #070b14 0%, #050810 100%);
+}
+
+/* 极简杂志画布背景 */
+.style-canvas-editorial {
+    background-color: #0b0d12;
+    background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.045), transparent 60%);
+}
+
 @media (prefers-reduced-transparency: reduce) {
     .glass,
     .glass-soft,
     .glass-strong {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
-        background-image: linear-gradient(0deg, rgba(12, 18, 28, 0.72), rgba(12, 18, 28, 0.72));
+        background-image: linear-gradient(0deg, rgba(12, 18, 28, 0.78), rgba(12, 18, 28, 0.78));
     }
 }
 
