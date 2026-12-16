@@ -124,6 +124,62 @@
     line-height: 1.7;
 }
 
+.article-body .code-block-wrap {
+    margin: 1.6em 0;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0d1117;
+    overflow: hidden;
+}
+
+.article-body .code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.article-body .code-block-lang {
+    font-family: theme('fontFamily.mono');
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    user-select: none;
+}
+
+.article-body .code-block-copy {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.4rem;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.18rem 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.72);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.article-body .code-block-copy:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.article-body .code-block-copy[data-copied='true'] {
+    border-color: rgba(110, 231, 183, 0.45);
+    background: rgba(110, 231, 183, 0.16);
+    color: #a7f3d0;
+}
+
+.article-body .code-block-wrap pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
 .article-body pre code {
     background: transparent;
     border: 0;

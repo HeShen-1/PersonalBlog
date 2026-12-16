@@ -1,6 +1,7 @@
-# Cloudflare Pages 配置(必须与仓库一致)
+# Cloudflare Pages 与双端部署配置(必须与仓库一致)
 
-线上站点:`https://river911.pages.dev`,项目名 `river911`,走 **Git 集成**构建 `main`。
+主站域名:`https://riverkits.com`(Cloudflare Pages 项目 `river911`,默认预览地址 `https://river911.pages.dev`),走 **Git 集成**构建 `main`。
+同时保留 GitHub Pages 镜像(由 `.github/workflows/deploy-gh-pages.yml` 自动构建部署,所有 canonical 链接统一指向主域名 `https://riverkits.com`,避免搜索引擎重复收录)。
 
 ## 后台必须是这样
 

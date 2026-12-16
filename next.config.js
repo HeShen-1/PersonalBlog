@@ -1,14 +1,11 @@
 const { execFileSync } = require('node:child_process')
 const path = require('node:path')
 
-// 本项目只部署到 Cloudflare Pages 静态托管(https://river911.pages.dev)。
-// 因此构建时永远走静态导出——本地构建产物 == 线上产物。
-//
-// 唯一的例外是开发模式:Next 14.0.4 的 dev server 在 output: 'export' 下
-// 访问带动态参数的路由(/blog/[slug]、/tags/[tag])会直接 500
-// ("missing exported function generateStaticParams",实为 fallbackMode 未填充的框架 bug)。
-// 所以 dev 时关掉 export,让这些路由按需渲染;next build 时 NODE_ENV=production,仍是纯静态导出。
+// 主站部署在 Cloudflare Pages(https://riverkits.com,根路径),同时保留 GitHub Pages 镜像。
+// 生产构建永远走静态导出——本地构建产物 == 线上产物。
+// 构建 GitHub Pages 项目子路径时通过环境变量传入 NEXT_PUBLIC_BASE_PATH=/PersonalBlog。
 const isDev = process.env.NODE_ENV === 'development'
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '')
 
 /**
  * 构建期产物(RSS、全文索引)直接在配置加载阶段生成。
@@ -40,6 +37,7 @@ const nextConfig = {
     output: isDev ? undefined : 'export',
     // dev 与生产产物必须分目录:共用 out/ 会让 npm run dev 冲掉可部署的静态导出
     distDir: isDev ? '.next' : 'out',
+    ...(basePath ? { basePath, assetPrefix: basePath } : {}),
     trailingSlash: true,
     skipTrailingSlashRedirect: true,
     images: {

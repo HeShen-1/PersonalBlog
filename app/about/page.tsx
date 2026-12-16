@@ -7,7 +7,7 @@ import AboutClient from './components/AboutClient'
 export const metadata: Metadata = {
     title: '关于 | River',
     description: '我是 River。这里记下正在做的东西、学到的东西,和一些还没想明白的问题。',
-    alternates: { canonical: `${process.env.SITE_URL ?? 'https://river911.pages.dev'}/about/` },
+    alternates: { canonical: `${process.env.SITE_URL ?? 'https://riverkits.com'}/about/` },
 }
 
 export default async function AboutPage() {

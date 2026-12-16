@@ -10,7 +10,7 @@ import matter from 'gray-matter'
 
 const POSTS_DIR = path.join(process.cwd(), 'content', 'posts')
 const OUT = path.join(process.cwd(), 'public', 'rss.xml')
-const SITE = (process.env.SITE_URL ?? 'https://river911.pages.dev').replace(/\/$/, '')
+const SITE = (process.env.SITE_URL ?? 'https://riverkits.com').replace(/\/$/, '')
 const LIMIT = 20
 
 function escapeXml(text) {

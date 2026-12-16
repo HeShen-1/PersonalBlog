@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CalendarDays, Clock } from 'lucide-react'
 import PageWrapper from '../../components/PageWrapper'
 import ArticleToc from '../components/ArticleToc'
+import CodeBlockCopy from '../components/CodeBlockCopy'
+import GiscusComments from '../components/GiscusComments'
 import MermaidRenderer from '../components/MermaidRenderer'
 import { getAllPosts, getAdjacentPosts, getIndexedTags, getPost, siteUrl } from '../../lib/posts'
 import { renderMarkdown } from '../../lib/markdown'
@@ -191,6 +193,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                         </nav>
                     )}
 
+                    <GiscusComments />
+                    <CodeBlockCopy />
                     {post.hasMermaid && <MermaidRenderer />}
                 </div>
             </div>

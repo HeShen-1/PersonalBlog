@@ -1,0 +1,48 @@
+name: Sync GitHub Data Snapshots
+
+on:
+  schedule:
+    # 每周一北京时间 10:00 自动刷新贡献图与仓库统计快照
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Refresh Contributions & Projects
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+          cache: 'npm'
+
+      - name: Fetch GitHub snapshots
+        run: |
+          npm run content:github
+          npm run content:projects
+        env:
+          GITHUB_USERNAME: HeShen-1
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit updated snapshots if changed
+        run: |
+          if git diff --quiet app/data/contributions.json app/data/projects.json; then
+            echo "Snapshots unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/contributions.json app/data/projects.json
+          git commit -m "chore(data): 自动更新 GitHub 贡献图与项目快照"
+          git push

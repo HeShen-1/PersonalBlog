@@ -331,7 +331,7 @@ export default function AboutClient({
                                 <ArrowRight className="ml-auto h-4 w-4 text-white/25 transition-transform group-hover:translate-x-0.5" />
                             </Link>
                             <a
-                                href="/rss.xml"
+                                href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/rss.xml`}
                                 className="glass-soft group flex items-center gap-3 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                             >
                                 <Rss className="h-5 w-5 text-white/60" />

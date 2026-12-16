@@ -141,5 +141,5 @@ export async function getRecentPosts(limit = 3): Promise<PostMeta[]> {
 
 /** 站内绝对地址(用于 sitemap / RSS / OG) */
 export function siteUrl(): string {
-    return (process.env.SITE_URL ?? 'https://river911.pages.dev').replace(/\/$/, '')
+    return (process.env.SITE_URL ?? 'https://riverkits.com').replace(/\/$/, '')
 }
