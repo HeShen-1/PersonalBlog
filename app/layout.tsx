@@ -59,6 +59,8 @@ export const metadata: Metadata = {
     }
 }
 
+const PREPAINT_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('site-style');if(s!=='glass'&&s!=='midnight'&&s!=='editorial'){s=localStorage.getItem('theme')==='dark'?'midnight':'glass';}var r=document.documentElement;r.dataset.style=s;r.classList.remove('light','dark');r.classList.add(s==='glass'?'light':'dark');var bp=${JSON.stringify(basePath)};var known=[bp+'/image/bg/aurora-svolvaer.webp',bp+'/image/bg/aurora-idaho.webp',bp+'/image/bg/matterhorn-moon.webp',bp+'/image/bg/sunset-sea.webp'];var bg=localStorage.getItem('background-image');var chosen=(bg&&known.indexOf(bg)!==-1)?bg:known[0];r.style.setProperty('--site-bg-image',"url('"+chosen+"')");}catch(e){}})();`
+
 export default function RootLayout({
     children,
 }: {
@@ -67,6 +69,8 @@ export default function RootLayout({
     return (
         <html lang="zh-CN" suppressHydrationWarning>
             <head>
+                {/* 首帧渲染前同步恢复视觉风格与背景壁纸,避免切页或刷新闪烁默认图 */}
+                <script dangerouslySetInnerHTML={{ __html: PREPAINT_INIT_SCRIPT }} />
                 {/* 额外的图标链接，确保兼容性 */}
                 <link rel="icon" href={`${basePath}/image/ico/favicon.ico`} sizes="any" />
                 <link rel="icon" href={`${basePath}/image/ico/R.png`} type="image/png" />

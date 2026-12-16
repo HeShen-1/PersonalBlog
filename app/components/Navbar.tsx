@@ -9,7 +9,9 @@ import { SITE_STYLES, useTheme } from './ThemeProvider'
 
 interface NavbarProps {
     onImageToggle?: () => void
+    onCloseBgSelector?: () => void
     showImageToggle?: boolean
+    bgSelectorOpen?: boolean
     basePath?: string
 }
 
@@ -18,19 +20,26 @@ const BUTTON_CLASS =
 
 const NAV_ITEMS = [
     { name: '首页', href: '/', icon: Home },
-    { name: '博客', href: '/blog', icon: BookOpen },
-    { name: '关于', href: '/about', icon: User },
-    { name: '项目', href: '/projects', icon: Briefcase },
+    { name: '博客', href: '/blog/', icon: BookOpen },
+    { name: '关于', href: '/about/', icon: User },
+    { name: '项目', href: '/projects/', icon: Briefcase },
 ] as const
 
 function isNavActive(pathname: string, href: string): boolean {
     const clean = pathname.replace(/\/+$/, '') || '/'
-    if (href === '/') return clean === '/'
-    if (href === '/blog') return clean === '/blog' || clean.startsWith('/blog/') || clean.startsWith('/tags/')
-    return clean === href || clean.startsWith(`${href}/`)
+    const target = href.replace(/\/+$/, '') || '/'
+    if (target === '/') return clean === '/'
+    if (target === '/blog') return clean === '/blog' || clean.startsWith('/blog/') || clean.startsWith('/tags/')
+    return clean === target || clean.startsWith(`${target}/`)
 }
 
-export default function Navbar({ onImageToggle, showImageToggle = false, basePath = '' }: NavbarProps) {
+export default function Navbar({
+    onImageToggle,
+    onCloseBgSelector,
+    showImageToggle = false,
+    bgSelectorOpen = false,
+    basePath = '',
+}: NavbarProps) {
     const pathname = usePathname() || '/'
     const [isOpen, setIsOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
@@ -200,14 +209,19 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
 
                         {/* 右侧按钮区域 */}
                         <div className="flex items-center justify-end space-x-2.5 sm:space-x-3 lg:w-64">
-                            {/* 背景图切换按钮(仅风景毛玻璃模式显示) */}
+                            {/* 背景图切换按钮(仅风景毛玻璃模式显示,再次点击可收起) */}
                             {showImageToggle && (
                                 <button
                                     type="button"
-                                    onClick={onImageToggle}
-                                    className={BUTTON_CLASS}
-                                    title="切换风景背景"
-                                    aria-label="切换风景背景"
+                                    data-bg-toggle="true"
+                                    onClick={() => {
+                                        setStyleMenuOpen(false)
+                                        onImageToggle?.()
+                                    }}
+                                    className={`${BUTTON_CLASS} ${bgSelectorOpen ? 'ring-1 ring-emerald-300/45' : ''}`}
+                                    title={bgSelectorOpen ? '收起背景设置' : '切换风景背景'}
+                                    aria-label={bgSelectorOpen ? '收起背景设置' : '切换风景背景'}
+                                    aria-expanded={bgSelectorOpen}
                                 >
                                     <ImageIcon size={18} className="text-white" />
                                 </button>
@@ -217,8 +231,11 @@ export default function Navbar({ onImageToggle, showImageToggle = false, basePat
                             <div ref={styleMenuRef} className="relative">
                                 <button
                                     type="button"
-                                    onClick={() => setStyleMenuOpen((prev) => !prev)}
-                                    className={BUTTON_CLASS}
+                                    onClick={() => {
+                                        onCloseBgSelector?.()
+                                        setStyleMenuOpen((prev) => !prev)
+                                    }}
+                                    className={`${BUTTON_CLASS} ${styleMenuOpen ? 'ring-1 ring-emerald-300/45' : ''}`}
                                     title="切换视觉风格"
                                     aria-label="切换视觉风格"
                                     aria-expanded={styleMenuOpen}

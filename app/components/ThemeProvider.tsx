@@ -70,18 +70,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }, [])
 
     useEffect(() => {
+        if (!mounted) return
         const root = window.document.documentElement
         const theme: Theme = siteStyle === 'glass' ? 'light' : 'dark'
         root.dataset.style = siteStyle
         root.classList.remove('light', 'dark')
         root.classList.add(theme)
-        if (mounted) {
-            try {
-                localStorage.setItem(STYLE_STORAGE_KEY, siteStyle)
-                localStorage.setItem('theme', theme)
-            } catch {
-                // ignore
-            }
+        try {
+            localStorage.setItem(STYLE_STORAGE_KEY, siteStyle)
+            localStorage.setItem('theme', theme)
+        } catch {
+            // ignore
         }
     }, [siteStyle, mounted])
 

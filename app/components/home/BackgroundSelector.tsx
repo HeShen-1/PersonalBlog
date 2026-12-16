@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Zap } from 'lucide-react'
 import Image from 'next/image'
@@ -15,7 +18,7 @@ interface BackgroundSelectorProps {
 
 /**
  * 背景选择器组件
- * 允许用户选择背景图片和模糊级别
+ * 支持选择风景壁纸、调节模糊等级,以及再次点击按钮 / 点击空白处 / 按 Esc 收起
  */
 export default function BackgroundSelector({
     backgroundImages,
@@ -25,21 +28,47 @@ export default function BackgroundSelector({
     setBackgroundBlur,
     onClose
 }: BackgroundSelectorProps) {
+    const panelRef = useRef<HTMLDivElement | null>(null)
+
+    useEffect(() => {
+        const onPointerDown = (event: MouseEvent) => {
+            const target = event.target as HTMLElement | null
+            if (!target) return
+            // 点击顶部触发按钮时交给按钮自己的 toggle 逻辑处理,避免先关再开
+            if (target.closest('[data-bg-toggle="true"]')) return
+            if (panelRef.current && !panelRef.current.contains(target)) {
+                onClose()
+            }
+        }
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') onClose()
+        }
+        document.addEventListener('mousedown', onPointerDown)
+        document.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.removeEventListener('mousedown', onPointerDown)
+            document.removeEventListener('keydown', onKeyDown)
+        }
+    }, [onClose])
+
     return (
         <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="glass-strong fixed top-20 right-4 z-50 p-4"
+            ref={panelRef}
+            initial={{ opacity: 0, scale: 0.92, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.18 }}
+            className="glass-strong fixed top-20 right-4 z-50 p-4 sm:right-8 lg:right-12"
         >
             <div className="mb-4">
-                <h4 className="text-white text-sm font-medium mb-2">背景图片</h4>
-                <div className="grid grid-cols-2 gap-2 w-48">
+                <h4 className="mb-2 text-sm font-medium text-white">背景图片</h4>
+                <div className="grid w-48 grid-cols-2 gap-2">
                     {backgroundImages.map((bg) => (
                         <button
                             key={bg.name}
+                            type="button"
                             onClick={() => setCurrentBg(bg.name)}
-                            className={`relative h-16 rounded-lg overflow-hidden border-2 transition-all duration-300 ${currentBg === bg.name
-                                ? 'border-white/50 ring-2 ring-white/30'
+                            className={`relative h-16 overflow-hidden rounded-lg border-2 transition-all duration-300 ${currentBg === bg.name
+                                ? 'border-emerald-300/70 ring-2 ring-emerald-300/30'
                                 : 'border-white/20 hover:border-white/40'
                                 }`}
                         >
@@ -48,11 +77,11 @@ export default function BackgroundSelector({
                                 alt={bg.label}
                                 width={192}
                                 height={64}
-                                className="w-full h-full object-cover"
+                                className="h-full w-full object-cover"
                                 unoptimized
                             />
-                            <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                                <span className="text-white text-xs font-medium">{bg.label}</span>
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                                <span className="text-xs font-medium text-white">{bg.label}</span>
                             </div>
                         </button>
                     ))}
@@ -60,7 +89,7 @@ export default function BackgroundSelector({
             </div>
 
             <div className="border-t border-white/10 pt-4">
-                <h4 className="text-white text-sm font-medium mb-2 flex items-center">
+                <h4 className="mb-2 flex items-center text-sm font-medium text-white">
                     <Zap size={14} className="mr-2" />
                     模糊程度
                 </h4>
@@ -68,9 +97,10 @@ export default function BackgroundSelector({
                     {BLUR_LEVELS.map((level) => (
                         <button
                             key={level.level}
+                            type="button"
                             onClick={() => setBackgroundBlur(level.level)}
-                            className={`px-3 py-2 rounded-lg text-xs font-medium transition-all duration-300 ${backgroundBlur === level.level
-                                ? 'bg-blue-500/30 text-blue-300 border border-blue-400/30'
+                            className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 ${backgroundBlur === level.level
+                                ? 'border border-emerald-400/35 bg-emerald-400/20 text-emerald-200'
                                 : 'bg-white/10 text-white/70 hover:bg-white/20'
                                 }`}
                         >
@@ -80,14 +110,15 @@ export default function BackgroundSelector({
                 </div>
             </div>
 
-            <div className="border-t border-white/10 pt-4 mt-4">
+            <div className="mt-4 border-t border-white/10 pt-4">
                 <button
+                    type="button"
                     onClick={onClose}
-                    className="w-full bg-white/10 hover:bg-white/20 text-white rounded-lg py-2 text-sm font-medium transition-colors"
+                    className="w-full rounded-lg bg-white/10 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20"
                 >
                     完成
                 </button>
             </div>
         </motion.div>
     )
-} 
+}

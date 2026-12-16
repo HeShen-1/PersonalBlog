@@ -41,24 +41,34 @@ export function BackgroundProvider({ children, basePath = '' }: BackgroundProvid
             const knownBgs = getBackgroundImages(basePath).map((item) => item.name)
             if (savedBg && knownBgs.includes(savedBg)) {
                 setCurrentBgState(savedBg)
+                document.documentElement.style.setProperty('--site-bg-image', `url('${savedBg}')`)
+            } else {
+                const defaultBg = `${basePath}/image/bg/aurora-svolvaer.webp`
+                document.documentElement.style.setProperty('--site-bg-image', `url('${defaultBg}')`)
             }
 
             if (savedBlur) {
-                setBackgroundBlurState(parseInt(savedBlur, 10))
+                const parsed = parseInt(savedBlur, 10)
+                if (!Number.isNaN(parsed)) {
+                    setBackgroundBlurState(parsed)
+                }
             }
         } catch (error) {
             logger.warn('Failed to load background settings from localStorage:', error)
         }
     }, [basePath])
 
-    // 保存背景图片到 localStorage
+    // 保存背景图片到 localStorage 并同步 CSS 变量(防止路由切换或刷新闪屏)
     const setCurrentBg = (bg: string) => {
         setCurrentBgState(bg)
-        if (mounted && typeof window !== 'undefined') {
-            try {
-                localStorage.setItem('background-image', bg)
-            } catch (error) {
-                logger.warn('Failed to save background image to localStorage:', error)
+        if (typeof window !== 'undefined') {
+            document.documentElement.style.setProperty('--site-bg-image', `url('${bg}')`)
+            if (mounted) {
+                try {
+                    localStorage.setItem('background-image', bg)
+                } catch (error) {
+                    logger.warn('Failed to save background image to localStorage:', error)
+                }
             }
         }
     }
