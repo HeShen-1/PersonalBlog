@@ -55,36 +55,38 @@ export default function SkillsDisplay({ basePath = '' }: SkillsDisplayProps) {
         window.open(url, '_blank', 'noopener,noreferrer')
     }
     return (
-        <motion.div
-            initial={{ y: 50, opacity: 0 }}
+        <motion.section
+            initial={{ y: 32, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            className="space-y-4"
         >
-            <h2 className="text-2xl font-bold text-white mb-4 flex items-center">
-                ⚡ skills
+            <h2 className="text-sm font-medium uppercase tracking-widest text-white/40">
+                技术栈
             </h2>
-            <div className="glass p-6">
-                <div className="grid grid-cols-10 gap-4">
-                    {skills.map((skill, index) => (
-                        <motion.div
-                            key={index}
-                            className={`w-12 h-12 ${skill.bgColor} rounded-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer group`}
-                            whileHover={{ scale: 1.1 }}
-                            title={`点击访问 ${skill.name} 官网`}
+            <div className="glass-soft p-4 sm:p-6">
+                <div className="grid grid-cols-5 gap-3 sm:grid-cols-7 md:grid-cols-10 sm:gap-4">
+                    {skills.map((skill) => (
+                        <button
+                            key={skill.name}
+                            type="button"
+                            className={`mx-auto flex h-11 w-11 sm:h-12 sm:w-12 ${skill.bgColor} items-center justify-center rounded-xl transition-transform duration-200 hover:scale-110 active:scale-95 group`}
+                            title={`访问 ${skill.name} 官网`}
+                            aria-label={`访问 ${skill.name} 官网`}
                             onClick={() => handleSkillClick(skill.url)}
                         >
                             <Image
                                 src={`${basePath}/image/svg/${skill.icon}`}
                                 alt={skill.name}
-                                width={32}
-                                height={32}
-                                className="w-8 h-8 group-hover:scale-110 transition-transform"
+                                width={28}
+                                height={28}
+                                className="h-7 w-7 transition-transform group-hover:scale-110 sm:h-8 sm:w-8"
                                 unoptimized
                             />
-                        </motion.div>
+                        </button>
                     ))}
                 </div>
             </div>
-        </motion.div>
+        </motion.section>
     )
 } 

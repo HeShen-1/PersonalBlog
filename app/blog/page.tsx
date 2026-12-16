@@ -23,7 +23,7 @@ export default async function BlogPage() {
                         <div>
                             <h1 className="text-3xl font-bold text-white sm:text-4xl">博客</h1>
                             <p className="mt-3 text-sm text-white/50">
-                                一边学一边记下来的技术记录。多数由 AI 协助整理,难免有疏漏。
+                                原创实战复盘与日常技术记录，可按类型切换或全文检索。
                             </p>
                         </div>
                         <a

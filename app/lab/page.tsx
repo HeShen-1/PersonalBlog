@@ -1,6 +1,6 @@
 'use client'
 
-import { Gamepad2, Globe, Code, Sparkles, FlaskConical, Cpu } from 'lucide-react'
+import { Gamepad2, Globe, Code, Sparkles } from 'lucide-react'
 import PageWrapper from '../components/PageWrapper'
 import Link from 'next/link'
 
@@ -46,24 +46,6 @@ export default function LabPage() {
             color: 'from-yellow-500 to-orange-500',
             items: 7, // 工具数量
             link: '/lab/creative-tools'
-        },
-        {
-            id: 'experiments',
-            title: '实验项目',
-            description: '探索新技术的实验性项目',
-            icon: FlaskConical,
-            color: 'from-red-500 to-rose-500',
-            items: 0, // 项目数量
-            link: '/lab/experiments'
-        },
-        {
-            id: 'ai-projects',
-            title: 'AI 项目',
-            description: '人工智能相关的创新应用',
-            icon: Cpu,
-            color: 'from-indigo-500 to-purple-500',
-            items: 0, // AI项目数量(筹备中)
-            link: '/lab/ai-projects'
         }
     ]
 
@@ -85,8 +67,8 @@ export default function LabPage() {
                 </div>
 
                 {/* 分区网格 */}
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {labSections.map((section) => (
                             <div
                                 key={section.id}

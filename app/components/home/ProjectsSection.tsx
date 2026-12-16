@@ -2,97 +2,103 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ProjectConfig } from '../../types/profile'
 import { getProjectStatus, getRepoStats, STATUS_CLASS, STATUS_LABEL } from '../../lib/projectStats'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ExternalLink, Github } from 'lucide-react'
 
 interface ProjectsSectionProps {
     projects: ProjectConfig[]
 }
 
 /**
- * 项目展示区域组件
- * 在首页展示项目卡片，最多显示4个
+ * 首页精选项目(收口为前 4 个核心项目,完整列表引导至 /projects)
  */
 export default function ProjectsSection({ projects }: ProjectsSectionProps) {
-    // 最多显示4个项目
     const displayedProjects = projects.slice(0, 4)
     const hasMoreProjects = projects.length > 4
 
     return (
-        <motion.div
-            initial={{ y: 50, opacity: 0 }}
+        <motion.section
+            initial={{ y: 32, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="space-y-4"
         >
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-center">
-                🚀 projects
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
-                {displayedProjects.map((project, index) => {
+            <div className="flex items-baseline justify-between">
+                <h2 className="text-sm font-medium uppercase tracking-widest text-white/40">
+                    精选项目
+                </h2>
+                {hasMoreProjects && (
+                    <Link
+                        href="/projects"
+                        prefetch={false}
+                        className="inline-flex items-center gap-1 text-sm text-white/50 transition-colors hover:text-white"
+                    >
+                        <span>全部 {projects.length} 个</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {displayedProjects.map((project) => {
+                    const stats = getRepoStats(project.href)
+                    const status = getProjectStatus(stats)
                     return (
-                        <div key={index} className="glass p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1 group">
-                            {/* 项目主要内容区域 - 可点击跳转到源码 */}
-                            <Link 
+                        <div
+                            key={project.title}
+                            className="glass-soft group flex h-full flex-col p-5 transition-transform duration-200 hover:-translate-y-0.5"
+                        >
+                            <a
                                 href={project.href}
-                                prefetch={false}
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                className="block cursor-pointer"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block flex-1"
                             >
-                                <div className="flex items-start mb-3 sm:mb-4">
-                                    <div className="text-2xl sm:text-4xl mr-3 sm:mr-4">{project.icon}</div>
-                                    <div className="flex-1">
-                                        <h3 className="text-white font-semibold mb-1 sm:mb-2 text-sm sm:text-base group-hover:text-blue-400 transition-colors">{project.title}</h3>
-                                        {/* 项目状态显示 */}
-                                        <div className="mb-2">
-                                            <span className={`inline-block rounded-full px-2 py-1 text-xs ${STATUS_CLASS[getProjectStatus(getRepoStats(project.href))]}`}>
-                                                {STATUS_LABEL[getProjectStatus(getRepoStats(project.href))]}
+                                <div className="flex items-start gap-3.5">
+                                    <span className="text-2xl leading-none sm:text-3xl" aria-hidden="true">
+                                        {project.icon}
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <h3 className="text-sm font-semibold text-white transition-colors group-hover:text-emerald-300 sm:text-base">
+                                                {project.title}
+                                            </h3>
+                                            <span className={`rounded-full px-2 py-0.5 text-[11px] ${STATUS_CLASS[status]}`}>
+                                                {STATUS_LABEL[status]}
                                             </span>
                                         </div>
-                                        <p className="text-white/60 text-xs sm:text-sm leading-relaxed">{project.subtitle}</p>
+                                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/55 sm:text-sm">
+                                            {project.subtitle}
+                                        </p>
                                     </div>
                                 </div>
-                            </Link>
-                            
-                            {/* 底部操作按钮区域 - 独立的链接 */}
-                            <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                                <Link 
+                            </a>
+
+                            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+                                <a
                                     href={project.href}
-                                    prefetch={false}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-xs text-gray-400 hover:text-gray-300 transition-colors flex items-center"
+                                    className="inline-flex items-center gap-1 text-white/50 transition-colors hover:text-white"
                                 >
-                                    📦 源码
-                                </Link>
+                                    <Github className="h-3.5 w-3.5" />
+                                    <span>源码</span>
+                                </a>
                                 {project.demoUrl && (
-                                    <Link
+                                    <a
                                         href={project.demoUrl}
-                                        prefetch={false}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-xs text-green-400 hover:text-green-300 transition-colors flex items-center"
+                                        className="inline-flex items-center gap-1 text-emerald-300/90 transition-colors hover:text-emerald-200"
                                     >
-                                        🚀 在线演示
-                                    </Link>
+                                        <ExternalLink className="h-3.5 w-3.5" />
+                                        <span>在线演示</span>
+                                    </a>
                                 )}
                             </div>
                         </div>
                     )
                 })}
             </div>
-
-            {/* 查看更多按钮 - 当项目数量超过4个时显示 */}
-            {hasMoreProjects && (
-                <div className="flex justify-end">
-                    <Link
-                        href="/projects"
-                        className="glass-soft inline-flex items-center gap-2 px-6 py-3 hover:brightness-110 transition-all duration-300 group"
-                     prefetch={false}>
-                        <span className="text-white font-medium">查看更多项目</span>
-                        <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
-                    </Link>
-                </div>
-            )}
-        </motion.div>
+        </motion.section>
     )
-} 
+}

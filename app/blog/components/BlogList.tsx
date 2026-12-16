@@ -19,8 +19,12 @@ export default function BlogList({ posts }: BlogListProps) {
                             <time dateTime={post.date}>{post.date}</time>
                             <span aria-hidden>·</span>
                             <span>{post.readingTime} 分钟</span>
-                            {post.type === 'note' && (
-                                <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-amber-200/80">
+                            {post.type === 'post' ? (
+                                <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-0.5 text-emerald-200/90">
+                                    原创
+                                </span>
+                            ) : (
+                                <span className="rounded-full border border-amber-300/25 bg-amber-300/10 px-2 py-0.5 text-amber-200/75">
                                     AI 笔记
                                 </span>
                             )}

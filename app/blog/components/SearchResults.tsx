@@ -62,6 +62,11 @@ export default function SearchResults({ hits, query, total, loading, error }: Se
                                     <time dateTime={hit.date}>{hit.date}</time>
                                     <span aria-hidden>·</span>
                                     <span>约 {hit.readingTime} 分钟</span>
+                                    {hit.type === 'post' && (
+                                        <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2 py-0.5 text-[10px] text-emerald-200/90">
+                                            原创
+                                        </span>
+                                    )}
                                     {hit.category && (
                                         <>
                                             <span aria-hidden>·</span>

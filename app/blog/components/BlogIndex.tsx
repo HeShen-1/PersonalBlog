@@ -6,10 +6,13 @@ import type { PostMeta } from '../../types/post'
 import BlogList from './BlogList'
 import Pagination from './Pagination'
 import SearchResults from './SearchResults'
+import SlidingPillTabs from '../../components/SlidingPillTabs'
 import { useSearchIndex } from '../../hooks/useSearchIndex'
 import { search } from '../../lib/search'
 
 const PAGE_SIZE = 20
+
+type TypeFilter = 'all' | 'post' | 'note'
 
 interface BlogIndexProps {
     posts: PostMeta[]
@@ -32,6 +35,7 @@ function groupByYear(posts: PostMeta[]): { year: string; items: PostMeta[] }[] {
 }
 
 export default function BlogIndex({ posts, categories }: BlogIndexProps) {
+    const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
     const [category, setCategory] = useState('全部')
     const [keyword, setKeyword] = useState('')
     const [page, setPage] = useState(1)
@@ -39,6 +43,38 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
 
     const trimmed = keyword.trim()
     const searching = trimmed.length > 0
+
+    // 统计各类型文章数
+    const typeCounts = useMemo(() => {
+        let original = 0
+        let notes = 0
+        for (const p of posts) {
+            if (p.type === 'post') original += 1
+            else notes += 1
+        }
+        return { all: posts.length, post: original, note: notes }
+    }, [posts])
+
+    // 当前类型下实际存在的分类,避免点进空分类
+    const visibleCategories = useMemo(() => {
+        if (typeFilter === 'all') return categories
+        const set = new Set(
+            posts
+                .filter((p) => p.type === typeFilter)
+                .map((p) => p.category)
+                .filter((c): c is string => Boolean(c))
+        )
+        return categories.filter((c) => set.has(c))
+    }, [posts, categories, typeFilter])
+
+    const handleTypeChange = (next: TypeFilter) => {
+        setTypeFilter(next)
+        setPage(1)
+        if (category !== '全部' && next !== 'all') {
+            const exists = posts.some((p) => p.type === next && p.category === category)
+            if (!exists) setCategory('全部')
+        }
+    }
 
     // 载入全文索引的时机:用户开始输入(而不是页面一打开)
     useEffect(() => {
@@ -48,6 +84,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
     const filtered = useMemo(() => {
         const kw = keyword.trim().toLowerCase()
         return posts
+            .filter((p) => typeFilter === 'all' || p.type === typeFilter)
             .filter((p) => category === '全部' || p.category === category)
             .filter(
                 (p) =>
@@ -56,14 +93,18 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
                     p.description.toLowerCase().includes(kw) ||
                     p.tags.some((tag) => tag.toLowerCase().includes(kw))
             )
-    }, [posts, category, keyword])
+    }, [posts, typeFilter, category, keyword])
 
     // 全文命中(索引就绪后接管列表)
     const hits = useMemo(() => {
         if (!docs || !searching) return null
         const all = search(docs, trimmed)
-        return category === '全部' ? all : all.filter((hit) => hit.category === category)
-    }, [docs, searching, trimmed, category])
+        return all.filter(
+            (hit) =>
+                (typeFilter === 'all' || hit.type === typeFilter) &&
+                (category === '全部' || hit.category === category)
+        )
+    }, [docs, searching, trimmed, typeFilter, category])
 
     const useFullText = hits !== null && hits.length > 0
     const resultTotal = useFullText ? hits.length : filtered.length
@@ -82,10 +123,28 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
         setPage(1)
     }
 
+    const typeOptions = useMemo(
+        () => [
+            { value: 'all' as const, label: '全部', count: typeCounts.all },
+            { value: 'post' as const, label: '原创文章', count: typeCounts.post },
+            { value: 'note' as const, label: 'AI 笔记', count: typeCounts.note },
+        ],
+        [typeCounts]
+    )
+
     return (
         <div className="space-y-8">
-            {/* 搜索 + 分类 */}
+            {/* 类型分层 + 搜索 + 分类 */}
             <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <SlidingPillTabs
+                        options={typeOptions}
+                        value={typeFilter}
+                        onChange={handleTypeChange}
+                        ariaLabel="按文章类型筛选"
+                    />
+                </div>
+
                 <div className="relative">
                     <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30" />
                     <input
@@ -109,7 +168,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                    {['全部', ...categories].map((item) => {
+                    {['全部', ...visibleCategories].map((item) => {
                         const active = item === category
                         return (
                             <button
@@ -131,7 +190,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
 
             <p className="text-xs text-white/40">
                 {resultTotal > 0
-                    ? `共 ${resultTotal} 条记录${category !== '全部' ? ` · ${category}` : ''}${useFullText ? ' · 已检索正文' : ''}`
+                    ? `共 ${resultTotal} 条记录${typeFilter === 'post' ? ' · 原创文章' : typeFilter === 'note' ? ' · AI 笔记' : ''}${category !== '全部' ? ` · ${category}` : ''}${useFullText ? ' · 已检索正文' : ''}`
                     : ''}
             </p>
 
@@ -146,9 +205,9 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
                 />
             ) : filtered.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/15 px-6 py-14 text-center">
-                                        <p className="text-base font-medium text-white/80">没有匹配的内容</p>
+                    <p className="text-base font-medium text-white/80">没有匹配的内容</p>
                     <p className="mt-2 text-sm text-white/50">
-                        {indexLoading ? '正在载入全文索引…' : '换个关键词或分类试试。'}
+                        {indexLoading ? '正在载入全文索引…' : '换个关键词、类型或分类试试。'}
                     </p>
                 </div>
             ) : (

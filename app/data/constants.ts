@@ -110,9 +110,10 @@ export const BLUR_LEVELS: BlurLevel[] = [
 ]
 
 /**
- * GitHub 用户名配置
+ * GitHub 用户名与联系邮箱配置
  */
 export const GITHUB_USERNAME = 'HeShen-1'
+export const CONTACT_EMAIL = 'raugust910@gmail.com'
 
 /**
  * 获取社交链接配置
@@ -134,14 +135,21 @@ export const getSocialLinks = (
 export const SITE_CONFIGS: SiteConfig[] = [
     {
         title: '博客',
-        subtitle: '记录技术日常',
+        subtitle: '原创复盘与技术记录',
         icon: '📝',
         color: 'bg-blue-500/20',
         href: '/blog'
     },
     {
+        title: '前端每日视觉',
+        subtitle: '在线交互与动效 Demo',
+        icon: '🎨',
+        color: 'bg-emerald-500/20',
+        href: 'https://visual.riverkits.com'
+    },
+    {
         title: '实验室',
-        subtitle: '收集有趣的作品',
+        subtitle: '网页游戏与创意工具',
         icon: '🔩',
         color: 'bg-pink-500/20',
         href: '/lab'

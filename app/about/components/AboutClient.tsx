@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Github, Mail, Rss, Star } from 'lucide-react'
 import PageWrapper from '../../components/PageWrapper'
 import type { ProjectStatus } from '../../lib/projectStats'
+import { CONTACT_EMAIL } from '../../data/constants'
 
 interface AboutClientProps {
     stats: {
@@ -308,13 +309,13 @@ export default function AboutClient({
                                 <ArrowRight className="ml-auto h-4 w-4 text-white/25 transition-transform group-hover:translate-x-0.5" />
                             </a>
                             <a
-                                href="mailto:river-911@qq.com"
+                                href={`mailto:${CONTACT_EMAIL}`}
                                 className="glass-soft group flex items-center gap-3 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                             >
                                 <Mail className="h-5 w-5 text-white/60" />
                                 <span className="min-w-0">
                                     <span className="block text-sm text-white/85">邮箱</span>
-                                    <span className="block truncate text-xs text-white/40">river-911@qq.com</span>
+                                    <span className="block truncate text-xs text-white/40">{CONTACT_EMAIL}</span>
                                 </span>
                                 <ArrowRight className="ml-auto h-4 w-4 text-white/25 transition-transform group-hover:translate-x-0.5" />
                             </a>

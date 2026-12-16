@@ -16,6 +16,7 @@ import { logger } from '../../utils/logger'
 
 // 配置数据导入
 import {
+    CONTACT_EMAIL,
     getSocialLinks,
     SITE_CONFIGS,
     PROJECT_CONFIGS
@@ -71,7 +72,7 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
     // 邮箱复制处理函数
     const handleCopyEmail = async () => {
         try {
-            await navigator.clipboard.writeText('river-911@qq.com')
+            await navigator.clipboard.writeText(CONTACT_EMAIL)
             setShowCopySuccess(true)
             setTimeout(() => setShowCopySuccess(false), 700)
         } catch (err) {
@@ -173,7 +174,9 @@ export default function HomeClient({ recentPosts }: HomeClientProps) {
                                         <div className="flex items-center gap-2 text-[11px] text-white/40">
                                             <time dateTime={post.date}>{post.date}</time>
                                             <span aria-hidden>·</span>
-                                            <span>{post.type === 'note' ? 'AI 笔记' : '文章'}</span>
+                                            <span className={post.type === 'post' ? 'text-emerald-300/90' : undefined}>
+                                                {post.type === 'note' ? 'AI 笔记' : '原创'}
+                                            </span>
                                         </div>
                                         <h3 className="mt-2 line-clamp-2 text-sm font-semibold leading-snug text-white/90 transition-colors group-hover:text-emerald-300">
                                             {post.title}

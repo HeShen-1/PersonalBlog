@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Mail, X } from 'lucide-react'
+import { CONTACT_EMAIL } from '../../../data/constants'
 
 interface EmailCardProps {
     onClose: () => void
@@ -8,7 +9,7 @@ interface EmailCardProps {
 
 /**
  * 邮箱卡片弹窗组件
- * 显示邮箱信息和复制功能
+ * 显示 Gmail 联系地址、一键复制与直达写信入口
  */
 export default function EmailCard({ onClose, onCopy }: EmailCardProps) {
     return (
@@ -22,42 +23,53 @@ export default function EmailCard({ onClose, onCopy }: EmailCardProps) {
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
 
             <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
+                initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                className="glass-strong glass-radius-lg relative p-8 max-w-md mx-4"
+                exit={{ scale: 0.9, opacity: 0 }}
+                className="glass-strong glass-radius-lg relative mx-4 w-full max-w-md p-8"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
+                    type="button"
                     onClick={onClose}
-                    className="absolute top-4 right-4 p-2 bg-white/10 rounded-full hover:bg-white/20 transition-all duration-300"
+                    aria-label="关闭弹窗"
+                    className="absolute right-4 top-4 rounded-full bg-white/10 p-2 transition-colors duration-200 hover:bg-white/20"
                 >
                     <X size={16} className="text-white" />
                 </button>
 
-                <div className="text-center mb-6">
-                    <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Mail size={32} className="text-blue-400" />
+                <div className="mb-6 text-center">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-400/15">
+                        <Mail size={26} className="text-emerald-300" />
                     </div>
-                    <h3 className="text-2xl font-bold text-white mb-2">📧 联系我</h3>
-                    <p className="text-white/70 text-sm">随时欢迎您的来信</p>
+                    <h3 className="mb-1.5 text-xl font-bold text-white">联系我</h3>
+                    <p className="text-sm text-white/60">技术交流、项目合作或打个招呼</p>
                 </div>
 
-                <div className="bg-white/10 rounded-2xl p-6 mb-6">
-                    <div className="flex items-center justify-between mb-4">
-                        <span className="text-white/80 text-sm">邮箱地址</span>
-                        <button
-                            onClick={onCopy}
-                            className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-lg text-xs hover:bg-blue-500/30 transition-colors"
-                        >
-                            复制
-                        </button>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="text-xs text-white/55">Gmail 邮箱</span>
+                        <div className="flex items-center gap-2">
+                            <a
+                                href={`mailto:${CONTACT_EMAIL}`}
+                                className="rounded-lg bg-white/10 px-3 py-1 text-xs text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+                            >
+                                写邮件
+                            </a>
+                            <button
+                                type="button"
+                                onClick={onCopy}
+                                className="rounded-lg bg-emerald-400/20 px-3 py-1 text-xs text-emerald-200 transition-colors hover:bg-emerald-400/30"
+                            >
+                                复制
+                            </button>
+                        </div>
                     </div>
-                    <div className="text-white text-lg font-mono">
-                        river-911@qq.com
+                    <div className="break-all font-mono text-base text-white">
+                        {CONTACT_EMAIL}
                     </div>
                 </div>
             </motion.div>
         </motion.div>
     )
-} 
+}

@@ -3,10 +3,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, CalendarDays, Clock } from 'lucide-react'
 import PageWrapper from '../../components/PageWrapper'
+import ArticleReadingTools from '../components/ArticleReadingTools'
 import ArticleToc from '../components/ArticleToc'
 import CodeBlockCopy from '../components/CodeBlockCopy'
 import GiscusComments from '../components/GiscusComments'
 import MermaidRenderer from '../components/MermaidRenderer'
+import MobileToc from '../components/MobileToc'
 import { getAllPosts, getAdjacentPosts, getIndexedTags, getPost, siteUrl } from '../../lib/posts'
 import { renderMarkdown } from '../../lib/markdown'
 
@@ -91,6 +93,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                                 <Clock className="h-4 w-4" />
                                 约 {post.readingTime} 分钟
                             </span>
+                            {post.type === 'post' && (
+                                <span className="rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-0.5 text-xs text-emerald-200">
+                                    原创
+                                </span>
+                            )}
                             {post.category && (
                                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-white/60">
                                     {post.category}
@@ -129,21 +136,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                         )}
                     </header>
 
-                    {/* 移动端目录 */}
-                    {toc.length > 2 && (
-                        <details className="glass mt-8 px-4 py-3 lg:hidden">
-                            <summary className="cursor-pointer text-sm text-white/60">目录</summary>
-                            <ul className="mt-3 space-y-2 border-l border-white/10 pl-4 text-sm">
-                                {toc.map((item) => (
-                                    <li key={item.id} className={item.level === 3 ? 'pl-3' : undefined}>
-                                        <a href={`#${item.id}`} className="text-white/50 hover:text-white">
-                                            {item.text}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </details>
-                    )}
+                    {/* 移动端平滑网格折叠目录 */}
+                    <MobileToc toc={toc} />
 
                     <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_15rem]">
                         <article
@@ -194,6 +188,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     )}
 
                     <GiscusComments />
+                    <ArticleReadingTools />
                     <CodeBlockCopy />
                     {post.hasMermaid && <MermaidRenderer />}
                 </div>

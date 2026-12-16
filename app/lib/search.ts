@@ -20,6 +20,8 @@ export interface SearchDoc {
     g: string[]
     /** category */
     c: string
+    /** kind: post | note */
+    k?: 'post' | 'note'
     /** date */
     y: string
     /** readingTime */
@@ -33,6 +35,7 @@ export interface SearchHit {
     title: string
     date: string
     category: string
+    type: 'post' | 'note'
     tags: string[]
     readingTime: number
     score: number
@@ -148,6 +151,7 @@ export function search(docs: SearchDoc[], query: string, limit = 40): SearchHit[
             title: doc.t,
             date: doc.y,
             category: doc.c,
+            type: doc.k === 'post' ? 'post' : 'note',
             tags: doc.g,
             readingTime: doc.w,
             score,
