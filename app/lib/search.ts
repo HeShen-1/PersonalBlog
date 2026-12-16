@@ -89,11 +89,11 @@ const WEIGHT_TAG = 8
 const WEIGHT_DESC = 4
 const WEIGHT_BODY = 1
 
-/** 取正文里第一个命中位置附近的一段上下文 */
-function buildSnippet(body: string, terms: string[]): { snippet: string; index: number } | null {
+/** 取正文里第一个命中位置附近的一段上下文(大小写不敏感匹配,保留原文大小写) */
+function buildSnippet(body: string, lowerBody: string, terms: string[]): { snippet: string; index: number } | null {
     let best: { index: number; length: number } | null = null
     for (const term of terms) {
-        const index = body.indexOf(term)
+        const index = lowerBody.indexOf(term)
         if (index === -1) continue
         if (!best || index < best.index) best = { index, length: term.length }
     }
@@ -141,7 +141,7 @@ export function search(docs: SearchDoc[], query: string, limit = 40): SearchHit[
         if (covered < Math.max(1, Math.ceil(all.length * 0.4))) continue
         score *= covered / all.length + 0.4
 
-        const snippet = buildSnippet(doc.b, all)
+        const snippet = buildSnippet(doc.b, body, all)
 
         hits.push({
             slug: doc.s,

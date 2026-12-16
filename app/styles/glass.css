@@ -113,15 +113,9 @@
         var(--glass-shadow);
 }
 
-/* 真折射:用 SVG 位移滤镜重采样背景。
-   Chrome/Edge 支持 backdrop-filter 引用 SVG 滤镜,Safari 不支持。
-   这里只以**无前缀**能力探测为准,让 -webkit-backdrop-filter 始终留在
-   上面的纯 CSS 版本,避免 Safari 拿到 url() 后整条滤镜失效(会变成没有模糊)。 */
-@supports (backdrop-filter: url(#x)) {
-    .glass-refract {
-        backdrop-filter: url(#glass-refract) blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
-    }
-}
+/* 注:不做 backdrop-filter: url(#...) 像素位移。
+   Chrome 下 url() 与 blur() 混写会被整条丢弃导致失去模糊,
+   实测结论与备选方案见 notes/glass-refraction.md。 */
 
 @media (prefers-reduced-transparency: reduce) {
     .glass,

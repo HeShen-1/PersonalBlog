@@ -74,7 +74,8 @@ async function main() {
             g: Array.isArray(data.tags) ? data.tags.map(String) : [],
             c: data.category ? String(data.category) : '',
             y: pickDate(data.date),
-            // 阅读时长在前端由 posts.ts 估算,这里按中文 400 字/分钟自己算一份\n            w: Math.max(1, Math.round(body.length / 400)),
+            // 阅读时长在前端由 posts.ts 估算,这里按中文 400 字/分钟自己算一份
+            w: Math.max(1, Math.round(body.length / 400)),
             b: body,
         })
     }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { logger } from '../../utils/logger'
 
 /**
  * Mermaid 渲染器
@@ -21,7 +22,7 @@ export default function MermaidRenderer() {
             mermaid.initialize({
                 startOnLoad: false,
                 theme: 'dark',
-                securityLevel: 'loose',
+                securityLevel: 'strict',
                 fontFamily: 'inherit',
             })
 
@@ -38,7 +39,7 @@ export default function MermaidRenderer() {
                     figure.innerHTML = svg
                     pre.replaceWith(figure)
                 } catch (error) {
-                    console.error('Mermaid 渲染失败:', error)
+                    logger.error('Mermaid 渲染失败:', error)
                 }
             }
         }

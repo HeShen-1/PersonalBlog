@@ -130,7 +130,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
             </div>
 
             <p className="text-xs text-white/40">
-                {filtered.length > 0
+                {resultTotal > 0
                     ? `共 ${resultTotal} 条记录${category !== '全部' ? ` · ${category}` : ''}${useFullText ? ' · 已检索正文' : ''}`
                     : ''}
             </p>
