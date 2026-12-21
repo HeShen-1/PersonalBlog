@@ -1,32 +1,39 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-21",
   "source": "gh",
   "repos": {
-    "minicode": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-01",
-      "language": "Go",
-      "isFork": false
-    },
-    "agent-receipt": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-01",
-      "language": null,
-      "isFork": false
-    },
     "The-Tech-Ledger": {
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
-      "pushedAt": "2026-12-01",
+      "pushedAt": "2026-12-21",
       "language": "TypeScript",
       "isFork": false
     },
-    "wx2md": {
+    "minicode": {
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-01",
+      "pushedAt": "2026-12-21",
+      "language": "Go",
+      "isFork": false
+    },
+    "frontend-visual-daily": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21",
+      "language": "HTML",
+      "isFork": false
+    },
+    "PersonalBlog": {
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-16",
+      "language": "TypeScript",
+      "isFork": false
+    },
+    "article2md": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-16",
       "language": "HTML",
       "isFork": false
     },
@@ -35,13 +42,6 @@
       "forks": 0,
       "pushedAt": "2026-11-29",
       "language": "JavaScript",
-      "isFork": false
-    },
-    "DocVault": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-11-13",
-      "language": null,
       "isFork": false
     },
     "braid": {
@@ -79,29 +79,8 @@
       "language": "TypeScript",
       "isFork": false
     },
-    "Prism": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-10-08",
-      "language": "Go",
-      "isFork": false
-    },
-    "devflow": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-09-30",
-      "language": "TypeScript",
-      "isFork": false
-    },
-    "dsh-codex-bridge": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-09-24",
-      "language": "TypeScript",
-      "isFork": false
-    },
     "deepseek-whale-wallpaper": {
-      "stars": 3,
+      "stars": 4,
       "forks": 0,
       "pushedAt": "2026-09-18",
       "language": "TypeScript",
@@ -121,45 +100,10 @@
       "language": "Python",
       "isFork": false
     },
-    "ai-learn": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-09-02",
-      "language": null,
-      "isFork": false
-    },
-    "ai-learn-lab": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-09-02",
-      "language": "Jupyter Notebook",
-      "isFork": false
-    },
-    "wanbaolv": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-06-28",
-      "language": "Python",
-      "isFork": false
-    },
     "ICS": {
       "stars": 0,
       "forks": 0,
       "pushedAt": "2026-06-28",
-      "language": "Python",
-      "isFork": false
-    },
-    "PersonalBlog": {
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-06-22",
-      "language": "TypeScript",
-      "isFork": false
-    },
-    "-": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-06-03",
       "language": "Python",
       "isFork": false
     },
@@ -178,17 +122,10 @@
       "isFork": false
     },
     "AI-Powered-LegalComplianceAssistant": {
-      "stars": 52,
+      "stars": 53,
       "forks": 18,
       "pushedAt": "2026-03-09",
       "language": "Java",
-      "isFork": false
-    },
-    "Obsidian-Note": {
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-03-05",
-      "language": "Python",
       "isFork": false
     },
     "ClawChat": {
